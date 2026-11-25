@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import blog from '../data/blog.json';
+import { appArticles } from '../lib/articles';
 
 const SITE = 'https://precisionsolutionstech.com';
 
@@ -15,9 +16,15 @@ type Post = {
   datePublished?: string | null;
 };
 
-export const GET: APIRoute = () => {
-  const posts = ((blog as { posts: Post[] }).posts ?? [])
-    .slice()
+export const GET: APIRoute = async () => {
+  const articles: Post[] = (await appArticles()).map((a) => ({
+    slug: a.slug,
+    title: a.title,
+    blurb: a.blurb,
+    metaDescription: a.entry.data.metaDescription,
+    datePublished: a.date,
+  }));
+  const posts = [...articles, ...((blog as { posts: Post[] }).posts ?? [])]
     .sort((a, b) => (b.datePublished || '').localeCompare(a.datePublished || ''));
 
   const items = posts
@@ -40,9 +47,9 @@ export const GET: APIRoute = () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Precision Solutions Tech — Blog</title>
+    <title>Precision Solutions Tech: Articles</title>
     <link>${SITE}/blog/</link>
-    <description>API design, data normalization, automation workflows and native macOS tools.</description>
+    <description>Trail cameras, taking your own photos, small jobs on a Mac, and older posts for developers.</description>
     <language>en</language>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}

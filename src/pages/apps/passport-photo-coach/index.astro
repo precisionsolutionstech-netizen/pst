@@ -16,7 +16,7 @@ const jsonLd = [
     operatingSystem: 'iOS 17.0 or later',
     applicationCategory: 'PhotographyApplication',
     description,
-    url: `${SITE}/ios-apps/passport-photo-coach/`,
+    url: `${SITE}/apps/passport-photo-coach/`,
     image: `${SITE}/ios-apps/passport-photo-coach/icon-256.png`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
@@ -26,19 +26,19 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'iOS Apps', item: `${SITE}/ios-apps/` },
-      { '@type': 'ListItem', position: 3, name: 'Passport Photo Coach', item: `${SITE}/ios-apps/passport-photo-coach/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'Passport Photo Coach', item: `${SITE}/apps/passport-photo-coach/` },
     ],
   },
 ];
 ---
 
-<Base title={title} description={description} path="/ios-apps/passport-photo-coach/" active="ios-apps" jsonLd={jsonLd}>
+<Base title={title} description={description} path="/apps/passport-photo-coach/" active="apps" jsonLd={jsonLd}>
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
-        <li><a href="/ios-apps/">iOS Apps</a></li>
+        <li><a href="/apps/">Apps</a></li>
         <li>Passport Photo Coach</li>
       </ol>
     </nav>

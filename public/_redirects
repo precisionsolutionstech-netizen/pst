@@ -1,0 +1,12 @@
+# The phone app pages moved from /ios-apps/ to /apps/ (2026-11-25).
+# Only the pages moved: /ios-apps/*/support/ and the old images stay where they are.
+/ios-apps /apps/ 301
+/ios-apps/ /apps/ 301
+/ios-apps/flipside /apps/flipside/ 301
+/ios-apps/flipside/ /apps/flipside/ 301
+/ios-apps/trailsift /apps/trailsift/ 301
+/ios-apps/trailsift/ /apps/trailsift/ 301
+/ios-apps/twinkeep /apps/twinkeep-iphone/ 301
+/ios-apps/twinkeep/ /apps/twinkeep-iphone/ 301
+/ios-apps/passport-photo-coach /apps/passport-photo-coach/ 301
+/ios-apps/passport-photo-coach/ /apps/passport-photo-coach/ 301

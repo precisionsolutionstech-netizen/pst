@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlatformTags from '../../components/PlatformTags.astro';
+import { catalog } from '../../data/catalog';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Support for Our Mac, iPhone & Android Apps';
+const description =
+  'Help with Twinkeep, PrecisDesk, Assay, Flipside and TrailSift: support pages, license keys, restoring a purchase, refunds, privacy policies and how to reach us.';
+const EMAIL = 'support@precisionsolutionstech.com';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Support', item: `${SITE}/support/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/support/" active="support" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li>Support</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>Support</h1>
+      <p class="lead">
+        Find your app below, or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Tell us the app, your
+        device, its system version, and what you expected to happen. If it was something ruder than
+        that, we’ve heard worse from a compiler.
+      </p>
+
+      {catalog.map((a) => (
+        <section class="sup" id={a.id}>
+          <h2><img src={a.icon} alt="" width="36" height="36" loading="lazy" decoding="async" /> {a.name} <PlatformTags platforms={a.platforms} /></h2>
+          {a.id === 'twinkeep' ? (
+            <Fragment>
+              <p>
+                The <a href="/apps/twinkeep/#faq">questions on the Twinkeep page</a> cover trials, licenses and
+                what gets removed. Each tool has its own guide:
+                <a href="/apps/twinkeep/exact/">exact duplicates</a>,
+                <a href="/apps/twinkeep/review/">Review</a>,
+                <a href="/apps/twinkeep/quarantine/">Quarantine and restore</a>,
+                <a href="/apps/twinkeep/file-rules/">File Rules</a>.
+              </p>
+            </Fragment>
+          ) : (
+            <p><a href={a.support}>{a.name} support</a></p>
+          )}
+          <p class="sup-links">
+            <a href={a.href}>About {a.name}</a>
+            {a.privacy.map((p) => <a href={p.href}>{p.label}</a>)}
+          </p>
+        </section>
+      ))}
+
+      <h2 id="purchases">Purchases and refunds</h2>
+      <ul>
+        <li><strong>Mac App Store and App Store:</strong> Apple handles payment and refunds, at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.</li>
+        <li><strong>Google Play:</strong> Google handles payment and refunds. See <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play refunds</a>.</li>
+        <li><strong>Gumroad:</strong> your license key is in the receipt email. Lost it? Write to us with the address you bought with.</li>
+      </ul>
+
+      <h2 id="other">Anything else</h2>
+      <p>
+        For the <a href="/apis/">APIs</a> and <a href="/workflows/">n8n workflows</a>, write to
+        <a href="mailto:hello@precisionsolutionstech.com">hello@precisionsolutionstech.com</a>.
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .sup { border-top: 1px solid var(--border); padding: 20px 0 8px; scroll-margin-top: 80px; }
+  .sup h2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 0; margin: 0 0 6px; padding: 0; font-size: 1.22rem; }
+  .sup h2 img { width: 36px; height: 36px; border-radius: 8px; }
+  .sup p { margin: 6px 0; }
+  .sup-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: .94rem; }
+</style>

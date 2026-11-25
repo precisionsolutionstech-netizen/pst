@@ -2,59 +2,68 @@
 import Base from '../../../../layouts/Base.astro';
 
 const SITE = 'https://precisionsolutionstech.com';
-const title = 'TrailSift for iPhone & iPad Support | Precision Solutions Tech';
+const title = 'TrailSift Support: SD Cards, Readers and Purchases';
 const description =
-  'Support for TrailSift on iPhone and iPad: opening an SD card, card readers, clearing the card, the lens check, wind and weather, restoring purchases, and common questions.';
+  'Help with TrailSift: which SD card reader you need, opening a card on Android, clearing it safely, the lens check, restoring the purchase, and common questions.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'iOS Apps', item: `${SITE}/ios-apps/` },
-      { '@type': 'ListItem', position: 2, name: 'TrailSift', item: `${SITE}/ios-apps/trailsift/` },
+      { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 2, name: 'TrailSift', item: `${SITE}/apps/trailsift/` },
       { '@type': 'ListItem', position: 3, name: 'Support', item: `${SITE}/ios-apps/trailsift/support/` },
     ],
   },
 ];
 ---
 
-<Base title={title} description={description} path="/ios-apps/trailsift/support/" jsonLd={jsonLd} active="ios-apps">
+<Base title={title} description={description} path="/ios-apps/trailsift/support/" jsonLd={jsonLd} active="support">
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
-        <li><a href="/ios-apps/">iOS Apps</a></li>
-        <li><a href="/ios-apps/trailsift/">TrailSift</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="/apps/trailsift/">TrailSift</a></li>
         <li>Support</li>
       </ol>
     </nav>
 
     <article class="prose">
-      <h1>TrailSift for iPhone &amp; iPad Support</h1>
+      <h1>TrailSift Support</h1>
       <p class="lead">
         Something not working, or a question the app does not answer? Email
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
-        and tell us your device, iOS version, your trail camera model, and what you expected to happen.
+        and tell us your phone model, its Android version, your trail camera model, and what you expected to happen.
         We read every message.
       </p>
 
       <h2 id="requirements">Requirements</h2>
       <ul>
-        <li>iPhone or iPad with iOS / iPadOS 17 or later</li>
-        <li>An SD card reader that fits your device: Lightning or USB-C</li>
+        <li>A phone with Android 10 or later</li>
+        <li>An SD card reader that plugs into it, usually USB-C. Readers sold for trail cameras work, as do most USB-C card readers</li>
       </ul>
+      <p>
+        An iPhone and iPad version isn’t on the App Store yet. Notes for it are
+        <a href="#iphone">further down</a>.
+      </p>
 
       <h2 id="open-card">Opening a card</h2>
       <p>
-        Plug the reader with the card into your iPhone or iPad, open TrailSift and tap
-        <strong>Open SD Card</strong>. In the Files window, pick the card (it often shows as
-        <strong>NO NAME</strong> or <strong>Untitled</strong>) and tap <strong>Open</strong>. Any folder
-        works too: one you copied to iCloud Drive, On My iPhone, or a USB stick.
+        Plug the reader with the card into your phone, open TrailSift and tap
+        <strong>Open SD Card</strong>. In the picker, open the menu, choose the card (often shown as
+        <strong>NO NAME</strong> or as a USB drive) and pick the card itself or its
+        <strong>DCIM</strong> folder.
       </p>
       <p>
-        No card handy? Tap <strong>Try the sample card</strong> to see a full scan on real trail camera
-        photos.
+        Card not showing? Unplug the reader and plug it back in, and check that a notification about a
+        USB drive appeared. Trail cameras format cards as FAT32 or exFAT. Not every Android phone reads
+        exFAT; if the card opens on a computer but your phone only offers to format it, don’t. That
+        phone can’t read that card.
+      </p>
+      <p>
+        No card handy? Tap <strong>Try the sample card</strong> to see a full scan.
       </p>
 
       <h2 id="scan">Scanning</h2>
@@ -81,29 +90,22 @@ const jsonLd = [
         camera’s very first card can’t be judged yet, because there is nothing to compare it with.
       </p>
 
-      <h2 id="weather">Wind and weather</h2>
-      <p>
-        Wind and weather come from Apple Weather and need a signal and a spot for the camera. Set the
-        spot on the camera’s page (<strong>Cards → Cameras</strong>), from the GPS some cameras write
-        into their photos, or with <strong>Use my current location</strong> while you stand at the
-        camera. Weather history goes back to August 2021. Turn it off any time in Settings.
-      </p>
-
       <h2 id="purchase">Purchase and restore</h2>
       <p>
-        Your first card is free, with every feature. After that, a one-time purchase in the app
+        Your first card is free, with every feature. After that, a one-time $12.99 purchase in the app
         unlocks unlimited cards. It is not a subscription.
       </p>
       <p>
-        On a new device or after reinstalling, open <strong>Settings</strong> and tap
-        <strong>Restore purchase</strong>. Purchases are tied to your Apple Account. Refunds are handled
-        by Apple at <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.
+        On a new phone or after reinstalling, open <strong>Settings</strong> and tap
+        <strong>Restore purchase</strong>. Purchases are tied to your Google account. Refunds are handled
+        by Google Play: see
+        <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google’s refund page</a>.
       </p>
 
       <h2 id="questions">Common questions</h2>
       <h3>Why does a video say it can’t be played?</h3>
       <p>
-        Some cameras record AVI video, which iPhone can’t decode. TrailSift keeps those files and flags
+        Some cameras record AVI video, which phones often can’t decode. TrailSift keeps those files and flags
         them so nothing is lost; share them to a computer to watch.
       </p>
       <h3>The animal name is wrong. Can I fix it?</h3>
@@ -114,23 +116,37 @@ const jsonLd = [
       </p>
       <h3>Where are my photos kept?</h3>
       <p>
-        In TrailSift on your device, included in your iPhone or iPad backups. Save them to the Photos
-        app (one album per camera) or share them any time.
+        In TrailSift on your phone. Save them to your gallery or share them any time. Clearing the app’s
+        storage or uninstalling it removes them, so save what you can’t replace.
       </p>
       <h3>Does TrailSift upload my photos?</h3>
       <p>
         No. Everything runs on your device. See the
-        <a href="/legal/privacy/trailsift-ios/">privacy policy</a>.
+        <a href="/legal/privacy/trailsift-android/">privacy policy</a>.
       </p>
+
+      <h2 id="iphone">TrailSift for iPhone and iPad</h2>
+      <p>
+        It isn’t on the App Store yet. It is built for iOS and iPadOS 17 or later, with a Lightning or
+        USB-C card reader: tap <strong>Open SD Card</strong> and pick the card in the Files window.
+      </p>
+      <h3 id="weather">Wind and weather (iPhone and iPad only)</h3>
+      <p>
+        Wind and weather come from Apple Weather and need a signal and a spot for the camera. Set the
+        spot on the camera’s page (<strong>Cards → Cameras</strong>), from the GPS some cameras write
+        into their photos, or with <strong>Use my current location</strong> while you stand at the
+        camera. Weather history goes back to August 2021. Turn it off any time in Settings.
+      </p>
+      <p><a href="/legal/privacy/trailsift-ios/">Privacy policy for iPhone and iPad</a></p>
 
       <h2 id="contact">Contact</h2>
       <p>
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
       </p>
       <p>
-        <a href="/ios-apps/trailsift/">TrailSift for iPhone &amp; iPad</a>
+        <a href="/apps/trailsift/">TrailSift</a>
         ·
-        <a href="/legal/privacy/trailsift-ios/">Privacy Policy</a>
+        <a href="/legal/privacy/trailsift-android/">Privacy Policy</a>
         ·
         <a href="/about/">About us</a>
       </p>

@@ -36,15 +36,6 @@ const META = [
     n8nListingName: 'Track and de-duplicate email leads in Google Sheets from Gmail',
   },
   {
-    dir: '03-google-forms-slack-notification',
-    slug: 'google-forms-slack-priority-routing',
-    name: 'Google Forms to Slack with Priority Routing',
-    price: null,
-    gumroadUrl: null,
-    n8nListed: false,
-    comingSoon: true,
-  },
-  {
     dir: '04-gmail-review-sentiment-slack-router',
     slug: 'ecommerce-review-alerts-slack',
     name: 'AI E-commerce Review Alerts to Slack',
@@ -98,15 +89,6 @@ const META = [
     n8nListingName: 'Extract and log Gmail admin tasks with OpenAI, Google Sheets and Airtable',
   },
   {
-    dir: '10-ai-bookkeeper-chat-expense-assistant',
-    slug: 'ai-bookkeeper-chat-expense-assistant',
-    name: 'AI Bookkeeper Chat Expense Assistant',
-    price: null,
-    gumroadUrl: null,
-    n8nListed: false,
-    comingSoon: true,
-  },
-  {
     dir: '11-credential-setup-coach',
     slug: 'n8n-credential-setup-coach',
     name: 'n8n Credential Setup Coach',
@@ -116,15 +98,6 @@ const META = [
     useGumroadDescription: true,
     shortDescriptionOverride:
       'Interactive n8n chat workflow with 60+ step-by-step credential connection guides: Google, AWS, databases, messaging, AI providers, and more — one simple action at a time, through a tested connection.',
-  },
-  {
-    dir: '12-ai-imap-inbox-cleaner',
-    slug: 'ai-imap-inbox-cleaner',
-    name: 'AI IMAP Inbox Cleaner',
-    price: null,
-    gumroadUrl: null,
-    n8nListed: false,
-    comingSoon: true,
   },
 ];
 
@@ -263,7 +236,6 @@ for (const meta of META) {
     n8nListed: meta.n8nListed ?? false,
     n8nListingName: meta.n8nListingName ?? null,
     n8nCreatorUrl: N8N_CREATOR,
-    comingSoon: meta.comingSoon ?? false,
     contentHtml,
   });
 }

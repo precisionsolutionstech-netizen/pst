@@ -1,0 +1,13 @@
+---
+import type { Platform } from '../data/catalog';
+export interface Props { platforms: Platform[] }
+const { platforms } = Astro.props;
+---
+<span class="ptags">{platforms.map((p) => <span class={`ptag ptag-${p.toLowerCase()}`}>{p}</span>)}</span>
+<style>
+  .ptags { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .ptag { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em; padding: 3px 10px; border-radius: 999px; }
+  .ptag-mac { background: #e8efff; color: #1d3fa8; }
+  .ptag-iphone { background: #f3e8ff; color: #6b21a8; }
+  .ptag-android { background: #dcf5e3; color: #14603a; }
+</style>

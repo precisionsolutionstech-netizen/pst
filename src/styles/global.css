@@ -1,17 +1,21 @@
 /* ---------------------------------------------------------------------------
    Precision Solutions Tech — design system
    Clean, light, minimal. White background, dark ink, one indigo accent.
+   Light only: there is no dark theme.
 --------------------------------------------------------------------------- */
+
+html { color-scheme: light; }
 
 :root {
   --ink: #111827;
   --ink-soft: #374151;
-  --muted: #6b7280;
-  --faint: #9ca3af;
+  --muted: #5b6472;
+  --faint: #6b7280;
   --bg: #ffffff;
   --bg-soft: #f9fafb;
   --border: #e5e7eb;
   --border-soft: #f3f4f6;
+  --border-strong: #c5cad3;
   --accent: #4f46e5;
   --accent-dark: #4338ca;
   --accent-soft: #eef2ff;
@@ -132,9 +136,12 @@ h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; 
 .site-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 
 @media (max-width: 640px) {
-  .site-header .wrap { flex-direction: column; align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
-  .site-nav { margin-left: -12px; }
+  .site-header { position: static; }
+  .site-header .wrap { flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px; padding-bottom: 8px; }
+  .site-nav { margin-left: -12px; flex-wrap: nowrap; }
+  .site-nav a { padding: 11px 12px; }
 }
+.site-footer .footer-for { font-size: 0.8rem; color: var(--faint); margin-left: 4px; }
 
 /* ------------------------------- Buttons -------------------------------- */
 
@@ -240,11 +247,12 @@ a.card:hover {
   margin-bottom: 28px;
 }
 @media (max-width: 800px) {
-  .site-footer .footer-cols { grid-template-columns: 1fr 1fr; }
+  .site-footer .footer-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .site-footer .footer-cols > :first-child { grid-column: 1 / -1; }
 }
 .site-footer h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 0 0 12px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
-.site-footer li { margin-bottom: 8px; }
+.site-footer li { margin-bottom: 10px; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 .site-footer .footer-brand {

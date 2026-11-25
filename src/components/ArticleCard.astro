@@ -1,0 +1,24 @@
+---
+import type { Article } from '../lib/articles';
+export interface Props { article: Article; heading?: 'h2' | 'h3'; eager?: boolean }
+const { article: a, heading: H = 'h3', eager = false } = Astro.props;
+---
+<a class="acard" href={`/blog/${a.slug}/`}>
+  <img src={a.image.src} alt="" width={a.image.width} height={a.image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <span class="acard-body">
+    <span class="acard-topic">{a.topic}</span>
+    <H>{a.title}</H>
+    <span class="acard-blurb">{a.blurb}</span>
+    <span class="acard-meta">{a.dateLabel} · {a.minutes} min read</span>
+  </span>
+</a>
+<style>
+  .acard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; color: var(--ink); transition: border-color .15s ease, box-shadow .15s ease; }
+  .acard:hover { text-decoration: none; border-color: var(--border-strong); box-shadow: 0 10px 30px rgba(15, 23, 42, .09); }
+  .acard img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-soft); }
+  .acard-body { display: flex; flex-direction: column; gap: 7px; padding: 18px 20px 20px; flex: 1; }
+  .acard-topic { font-size: .76rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+  .acard :is(h2, h3) { margin: 0; font-size: 1.14rem; line-height: 1.3; }
+  .acard-blurb { color: var(--ink-soft); font-size: .95rem; line-height: 1.55; }
+  .acard-meta { color: var(--muted); font-size: .84rem; margin-top: auto; padding-top: 6px; }
+</style>

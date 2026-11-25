@@ -1,0 +1,241 @@
+---
+import Base from '../../../layouts/Base.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
+import PlatformTags from '../../../components/PlatformTags.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import { appById, TRAILSIFT_PLAY } from '../../../data/catalog';
+import { appArticles } from '../../../lib/articles';
+
+const SITE = 'https://precisionsolutionstech.com';
+const PATH = '/apps/trailsift/';
+const IMG = '/apps/trailsift';
+const app = appById('trailsift');
+const articles = (await appArticles()).filter((a) => a.app === 'trailsift');
+const title = 'TrailSift: Trail Camera Viewer & SD Card App for Android';
+const description =
+  'View and sort trail camera SD cards on your Android phone. TrailSift hides empty photos, names deer and other animals, and works offline. First card free.';
+
+const shots = ['review', 'photo', 'sightings', 'insights'].map((name, i) => ({
+  src: `${IMG}/${name}-480.webp`,
+  srcset: `${IMG}/${name}-480.webp 480w, ${IMG}/${name}-960.webp 960w`,
+  alt: [
+    'A scanned sample card in TrailSift on Android: 9 of 32 frames were empty, and deer, moose, hog, bear, coyote and fox were found',
+    'A daytime trail camera photo with a box drawn around the deer, its date, temperature and moon phase underneath',
+    'Sightings in TrailSift: a grid of animal photos, filtered by deer, moose, hog and other species',
+    'Insights for deer: the best times are 6 to 8 AM, with a chart of visits by hour',
+  ][i],
+}));
+
+const faq: { q: string; a: string }[] = [
+  {
+    q: 'What do I need to view trail camera photos on an Android phone?',
+    a: 'An SD card reader with a USB-C plug. Plug the card in, open TrailSift, tap Open SD Card and pick the card (or its DCIM folder). Your phone’s file manager can open the same card if all you want is to look.',
+  },
+  {
+    q: 'Does it work with any trail camera?',
+    a: 'Any camera that saves ordinary JPEG photos and MP4 or MOV videos to an SD card. Some cameras record AVI video that a phone can’t play; TrailSift keeps those files and flags them.',
+  },
+  {
+    q: 'Does it connect to my camera over Wi-Fi, Bluetooth or a cell plan?',
+    a: 'No. TrailSift reads SD cards. For a cellular camera, use the app from the company that made the camera.',
+  },
+  {
+    q: 'Do I need a signal?',
+    a: 'No. The scanning runs on the phone, and the Android app has no internet permission.',
+  },
+  {
+    q: 'Can it delete photos of mine by mistake?',
+    a: 'Scanning changes nothing on the card. When you import, keepers are copied and checked byte for byte. Only then does it offer to clear the card, and only if you confirm. You can look through the frames marked empty first.',
+  },
+  {
+    q: 'How good is the animal recognition?',
+    a: 'Good, and sometimes wrong. Names and counts come from AI models and you should check them before relying on them. You can correct any tag, and choose Strict, Balanced or Keep more to decide how cautious it is about hiding a frame.',
+  },
+  {
+    q: 'What does TrailSift cost?',
+    a: 'The first card is free with every feature. After that, unlimited cards are a one-time $12.99 purchase in the app. There is no subscription.',
+  },
+  {
+    q: 'Is TrailSift on iPhone?',
+    a: 'Not yet. An iPhone and iPad version is in the works and is not on the App Store.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'TrailSift',
+    operatingSystem: 'Android 10 or later',
+    applicationCategory: 'MultimediaApplication',
+    description,
+    url: `${SITE}${PATH}`,
+    installUrl: TRAILSIFT_PLAY,
+    downloadUrl: TRAILSIFT_PLAY,
+    image: `${SITE}${IMG}/icon-256.png`,
+    screenshot: shots.map((s) => `${SITE}${s.src}`),
+    featureList: [
+      'Opens trail camera SD cards through a USB-C reader',
+      'Sets empty frames aside',
+      'Names deer, hogs, turkeys, bears, coyotes and more',
+      'Groups bursts into visits',
+      'Hit list for named bucks',
+      'Activity by hour, moon phase and temperature',
+      'Verified import before the card is cleared',
+    ],
+    offers: [
+      { '@type': 'Offer', name: 'First card', price: '0', priceCurrency: 'USD', url: TRAILSIFT_PLAY },
+      { '@type': 'Offer', name: 'Unlimited cards, one-time unlock', price: '12.99', priceCurrency: 'USD', url: TRAILSIFT_PLAY },
+    ],
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'TrailSift', item: `${SITE}${PATH}` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path={PATH} active="apps" ogImage="/og/trailsift.jpg" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>TrailSift</li>
+      </ol>
+    </nav>
+
+    <header class="ts-hero">
+      <div>
+        <p class="ts-app">
+          <img src={`${IMG}/icon-256.png`} alt="" width="56" height="56" />
+          <span>TrailSift</span> <PlatformTags platforms={app.platforms} />
+        </p>
+        <h1>View your trail camera’s SD card on your phone, minus the 400 photos of grass</h1>
+        <p class="lead">
+          Pull the card, plug it into your Android phone, and TrailSift goes through every photo. Empty
+          frames get set aside. Deer, hogs, turkeys, bears and coyotes get named and grouped into visits.
+        </p>
+        <StoreButtons stores={app.stores} name="TrailSift" />
+        <p class="ts-req">First card free, then $12.99 once. Android 10 or later, with a USB-C SD card reader.</p>
+      </div>
+      <img class="ts-phone" src={shots[0].src} srcset={shots[0].srcset} sizes="(max-width: 720px) 70vw, 290px" alt={shots[0].alt} width="480" height="853" fetchpriority="high" decoding="async" />
+    </header>
+
+    <article>
+      <section class="prose">
+        <h2 id="how">How it works</h2>
+        <ol>
+          <li><strong>Plug in the card.</strong> Any USB-C SD card reader your phone can use. Tap Open SD Card and pick the card, or its DCIM folder.</li>
+          <li><strong>Let it look.</strong> On-device models check every photo and video. If the scan is interrupted, open the same card again and it picks up where it stopped.</li>
+          <li><strong>Check the empties.</strong> Choose Strict, Balanced or Keep more, and look through what it set aside before anything is hidden.</li>
+          <li><strong>Import the keepers.</strong> They’re copied and checked byte for byte. Then, if you want, clear the card for the next month of raccoons.</li>
+        </ol>
+        <p>No card handy? The app has a sample one, so you can see a full scan from the couch.</p>
+      </section>
+
+      <div class="ts-shots">
+        {shots.slice(1).map((s) => <img src={s.src} srcset={s.srcset} sizes="(max-width: 720px) 30vw, 240px" alt={s.alt} width="480" height="853" loading="lazy" decoding="async" />)}
+      </div>
+
+      <section class="prose">
+        <h2 id="sort">Find the animals, skip the empties</h2>
+        <ul>
+          <li>Ignores things that trip the camera all day, such as a stump or a patch of glare</li>
+          <li>A burst counts as one visit, shown by its sharpest photo</li>
+          <li>Time-lapse and food-plot cards are searched for distant deer</li>
+          <li>Reads the date and temperature stamped on the photo</li>
+        </ul>
+
+        <h2 id="bucks">Know your bucks</h2>
+        <ul>
+          <li>Name them and build a hit list: sightings, cameras, and the hours each one moves</li>
+          <li>“Is this Big 8?” suggests other photos from the same visit. You decide</li>
+          <li>Highlight reels of your best sightings</li>
+        </ul>
+
+        <h2 id="pattern">See when they move</h2>
+        <ul>
+          <li>Best hours, a day-by-hour heatmap, moon phase and temperature</li>
+          <li>Herd survey: an estimate of deer, does per buck and fawns per doe from your own photos</li>
+          <li>Export a spreadsheet of sightings</li>
+        </ul>
+
+        <h2 id="cameras">Look after the cameras</h2>
+        <ul>
+          <li>Lens check compares a card with that camera’s usual sharpness and warns about fog, webs and twigs</li>
+          <li>Enhance brightens grainy night shots. The original isn’t touched</li>
+          <li>Trespass report: a PDF with times, photos and a fingerprint of each original file</li>
+        </ul>
+
+        <h2 id="limits">What it doesn’t do</h2>
+        <ul>
+          <li>It doesn’t talk to cameras over Wi-Fi, Bluetooth or a cell plan. It reads cards.</li>
+          <li>It doesn’t do weather or wind on Android.</li>
+          <li>It can be wrong about an animal. So can your brother-in-law, but you can correct TrailSift.</li>
+        </ul>
+
+        <h2 id="private">Private</h2>
+        <p>
+          Photos never leave the phone. The app has no internet permission, no account and no tracking.
+          Read the <a href="/legal/privacy/trailsift-android/">Android privacy policy</a>.
+        </p>
+
+        <h2 id="faq">Questions</h2>
+        {faq.map(({ q, a }) => (
+          <details class="app-faq-item">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+
+        <p class="ts-get"><StoreButtons stores={app.stores} name="TrailSift" /></p>
+        <p><a href="/ios-apps/trailsift/support/">TrailSift support</a></p>
+      </section>
+
+      {articles.length > 0 && (
+        <section class="ts-articles">
+          <h2>Articles about trail cameras</h2>
+          <div class="ts-cards">{articles.map((a) => <ArticleCard article={a} />)}</div>
+        </section>
+      )}
+    </article>
+  </div>
+</Base>
+
+<style>
+  .ts-hero { display: grid; grid-template-columns: 1fr 290px; gap: 56px; align-items: center; margin: 8px 0 24px; padding: 40px 48px 0; border-radius: 24px; background: linear-gradient(165deg, #143526, #0d2019); color: #fff; overflow: hidden; }
+  .ts-hero > div { padding-bottom: 40px; }
+  .ts-hero h1 { font-size: clamp(1.9rem, 3.7vw, 2.6rem); line-height: 1.13; margin: 0 0 16px; letter-spacing: -0.028em; text-wrap: balance; }
+  .ts-hero .lead { font-size: 1.13rem; margin: 0 0 22px; color: #d5e5db; }
+  .ts-hero :global(.store) { background: #f0912f; border-color: #f0912f; color: #1c1004; }
+  .ts-hero :global(.store:hover) { background: #ffa348; }
+  .ts-req { margin: 14px 0 0; font-size: .92rem; color: #b9cfc2; }
+  .ts-app { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-weight: 700; font-size: 1.15rem; }
+  .ts-app img { width: 56px; height: 56px; border-radius: 13px; }
+  .ts-phone { width: 100%; height: auto; border-radius: 24px 24px 0 0; align-self: end; border: 5px solid #000; border-bottom: 0; display: block; }
+  .ts-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); gap: 22px; margin: 40px 0; }
+  .ts-shots img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); }
+  .ts-get { margin: 28px 0 !important; }
+  .ts-articles { margin-top: 56px; }
+  .ts-articles h2 { letter-spacing: -.02em; }
+  .ts-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 720px) {
+    .ts-hero { grid-template-columns: 1fr; gap: 0; padding: 28px 22px 0; }
+    .ts-hero > div { padding-bottom: 28px; }
+    .ts-phone { max-width: 230px; justify-self: center; }
+    .ts-cards { grid-template-columns: 1fr; }
+    .ts-shots { gap: 10px; }
+  }
+</style>

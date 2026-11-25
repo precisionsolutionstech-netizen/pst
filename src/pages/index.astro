@@ -1,223 +1,211 @@
 ---
 import Base from '../layouts/Base.astro';
-import apis from '../data/apis.json';
-import workflows from '../data/workflows.json';
-import apps from '../data/apps.json';
-import featureData from '../data/app-features.json';
+import StoreButtons from '../components/StoreButtons.astro';
+import PlatformTags from '../components/PlatformTags.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { catalog, macCatalog, appById } from '../data/catalog';
+import { appArticles } from '../lib/articles';
 
-const featuredApis = [
-  'universal-data-format-converter',
-  'financial-invoice-normalization',
-  'pdf-table-extraction',
-  'json-schema-validator',
-  'pii-detection-redaction',
-  'calendar-event-normalization',
-].map((slug) => apis.find((a) => a.slug === slug)).filter(Boolean);
-
-const featuredWorkflows = workflows.filter((w) => w.gumroadUrl).slice(0, 6);
-
-// Mac apps lead the page, so the hero and the apps section both need the
-// live app's real details rather than just a name and a blurb.
-const liveApps = apps.filter((a) => !a.comingSoon);
-const soonApps = apps.filter((a) => a.comingSoon);
-const flagship = liveApps[0];
-const twinkeepFeatures = ((featureData as Record<string, { slug: string; name: string }[]>).twinkeep ?? []);
-
-const title = 'Precision Solutions Tech — Mac Apps, APIs & Automations';
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Precision Solutions Tech: Apps for Mac, iPhone & Android';
 const description =
-  'Native macOS apps, production REST APIs for data normalization and validation, and ready-to-run n8n automation workflows, built by senior engineers.';
+  'Small, honest apps. On Mac: Twinkeep finds duplicates, PrecisDesk records the screen, Assay converts files. On phones: Flipside and TrailSift. No accounts.';
+
+const articles = (await appArticles()).slice(0, 4);
+const flipside = appById('flipside');
+const trailsift = appById('trailsift');
+const heroMac = appById('twinkeep');
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Apps by Precision Solutions Tech',
+    numberOfItems: catalog.length,
+    itemListElement: catalog.map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE}${a.href}`,
+      name: a.name,
+    })),
+  },
+];
 ---
 
-<Base title={title} description={description} path="/" active="home">
-  <section class="hero-home">
-    <div class="wrap">
-      <h1>Native Mac apps,<br />built by engineers who ship.</h1>
-      <p class="hero-sub">
-        Precision Solutions Tech builds local-first macOS utilities — starting with Twinkeep,
-        a duplicate photo, video and audio cleaner that quarantines rather than deletes. We also
-        publish production REST APIs and ready-to-run n8n automation workflows, on the marketplace
-        where each one works best.
-      </p>
-      <div class="cta-row hero-ctas">
-        <a class="btn btn-primary" href="/apps/twinkeep/">Get Twinkeep{flagship?.price ? ` — ${flagship.price}` : ''}</a>
-        <a class="btn btn-secondary" href="/apps/">All Mac apps</a>
-        <a class="btn btn-secondary" href="/apis/">Developer APIs</a>
+<Base title={title} description={description} path="/" active="home" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1>Apps for Mac, iPhone and Android that mind their own business</h1>
+        <p class="hero-sub">
+          Five of them so far. They work on your device, they don’t ask you to make an account, and
+          not one of them is a subscription.
+        </p>
+        <ul class="hero-list">
+          {catalog.map((a) => (
+            <li>
+              <a href={a.href}>
+                <img src={a.icon} alt="" width="44" height="44" decoding="async" />
+                <span><strong>{a.name}</strong><span class="hero-does">{a.does}</span></span>
+                <PlatformTags platforms={a.platforms} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div class="trust-strip">
-        <span class="pill pill-success">On the Mac App Store</span>
-        <span class="pill">One-time purchase, no subscription</span>
-        <span class="pill">Local-only — no account, no telemetry</span>
-        <span class="pill">20 APIs on RapidAPI</span>
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-mac" src={heroMac.shot.src} srcset={heroMac.shot.srcset} sizes="(max-width: 900px) 92vw, 560px" alt="" width="1280" height="800" fetchpriority="high" decoding="async" />
+        <img class="hero-phone hero-phone-a" src={flipside.shot.src} alt="" width="480" height="1043" decoding="async" />
+        <img class="hero-phone hero-phone-b" src={trailsift.shot.src} alt="" width="480" height="853" decoding="async" />
       </div>
     </div>
   </section>
 
-  <section class="section" id="apps">
+  <section class="section" id="mac">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">macOS Apps</span>
-        <h2>Local-first Mac utilities</h2>
+        <h2>On your Mac</h2>
         <p>
-          Native SwiftUI apps that run entirely on your Mac — no account, no telemetry, nothing
-          uploaded. One-time purchase, never a subscription. PrecisDesk is live on the Mac App Store,
-          and Twinkeep on the Mac App Store and direct.
+          On the Mac App Store. Twinkeep and PrecisDesk also come direct, with a free 7-day trial.
         </p>
-        <a class="section-link" href="/apps/">Explore the Mac apps &rarr;</a>
       </div>
-      <div class="card-grid">
-        {liveApps.map((a) => {
-          const icon = (a as { icon?: string }).icon;
-          return (
-            <a class="card app-home-card" href={`/apps/${a.slug}/`}>
-              {icon && <img class="app-home-icon" src={icon} alt="" width="48" height="48" decoding="async" />}
-              <h3>{a.name}</h3>
-              <p>{(a as { tagline?: string }).tagline || a.shortDescription}</p>
-              <span class="card-meta">
-                <span class="pill pill-accent">{a.os}</span>
-                {a.price && <span class="card-price">{a.price}</span>}
-                <span class="pill pill-success">Live</span>
-              </span>
+      <div class="mac-list">
+        {macCatalog.map((a) => (
+          <article class="mac-app">
+            <a class="mac-shot" href={a.href} tabindex="-1" aria-hidden="true">
+              <img src={a.shot.src} srcset={a.shot.srcset} sizes="(max-width: 800px) 92vw, 500px" alt={a.shot.alt} width={a.shot.width} height={a.shot.height} loading="lazy" decoding="async" />
             </a>
-          );
-        })}
-        {soonApps.map((a) => (
-          <a class="card" href={`/apps/${a.slug}/`}>
-            <h3>{a.name}</h3>
-            <p>{a.shortDescription}</p>
-            <span class="card-meta">
-              <span class="pill pill-accent">{a.os}</span>
-              <span class="pill">Coming soon</span>
-            </span>
-          </a>
-        ))}
-      </div>
-
-      {twinkeepFeatures.length > 0 && (
-        <div class="home-feature-links">
-          <p class="home-feature-lead">Inside Twinkeep:</p>
-          <ul>
-            {twinkeepFeatures.map((f) => (
-              <li><a href={`/apps/twinkeep/${f.slug}/`}>{f.name}</a></li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  </section>
-
-  <section class="section section-alt" id="apis">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Developer APIs</span>
-        <h2>Data, documents, and infrastructure APIs</h2>
-        <p>
-          Normalize messy real-world data, validate JSON, extract tables from PDFs, redact
-          PII, and more. Every API is stateless, documented, and live on RapidAPI with a free
-          tier.
-        </p>
-        <a class="section-link" href="/apis/">View all {apis.length} APIs &rarr;</a>
-      </div>
-      <div class="card-grid">
-        {featuredApis.map((api) => (
-          <a class="card" href={`/apis/${api.slug}/`}>
-            <h3>{api.name}</h3>
-            <p>{api.blurb}</p>
-            <span class="card-meta"><span class="pill pill-accent">{api.category}</span></span>
-          </a>
+            <div class="mac-text">
+              <p class="app-line"><img src={a.icon} alt="" width="52" height="52" loading="lazy" decoding="async" /> <PlatformTags platforms={a.platforms} /></p>
+              <h3><a href={a.href}>{a.name}</a></h3>
+              <p class="does">{a.does}</p>
+              <p>{a.summary}</p>
+              <p class="facts">{a.price}<br />{a.requires}</p>
+              <StoreButtons stores={a.stores} name={a.name} />
+            </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section" id="workflows">
+  <section class="section phones" id="phone">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Automation Workflows</span>
-        <h2>Ready-to-run automation workflow templates</h2>
-        <p>
-          Import into n8n, connect your accounts, and go. AI-powered inbox assistants, lead
-          routers, expense trackers, and Slack alerting — sold on Gumroad and published on the
-          n8n creator marketplace.
-        </p>
-        <a class="section-link" href="/workflows/">View all {workflows.length} automation workflows &rarr;</a>
+        <h2>On your phone</h2>
+        <p>One for the side of the camera you’re standing on. One for the camera strapped to a tree.</p>
       </div>
-      <div class="card-grid">
-        {featuredWorkflows.map((w) => (
-          <a class="card" href={`/workflows/${w.slug}/`}>
-            <h3>{w.name}</h3>
-            <p>{w.shortDescription}</p>
-            <span class="card-meta">
-              {w.price && <span class="card-price">{w.price}</span>}
-              {w.n8nListed && <span class="pill pill-success">Free version on n8n</span>}
-            </span>
-          </a>
+      <div class="phone-list">
+        {[flipside, trailsift].map((a) => (
+          <article class:list={['phone-app', `phone-${a.id}`]}>
+            <div class="phone-text">
+              <p class="app-line"><img src={a.icon} alt="" width="52" height="52" loading="lazy" decoding="async" class="round" /> <PlatformTags platforms={a.platforms} /></p>
+              <h3><a href={a.href}>{a.name}</a></h3>
+              <p class="does">{a.does}</p>
+              <p>{a.summary}</p>
+              <p class="facts">{a.price}<br />{a.requires}</p>
+              <StoreButtons stores={a.stores} name={a.name} compact />
+            </div>
+            <a class="phone-shot" href={a.href} tabindex="-1" aria-hidden="true">
+              <img src={a.shot.src} srcset={a.shot.srcset} sizes="220px" alt={a.shot.alt} width={a.shot.width} height={a.shot.height} loading="lazy" decoding="async" />
+            </a>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="who">
+  <section class="section" id="articles">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Who we are</span>
-        <h2>Senior engineers, productizing what works</h2>
-        <p>
-          We are a group of senior software engineer contractors. When we build something on a
-          client project that solves a general problem, we productize it and publish it on the
-          right marketplace — apps for Mac, APIs on RapidAPI, automations on n8n and Gumroad.
-          We are
-          <a href="https://n8n.io/creators/precision-tech/" rel="noopener"> verified n8n creators</a>.
-        </p>
-        <a class="section-link" href="/about/">More about us &rarr;</a>
+        <h2>Articles</h2>
+        <p>Answers to questions people ask about trail cameras, phone cameras and Macs.</p>
+        <a class="section-link" href="/blog/">All articles</a>
       </div>
+      <div class="acards">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section promise">
+    <div class="wrap promise-in">
+      <h2>How we make them</h2>
+      <dl>
+        <div><dt>Your files stay put</dt><dd>Photos, recordings and documents are handled on your own device. We have no server to send them to.</dd></div>
+        <div><dt>You pay once, or not at all</dt><dd>Some are free, some cost a little, none of them rents itself to you by the month.</dd></div>
+        <div><dt>A person answers</dt><dd>Write to <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>, or start at <a href="/support/">Support</a>.</dd></div>
+      </dl>
     </div>
   </section>
 </Base>
 
 <style>
-  .home-feature-links {
-    margin-top: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px 14px;
+  .hero { background: linear-gradient(180deg, #f3f6fc 0%, #ffffff 100%); padding: 56px 0 48px; overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 44px; align-items: center; }
+  .hero h1 { font-size: clamp(2rem, 4.1vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 16px; text-wrap: balance; }
+  .hero-sub { font-size: 1.14rem; color: var(--ink-soft); margin: 0 0 24px; max-width: 34rem; }
+  .hero-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .hero-list a { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 8px 12px 8px 8px; margin-left: -8px; border-radius: 14px; color: var(--ink); }
+  .hero-list a:hover { background: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(15, 23, 42, .08); }
+  .hero-list img { width: 44px; height: 44px; border-radius: 10px; }
+  .hero-list strong { display: block; line-height: 1.25; }
+  .hero-does { display: block; font-size: 0.89rem; color: var(--muted); line-height: 1.35; }
+  .hero-art { position: relative; min-height: 470px; }
+  .hero-art img { position: absolute; box-shadow: 0 24px 60px rgba(15, 23, 42, .18); }
+  .hero-mac { width: 108%; max-width: none !important; height: auto; top: 0; left: 0; border-radius: 14px; border: 1px solid var(--border); }
+  .hero-phone { border-radius: 22px; border: 5px solid #111827; background: #111827; }
+  .hero-phone-a { width: 152px; height: auto; right: 4%; top: 128px; }
+  .hero-phone-b { width: 152px; height: auto; right: 40%; top: 196px; }
+
+  .section-head h2 { letter-spacing: -0.025em; }
+  .app-line { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+  .app-line img { width: 52px; height: 52px; border-radius: 12px; }
+  .does { font-weight: 650; color: var(--ink); margin: 2px 0 8px !important; }
+  .facts { color: var(--muted); font-size: .9rem; line-height: 1.5; margin: 0 0 16px !important; }
+
+  .mac-list { display: grid; gap: 60px; }
+  .mac-app { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+  .mac-app:nth-child(even) .mac-shot { order: 2; }
+  .mac-shot img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 16px 44px rgba(15, 23, 42, .11); }
+  .mac-text h3, .phone-text h3 { font-size: 1.6rem; letter-spacing: -0.025em; margin: 0; }
+  .mac-text h3 a, .phone-text h3 a { color: inherit; }
+  .mac-text p, .phone-text p { margin: 0 0 12px; }
+
+  .phones { background: #f3f6fc; }
+  .phone-list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .phone-app { display: grid; grid-template-columns: 1fr 180px; gap: 24px; border-radius: 22px; padding: 30px 30px 0; overflow: hidden; background: #fff; border: 1px solid var(--border); }
+  .phone-flipside { background: linear-gradient(160deg, #fff 45%, #ffedd5 100%); }
+  .phone-trailsift { background: linear-gradient(160deg, #fff 45%, #dcefe2 100%); }
+  .phone-text { padding-bottom: 30px; }
+  .phone-text p:not(.app-line):not(.facts):not(.does) { font-size: .98rem; color: var(--ink-soft); }
+  .phone-shot { align-self: end; display: block; height: 340px; overflow: hidden; border-radius: 20px 20px 0 0; border: 5px solid #111827; border-bottom: 0; }
+  .phone-shot img { width: 100%; height: auto; display: block; }
+
+  .acards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+  .promise { border-top: 1px solid var(--border); }
+  .promise h2 { margin: 0 0 18px; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .promise dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0; }
+  .promise dt { font-weight: 700; margin-bottom: 4px; }
+  .promise dd { margin: 0; color: var(--ink-soft); font-size: .97rem; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 34px 0 34px; }
+    .hero-in, .mac-app, .phone-list { grid-template-columns: 1fr; gap: 26px; }
+    .mac-app:nth-child(even) .mac-shot { order: 0; }
+    .hero-art { min-height: 0; aspect-ratio: 16 / 12.5; }
+    .hero-mac { width: 100%; }
+    .hero-phone-a { width: 24%; right: 3%; top: 26%; }
+    .hero-phone-b { width: 24%; right: 36%; top: 42%; }
+    .promise dl { grid-template-columns: 1fr; gap: 18px; }
   }
-  .home-feature-links .home-feature-lead {
-    margin: 0;
-    font-weight: 600;
-    color: var(--muted);
+  @media (max-width: 640px) {
+    .acards { grid-template-columns: 1fr; }
+    .phone-app { grid-template-columns: 1fr; padding: 24px 22px 0; }
+    .phone-text { padding-bottom: 0; }
+    .phone-shot { width: 190px; justify-self: center; height: 280px; }
+    .hero-list a { grid-template-columns: 44px 1fr; }
+    .hero-list .ptags, .hero-list a > :global(.ptags) { grid-column: 2; margin-top: -8px; }
   }
-  .home-feature-links ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    margin: 0;
-    padding: 0;
-  }
-  .home-feature-links a { font-size: 0.95rem; }
-  .app-home-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 11px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
-    margin-bottom: 10px;
-  }
-  .hero-home {
-    padding: 88px 0 56px;
-    text-align: left;
-  }
-  .hero-home h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    margin: 0 0 20px;
-    max-width: 800px;
-  }
-  .hero-sub {
-    font-size: 1.15rem;
-    color: var(--muted);
-    max-width: 640px;
-    margin: 0 0 28px;
-  }
-  .hero-ctas { margin-bottom: 28px; }
-  .trust-strip { display: flex; gap: 10px; flex-wrap: wrap; }
 </style>

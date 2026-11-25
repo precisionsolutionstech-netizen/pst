@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { catalog } from '../data/catalog';
 
 export interface Props {
   title: string;
@@ -11,8 +12,12 @@ export interface Props {
   ogImage?: string;
   /** Extra JSON-LD objects to inject (already-built plain objects). */
   jsonLd?: object[];
-  /** Which top nav item is active: "apis" | "workflows" | "apps" | "ios-apps" | "blog" | "about" | "home" */
+  /** Which top nav item is active: "apps" | "articles" | "support" | "about" | "home" | "apis" | "workflows" */
   active?: string;
+  /** Off for pages that must not be indexed (404). */
+  index?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const SITE = 'https://precisionsolutionstech.com';
@@ -21,9 +26,12 @@ const {
   description,
   path,
   ogType = 'website',
-  ogImage = '/og-default.jpg',
+  ogImage = '/og/default.jpg',
   jsonLd = [],
   active = '',
+  index = true,
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 const canonical = `${SITE}${path}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE}${ogImage}`;
@@ -37,16 +45,18 @@ const globalLd = [
     url: `${SITE}/`,
     logo: `${SITE}/logo.png`,
     description:
-      'Senior software engineers publishing production-grade developer APIs, automation workflows, and macOS apps.',
+      'Independent maker of apps for Mac, iPhone and Android: Twinkeep, PrecisDesk, Assay, Flipside and TrailSift.',
     email: 'hello@precisionsolutionstech.com',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      email: 'hello@precisionsolutionstech.com',
-      url: `${SITE}/about/`,
+      email: 'support@precisionsolutionstech.com',
+      url: `${SITE}/support/`,
       availableLanguage: 'English',
     },
     sameAs: [
+      'https://apps.apple.com/us/developer/id1210466022',
+      'https://play.google.com/store/apps/developer?id=Precision+Solutions+Tech',
       'https://n8n.io/creators/precision-tech/',
       'https://solutionsprecision.gumroad.com/',
       'https://rapidapi.com/user/precisionsolutionstech',
@@ -71,13 +81,13 @@ const allLd = [...globalLd, ...jsonLd];
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Precision Solutions Tech" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={index ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex'} />
+    {index && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="Precision Solutions Tech — Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Precision Solutions Tech: Articles" href="/rss.xml" />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -85,6 +95,8 @@ const allLd = [...globalLd, ...jsonLd];
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Precision Solutions Tech" />
     <meta property="og:image" content={ogImageUrl} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -114,12 +126,9 @@ const allLd = [...globalLd, ...jsonLd];
           <span class="brand-name">Precision Solutions Tech</span>
         </a>
         <nav class="site-nav" aria-label="Main">
-          <a href="/" aria-current={active === 'home' ? 'page' : undefined}>Home</a>
-          <a href="/apps/" aria-current={active === 'apps' ? 'page' : undefined}>Mac Apps</a>
-          <a href="/ios-apps/" aria-current={active === 'ios-apps' ? 'page' : undefined}>iOS Apps</a>
-          <a href="/apis/" aria-current={active === 'apis' ? 'page' : undefined}>APIs</a>
-          <a href="/workflows/" aria-current={active === 'workflows' ? 'page' : undefined}>Workflows</a>
-          <a href="/blog/" aria-current={active === 'blog' ? 'page' : undefined}>Blog</a>
+          <a href="/apps/" aria-current={active === 'apps' ? 'page' : undefined}>Apps</a>
+          <a href="/blog/" aria-current={active === 'articles' ? 'page' : undefined}>Articles</a>
+          <a href="/support/" aria-current={active === 'support' ? 'page' : undefined}>Support</a>
           <a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>About</a>
         </nav>
       </div>
@@ -141,37 +150,35 @@ const allLd = [...globalLd, ...jsonLd];
               </svg>
               Precision Solutions Tech
             </p>
+            <p>Apps for Mac, iPhone and Android. No accounts, no ads, no subscriptions.</p>
             <p>
-              Production-grade developer APIs, automation workflows, and macOS apps — built by
-              senior software engineers.
-            </p>
-            <p>
-              Contact:
-              <a href="mailto:hello@precisionsolutionstech.com">hello@precisionsolutionstech.com</a>
+              <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
             </p>
           </div>
           <div>
-            <h3>Products</h3>
+            <h3>Apps</h3>
             <ul>
-              <li><a href="/apps/">macOS Apps</a></li>
-              <li><a href="/apis/">Developer APIs</a></li>
-              <li><a href="/workflows/">Automation Workflows</a></li>
+              {catalog.map((a) => (
+                <li><a href={a.href}>{a.name}</a> <span class="footer-for">{a.platforms.join(', ')}</span></li>
+              ))}
+              <li><a href="/apps/">All apps</a></li>
             </ul>
           </div>
           <div>
-            <h3>Company</h3>
+            <h3>More</h3>
             <ul>
-              <li><a href="/blog/">Blog</a></li>
-              <li><a href="/about/">About us</a></li>
-              <li><a href="/legal/privacy/">Privacy Policy</a></li>
-              <li><a href="https://n8n.io/creators/precision-tech/" rel="noopener">n8n creator profile</a></li>
+              <li><a href="/blog/">Articles</a></li>
+              <li><a href="/support/">Support</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/legal/privacy/">Privacy</a></li>
+              <li><a href="/rss.xml">RSS</a></li>
             </ul>
           </div>
           <div>
-            <h3>Marketplaces</h3>
+            <h3>Developer tools</h3>
             <ul>
-              <li><a href="https://rapidapi.com/user/precisionsolutionstech" rel="noopener">RapidAPI</a></li>
-              <li><a href="https://solutionsprecision.gumroad.com/" rel="noopener">Gumroad</a></li>
+              <li><a href="/apis/">APIs</a></li>
+              <li><a href="/workflows/">n8n workflows</a></li>
             </ul>
           </div>
         </div>

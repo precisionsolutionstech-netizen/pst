@@ -65,9 +65,9 @@
     {
       "slug": "review",
       "name": "Review",
-      "title": "Compare Similar Photos Side by Side on Mac | Twinkeep Review",
-      "metaDescription": "Compare near-duplicate photos full size, side by side. Synced zoom to 100%, a difference strip for dimensions, size, camera and date, one-key marking.",
-      "h1": "Review: see both photos full size, side by side",
+      "title": "Similar Photo Finder for Mac: Compare Side by Side | Twinkeep",
+      "metaDescription": "Find similar photos on your Mac, not just identical ones. See both full size, side by side, with zoom in sync and the differences listed, then keep one.",
+      "h1": "Find similar photos on a Mac and compare them side by side",
       "kicker": "Twinkeep feature guide",
       "summary": "Review is where Twinkeep sends the photos it will not decide for you — the same shot re-cropped, re-exported, or resaved. It puts two copies on screen at full size, with synced zoom and a strip showing exactly what differs, so you can pick a keeper in about a second.",
       "hero": {
@@ -127,9 +127,9 @@
     {
       "slug": "exact",
       "name": "Exact duplicates",
-      "title": "Find Exact Duplicate Files on Mac — Photos, Video & Audio | Twinkeep",
-      "metaDescription": "Find byte-identical duplicate files on your Mac using SHA-256 content hashing. Extras are quarantined automatically, whatever they are named.",
-      "h1": "Exact duplicates: identical files, found by content",
+      "title": "Find Duplicate Files and Photos on a Mac | Twinkeep",
+      "metaDescription": "Find duplicate photos, videos, music and documents on a Mac by what’s inside them, not by name. Extras go to Quarantine, where you can get them back.",
+      "h1": "Find exact duplicate files on a Mac, whatever they’re called",
       "kicker": "Twinkeep feature guide",
       "summary": "Exact duplicates are files whose contents are byte-for-byte identical, no matter what they are called or where they live. Twinkeep finds them by hashing content rather than comparing names, keeps the best copy, and quarantines the rest for you.",
       "hero": {
@@ -180,7 +180,8 @@
       ],
       "related": [
         "review",
-        "quarantine"
+        "quarantine",
+        "compress-photos-and-video"
       ]
     },
     {
@@ -367,9 +368,9 @@
     {
       "slug": "disk-analysis",
       "name": "Disk Analysis",
-      "title": "See What Is Taking Up Space on Your Mac | Twinkeep Disk Analysis",
+      "title": "What Is Taking Up Space on My Mac? | Twinkeep",
       "metaDescription": "Find the folders using the most disk space on your Mac. Twinkeep walks your real home folders and rolls up media libraries instead of exploding them.",
-      "h1": "Disk Analysis: find what is actually using your space",
+      "h1": "See what is taking up space on your Mac",
       "kicker": "Twinkeep feature guide",
       "summary": "Disk Analysis walks your home folders and Applications and reports the biggest space consumers — with libraries collapsed and busy folders rolled up, so you get a readable answer instead of ten thousand files.",
       "hero": {
@@ -587,15 +588,70 @@
         "memory-relief",
         "junk-sweep"
       ]
+    },
+    {
+      "slug": "compress-photos-and-video",
+      "name": "Compress photos and video",
+      "title": "Compress Photos and Videos on a Mac | Twinkeep",
+      "metaDescription": "Compress photos and videos on a Mac. Choose the quality, 1080p, 720p or 480p, and decide what happens to each original before anything is replaced.",
+      "h1": "Compress photos and videos on a Mac without losing the originals",
+      "kicker": "Twinkeep feature guide",
+      "summary": "Drop in photos, videos or a whole folder and Twinkeep makes smaller versions. What happens to the originals is a separate choice, and what it costs is written next to it before you press the button.",
+      "hero": {
+        "src": "/apps/twinkeep/gallery/13-compress.png",
+        "alt": "Twinkeep Compress on a Mac with photos and a video queued, and four choices for what happens to the originals"
+      },
+      "whatFor": "<p>Compressing a folder doesn’t free any space by itself. You have a small new file and a large old file, so you are now using more space than when you started. The space comes back when the originals go, and that’s the part worth being careful about.</p><p>Twinkeep asks about it directly. You can send originals to Quarantine and restore any of them later, put them in the Trash, leave them alone, or delete them for good.</p>",
+      "steps": [
+        {
+          "title": "Add files",
+          "body": "Open <strong>Compress</strong> and drop in photos, videos or a folder, or click <em>Choose Files…</em>. Anything that isn’t a photo or video is ignored."
+        },
+        {
+          "title": "Set the photo quality",
+          "body": "Use the quality slider, and save as the same format, HEIC or JPEG. HEIC is the smallest for the same quality; JPEG opens anywhere."
+        },
+        {
+          "title": "Set the video size",
+          "body": "<strong>1080p</strong> for most 4K phone video, <strong>720p</strong> for clips you’ll watch on a phone, <strong>480p</strong> for a record of something rather than something to watch. Video is saved as HEVC where the file allows it."
+        },
+        {
+          "title": "Choose what happens to the originals",
+          "body": "Quarantine, keep, Trash, or delete permanently. Each shows what it frees, and when."
+        },
+        {
+          "title": "Compress",
+          "body": "The button says how many files it will do. You can stop part way."
+        }
+      ],
+      "reference": "<h2>What you lose</h2><ul><li>Compression throws away detail. At a sensible quality it’s hard to see; it doesn’t come back.</li><li>Depth maps and HDR extras inside a HEIC aren’t copied into the smaller file. Don’t compress photos whose background blur you may want to change later.</li><li>PNG, TIFF and GIF files are left alone when you keep the same format.</li></ul><h2>Just the photo</h2><p>A Live Photo carries a short video, with sound. <strong>Just the photo</strong> keeps the picture at full quality and leaves out the motion clip, its audio and the other extras. You can also drop the location and camera details.</p><h2>Other ways</h2><p>For one photo, Preview’s <em>File › Export</em> has a quality slider and costs nothing. For a photo that has to fit an upload limit, <a href=\"/apps/assay/reduce-image-size-mac/\">Assay’s Make Smaller</a> is free and aims for a file size. Before compressing a whole library, <a href=\"/apps/twinkeep/exact/\">remove the duplicates</a> first. There’s no point making three copies of a photo smaller.</p>",
+      "faq": [
+        {
+          "q": "Does compressing photos on a Mac lose quality?",
+          "a": "Yes, a little at high settings and visibly at low ones. Twinkeep’s middle settings are hard to tell apart from the original at normal viewing size. Keep originals of anything you may print large."
+        },
+        {
+          "q": "Can I get the original back?",
+          "a": "If you chose Quarantine, yes, until you empty it. From the Trash, until you empty that. If you chose to delete permanently, no."
+        },
+        {
+          "q": "Why didn’t compressing free any space?",
+          "a": "Because the originals are still there. Space comes back when you empty Quarantine or the Trash, or right away if you chose to delete them."
+        }
+      ],
+      "related": [
+        "exact",
+        "review"
+      ]
     }
   ],
   "precisdesk": [
     {
       "slug": "screenshots",
       "name": "Screenshots",
-      "title": "Mac Screenshot App — Area, Window or Full Screen | PrecisDesk",
-      "metaDescription": "Take a screenshot of an area, a single window, or the whole screen on macOS, then annotate, copy or save it straight from the overlay.",
-      "h1": "Screenshots: capture an area, a window, or the whole screen",
+      "title": "Screenshot App for Mac: Straight to the Clipboard | PrecisDesk",
+      "metaDescription": "Take a Mac screenshot of an area, a window or the whole screen, paste it straight away, and mark it up or blur part of it before you send it.",
+      "h1": "Mac screenshots: area, window or whole screen, ready to paste",
       "kicker": "PrecisDesk feature guide",
       "summary": "Pick a region with the crosshair, click a single window, or grab an entire display. Every shot lands in a Quick Access overlay where you can annotate it, copy it, or send it somewhere — before it ever becomes a file you have to go looking for.",
       "hero": {
@@ -638,19 +694,24 @@
         {
           "q": "Does it need Screen Recording permission?",
           "a": "Yes — macOS requires the Screen Recording permission for any app that captures the screen, including for still screenshots. PrecisDesk asks for it on first use and nothing is captured until you grant it."
+        },
+        {
+          "q": "Can a Mac screenshot go straight to the clipboard?",
+          "a": "Yes. In PrecisDesk 1.1.2 new screenshots are copied as you take them, ready to paste, and you can turn that off in Settings. 1.1.2 is on the Mac App Store now; in the direct download, press Copy in the overlay until its next update. macOS can do it too: add Control to the usual shortcut, so Shift-Control-Command-4 copies an area instead of saving it."
         }
       ],
       "related": [
         "annotate",
-        "capture-history"
+        "capture-history",
+        "qr-code-generator"
       ]
     },
     {
       "slug": "screen-recording",
       "name": "Screen recording",
-      "title": "Mac Screen Recorder with Mic, System Audio and Keystrokes | PrecisDesk",
-      "metaDescription": "Record your Mac screen to MP4 with microphone and system audio, cursor highlights and on-screen keystrokes, then trim it without leaving the app.",
-      "h1": "Screen recording: record the screen, your voice, and what you press",
+      "title": "Screen Recorder for Mac With Audio and Webcam | PrecisDesk",
+      "metaDescription": "Record your Mac’s screen with system audio and your microphone, show clicks and keys, add your webcam, then trim it and save MP4 or GIF in the same app.",
+      "h1": "Record your Mac’s screen with audio, webcam and the keys you press",
       "kicker": "PrecisDesk feature guide",
       "summary": "Record a display or a region to MP4, with your microphone and the audio coming out of your Mac. Turn on click highlights and on-screen keystrokes when you are recording a walkthrough, and hide PrecisDesk itself so it never appears in the video.",
       "hero": {
@@ -758,9 +819,9 @@
     {
       "slug": "webcam-pip",
       "name": "Webcam picture-in-picture",
-      "title": "Webcam Picture-in-Picture for Mac Screen Recording | PrecisDesk",
+      "title": "Record a Mac Screen With Your Webcam in the Corner | PrecisDesk",
       "metaDescription": "Put your camera on a screen recording as a circle or rounded rectangle, and move it on the timeline afterwards so it never covers what matters.",
-      "h1": "Webcam picture-in-picture, placed after you record",
+      "h1": "Record your screen with your webcam, and decide where it goes later",
       "kicker": "PrecisDesk feature guide",
       "summary": "Record your camera alongside the screen and decide where it goes later. Move it between corners partway through, resize it, make it a circle, give it a border, or hide it entirely for the sections where nobody needs to see you.",
       "hero": {
@@ -868,9 +929,9 @@
     {
       "slug": "window-snapping",
       "name": "Window snapping",
-      "title": "Mac Window Manager — Halves, Thirds, Sixths and Shortcuts | PrecisDesk",
+      "title": "Mac Window Manager With Keyboard Shortcuts | PrecisDesk",
       "metaDescription": "Move and resize Mac windows from the keyboard: halves, quarters, thirds, sixths, size cycling and a snap palette, without dragging anything.",
-      "h1": "Window snapping: put a window where you want it, from the keyboard",
+      "h1": "Snap Mac windows into place with keyboard shortcuts",
       "kicker": "PrecisDesk feature guide",
       "summary": "Halves and quarters, thirds and sixths, size cycling and grid placement — each with a keyboard shortcut, and a visual palette when you would rather point at where the window should go.",
       "hero": {
@@ -923,16 +984,16 @@
     {
       "slug": "saved-layouts",
       "name": "Saved layouts",
-      "title": "Restore Mac Window Layout After Unplugging a Monitor | PrecisDesk",
+      "title": "Put Mac Windows Back After Unplugging a Monitor | PrecisDesk",
       "metaDescription": "Unplug a monitor and macOS piles every window onto one screen. PrecisDesk remembers where they were for each set of displays and puts them back.",
-      "h1": "Put my windows back: layouts that survive a monitor being unplugged",
+      "h1": "Put your Mac windows back after a monitor is unplugged",
       "kicker": "PrecisDesk feature guide",
       "summary": "Undock your laptop and every window piles onto the built-in screen — and stays piled when you plug back in. PrecisDesk remembers the arrangement for each set of monitors you use, and restores it when that set comes back.",
       "hero": {
         "src": "/apps/precisdesk/features/07-saved-layouts.png",
         "alt": "PrecisDesk Layouts page: put windows back when monitors change, and saved per-app layouts"
       },
-      "whatFor": "<p>This is the one macOS still has no answer for. Unplug the monitor, all your windows crowd onto the screen you have left. Plug it back in, and they stay crowded. Everyone who docks a laptop rebuilds their layout by hand, several times a day, forever.</p><p><strong>PrecisDesk</strong> fingerprints the set of displays you are currently using and remembers where your windows sit on it. Change monitors and it recognises the new arrangement; come back to one it has seen before and it can put everything back where it was.</p><p>It is <strong>off by default</strong>, deliberately — it moves windows you did not ask it to move. Turn it on and it saves your current arrangement immediately.</p>",
+      "whatFor": "<p>Unplug the monitor and all your windows crowd onto the screen you have left. Plug it back in and macOS may put some of them back, or it may not. If you dock a laptop twice a day, you know which way it usually goes.</p><p><strong>PrecisDesk</strong> fingerprints the set of displays you are currently using and remembers where your windows sit on it. Change monitors and it recognises the new arrangement; come back to one it has seen before and it can put everything back where it was.</p><p>It is <strong>off by default</strong>, deliberately — it moves windows you did not ask it to move. Turn it on and it saves your current arrangement immediately.</p>",
       "steps": [
         {
           "title": "Open the Layouts page",
@@ -967,7 +1028,7 @@
         },
         {
           "q": "Can macOS not already do this?",
-          "a": "No. This is the gap PrecisDesk was built to fill — macOS has never restored window positions across a display change."
+          "a": "Partly. macOS sometimes returns windows to a display when it is reconnected, but it doesn’t save an arrangement you choose or let you put it back on demand. That is what this is for."
         }
       ],
       "related": [
@@ -1033,9 +1094,9 @@
     {
       "slug": "annotate",
       "name": "Annotate and redact",
-      "title": "Annotate, Blur and Redact Screenshots on Mac | PrecisDesk",
-      "metaDescription": "Mark up a screenshot with arrows, shapes, text and step counters, blur or pixelate anything private, and copy text out of the image with OCR.",
-      "h1": "Annotate: arrows, redaction, and text you can copy out of a picture",
+      "title": "How to Blur Part of a Screenshot on a Mac | PrecisDesk",
+      "metaDescription": "Blur or pixelate part of a screenshot on a Mac, add arrows, boxes and numbered steps, and copy text out of a picture. Edits are kept so you can change them.",
+      "h1": "Blur part of a screenshot, add arrows, and copy the text out of it",
       "kicker": "PrecisDesk feature guide",
       "summary": "Mark up a capture with arrows, boxes, freehand and text. Blur or pixelate anything that should not be shared. Then pull the text straight out of the image with on-device OCR, or lift an exact colour with the picker.",
       "hero": {
@@ -1069,7 +1130,7 @@
       "faq": [
         {
           "q": "Is blurring safe to share?",
-          "a": "Yes. Blur and pixelate are applied to the exported image, not drawn as an overlay that could be removed. What comes out has the pixels rewritten."
+          "a": "The blur is part of the exported image, not a layer someone can peel off. But a light blur or pixelation over text can sometimes be guessed from its shape. For passwords, account numbers and anything else that matters, cover it with a filled rectangle instead."
         },
         {
           "q": "Can I edit an annotation after saving?",
@@ -1139,6 +1200,65 @@
         "screenshots",
         "screen-recording"
       ]
+    },
+    {
+      "slug": "qr-code-generator",
+      "name": "QR code generator",
+      "title": "QR Code Generator for Mac, With Your Logo | PrecisDesk",
+      "metaDescription": "Make QR codes on a Mac for links, Wi-Fi and contacts. Put your logo in the middle, pick colors from it, and have each code scanned before you save it.",
+      "h1": "Make a QR code on a Mac, with your logo in the middle",
+      "kicker": "PrecisDesk feature guide",
+      "summary": "PrecisDesk makes QR codes for links, text, Wi-Fi, contacts, email, phone numbers and text messages. Add a logo, choose the colors, or turn a picture into a code. Each one is scanned before you can save it, which is the step people usually skip until after the printer has delivered 500 flyers.",
+      "hero": {
+        "src": "/apps/precisdesk/features/11-qr-logo.png",
+        "alt": "PrecisDesk QR Code screen on a Mac with a logo in the center of the code and colors picked from the logo"
+      },
+      "whatFor": "<p>Most QR code websites work fine. Some of them also make a “dynamic” code, which points at their server first and at your page second. If they close, or the free period ends, every poster you printed ends too.</p><p>PrecisDesk makes plain codes: the link or the Wi-Fi password is inside the code itself, so there is no account, no expiry date and nobody in the middle. The trade-off is that you can’t change where a printed code points, and you can’t count scans.</p><p><strong>Availability:</strong> QR codes are in PrecisDesk 1.1.2, on the Mac App Store now. The direct download gets them in its next update.</p>",
+      "steps": [
+        {
+          "title": "Open QR Code",
+          "body": "Choose <strong>QR Code</strong> in PrecisDesk, or <em>Create QR Code…</em> from the menu bar icon."
+        },
+        {
+          "title": "Choose what it holds",
+          "body": "Link, Text, Wi-Fi, Contact, Email, Phone or Text Message. For Wi-Fi, enter the network name, security and password; phones that scan it offer to join."
+        },
+        {
+          "title": "Pick a look",
+          "body": "<strong>Standard</strong> is best for business cards and small labels. <strong>Picture</strong> makes the code look like a photo or artwork and wants to be printed large."
+        },
+        {
+          "title": "Add your logo and colors",
+          "body": "Drop a logo in the well, or paste it. PrecisDesk suggests color schemes taken from it: Match, Tonal, Contrast or Accent. Change the dot and corner shapes, the margin and the frame if you like."
+        },
+        {
+          "title": "Check it, then save it",
+          "body": "The preview shows what the code scans as. Copy it, save it as PNG, print it, or save it as SVG for a designer (codes without a picture)."
+        }
+      ],
+      "reference": "<h2>Making a code that scans</h2><ul><li><strong>Dark on light.</strong> Many scanners expect a dark code on a light background. Reversed colors are a gamble.</li><li><strong>Keep the margin.</strong> The empty border is part of the code.</li><li><strong>Keep the link short.</strong> More text means smaller dots, and smaller dots need a bigger print.</li><li><strong>A logo covers real data.</strong> Error correction makes up for it, up to a point, so PrecisDesk sets it to maximum when there’s a logo.</li><li><strong>Scan the print, not only the screen.</strong> Try it with a couple of phones at the distance people will actually stand.</li></ul><h2>If you need just one plain code</h2><p>The Shortcuts app that comes with your Mac has a <em>Generate QR Code</em> action. It’s free and it’s already there. It doesn’t do logos, colors or pictures.</p>",
+      "faq": [
+        {
+          "q": "Do the QR codes expire?",
+          "a": "No. The content is inside the code itself, so there is nothing to expire. A link still stops working if the page it points to is taken down."
+        },
+        {
+          "q": "Can I change where the code points after printing it?",
+          "a": "No. That needs a dynamic code, which goes through someone’s server. A simple way around it is to point the code at a page on your own site and change that page."
+        },
+        {
+          "q": "Will a QR code still scan with a logo in the middle?",
+          "a": "Usually, if the logo isn’t too big. QR codes have spare data for repairing damage. PrecisDesk uses the maximum amount with a logo and scans the result before you can save it."
+        },
+        {
+          "q": "Is the QR code generator free?",
+          "a": "It’s part of PrecisDesk, which costs $9.99 once, along with screenshots, screen recording and window management."
+        }
+      ],
+      "related": [
+        "screenshots",
+        "annotate"
+      ]
     }
   ],
   "assay": [
@@ -1146,7 +1266,7 @@
       "slug": "open-winmail-dat-on-mac",
       "name": "Open winmail.dat on a Mac",
       "title": "How to Open winmail.dat on a Mac — Free | Assay",
-      "metaDescription": "Got a winmail.dat attachment from an Outlook user? Open it on your Mac for free with Assay: read the email and save the attachments hidden inside. Nothing is uploaded.",
+      "metaDescription": "Got a winmail.dat attachment from Outlook? Open it on your Mac for free: read the email and save the attachments hidden inside. Nothing is uploaded.",
       "h1": "How to open a winmail.dat file on a Mac",
       "kicker": "Assay guide",
       "summary": "A winmail.dat is not a broken file. It is how Outlook packs an email's formatting and attachments, and Apple Mail cannot unpack it. Assay opens it for free: you see the message and save every attachment inside.",
@@ -1187,13 +1307,17 @@
       "related": [
         "convert-heic-to-jpg-on-mac",
         "remove-location-from-photos-mac"
-      ]
+      ],
+      "hero": {
+        "src": "/apps/assay/screenshots/winmail-dat.png",
+        "alt": "Assay opening a winmail.dat file from Outlook on a Mac, showing the email and its two attachments"
+      }
     },
     {
       "slug": "convert-heic-to-jpg-on-mac",
       "name": "Convert HEIC to JPG on a Mac",
-      "title": "Convert HEIC to JPG on a Mac — Free, No Upload | Assay",
-      "metaDescription": "Convert iPhone HEIC photos to JPG on your Mac for free with Assay. Choose the quality, see the file size before you save, and keep or remove the location. Nothing is uploaded.",
+      "title": "HEIC to JPG on a Mac: Free, No Upload | Assay",
+      "metaDescription": "Convert iPhone HEIC photos to JPG on your Mac for free. Choose the quality, see the size before you save, and keep or remove the location. No upload.",
       "h1": "How to convert HEIC to JPG on a Mac, for free",
       "kicker": "Assay guide",
       "summary": "iPhones save photos as HEIC, and plenty of websites, forms and Windows PCs still want JPG. Assay converts HEIC to JPG — or PNG, WebP, TIFF and more — for free, shows you the size before you save, and never uploads your photos.",
@@ -1220,7 +1344,7 @@
           "body": "For a whole folder, choose <em>File › Convert Many Files…</em> (<kbd>⇧⌘B</kbd>), add the folder, and pick JPEG. Assay converts and checks them all before anything is saved; saving a batch is part of Assay Unlock."
         }
       ],
-      "reference": "<h2>HEIC or JPG?</h2><p>A JPG of the same photo is usually larger than the HEIC — often twice the size at high quality — because JPEG is an older, less efficient format. If the JPG has to fit somewhere, use <em>Make Smaller</em> (<kbd>⌥⌘E</kbd>) instead: it has presets for email, Messages and WhatsApp, the web, and Discord and Slack.</p><p>PNG keeps every pixel exactly but makes a photo several times larger. It is the right choice for screenshots and drawings, rarely for photos.</p>",
+      "reference": "<h2>HEIC or JPG?</h2><p>A JPG of the same photo is usually larger than the HEIC — often twice the size at high quality — because JPEG is an older, less efficient format. If the JPG has to fit somewhere, use <a href=\"/apps/assay/reduce-image-size-mac/\">Make Smaller</a> (<kbd>⌥⌘E</kbd>) instead: it has presets for email, Messages and WhatsApp, the web, and Discord and Slack.</p><p>PNG keeps every pixel exactly but makes a photo several times larger. It is the right choice for screenshots and drawings, rarely for photos.</p>",
       "faq": [
         {
           "q": "Is converting HEIC to JPG really free?",
@@ -1232,19 +1356,23 @@
         },
         {
           "q": "Why not just use Preview?",
-          "a": "Preview can export a JPG one photo at a time. Assay also shows the size before saving, checks the result against the original, converts whole folders, writes WebP, and opens dozens of formats Preview cannot."
+          "a": "Preview and Finder’s Convert Image action are built in, free and fine for a few photos, and Finder can do several at once. Assay adds a size before you save, a choice about the location, a check of the result against the original, and formats Preview doesn’t write, such as WebP."
         }
       ],
       "related": [
-        "remove-location-from-photos-mac",
-        "open-winmail-dat-on-mac"
-      ]
+        "reduce-image-size-mac",
+        "remove-location-from-photos-mac"
+      ],
+      "hero": {
+        "src": "/apps/assay/screenshots/heic-to-jpg.png",
+        "alt": "Assay converting an iPhone HEIC photo to JPG on a Mac, with the JPEG size shown before saving"
+      }
     },
     {
       "slug": "excel-leading-zeros-csv",
       "name": "Stop Excel removing leading zeros",
       "title": "Stop Excel Removing Leading Zeros from a CSV on a Mac | Assay",
-      "metaDescription": "Excel strips leading zeros from ZIP codes and IDs, rounds long numbers and turns text into dates when you open a CSV. See exactly what it would change, free, and convert safely with Assay.",
+      "metaDescription": "Excel strips leading zeros from ZIP codes and turns text into dates when you open a CSV. See what it would change, free, and convert the file safely.",
       "h1": "Why Excel removes leading zeros from your CSV — and how to stop it",
       "kicker": "Assay guide",
       "summary": "Open a CSV in Excel and 02134 becomes 2134, a 16-digit account number ends in zeros, and “3-4” becomes 4 March. The CSV was fine; opening it is what changes it. Assay shows you every value Excel would change, for free, and converts the file so Excel cannot.",
@@ -1285,13 +1413,17 @@
       "related": [
         "convert-heic-to-jpg-on-mac",
         "open-winmail-dat-on-mac"
-      ]
+      ],
+      "hero": {
+        "src": "/apps/assay/screenshots/01-table.png",
+        "alt": "Assay showing a CSV as a table with the type of each column"
+      }
     },
     {
       "slug": "remove-location-from-photos-mac",
       "name": "Remove location from photos",
-      "title": "Remove Location and GPS from Photos on a Mac — Free | Assay",
-      "metaDescription": "Remove GPS location, camera and other hidden details from photos, PDFs and Office files on your Mac before you share them. Free in Assay; photos keep every pixel exactly.",
+      "title": "How to Remove Location From a Photo on a Mac | Assay",
+      "metaDescription": "Remove the GPS location, camera and other hidden details from photos, PDFs and Office files on a Mac before you share them. Free, and no pixels change.",
       "h1": "How to remove the location from a photo on a Mac",
       "kicker": "Assay guide",
       "summary": "Most phone photos record exactly where they were taken. Send one, post it, or attach it to a listing and that location goes with it. Assay shows what a photo gives away and removes it — free — without recompressing the picture.",
@@ -1332,6 +1464,65 @@
       "related": [
         "convert-heic-to-jpg-on-mac",
         "open-winmail-dat-on-mac"
+      ],
+      "hero": {
+        "src": "/apps/assay/screenshots/remove-location.png",
+        "alt": "Assay listing the GPS position, camera and date details in a photo before removing them"
+      }
+    },
+    {
+      "slug": "reduce-image-size-mac",
+      "name": "Reduce image size",
+      "title": "Reduce Image Size on a Mac: Free, No Upload | Assay",
+      "metaDescription": "Make a photo or PDF smaller on a Mac for email, WhatsApp, a web page or Discord. Assay shows the exact size before you save. Free, and nothing is uploaded.",
+      "h1": "How to reduce the size of an image on a Mac",
+      "kicker": "Assay guide",
+      "summary": "“File too large” usually means under 2 MB, under 1 MB, or a number the website keeps to itself until you get it wrong. Assay’s Make Smaller aims for a size, shows you the result, and leaves the original alone. It’s free.",
+      "hero": {
+        "src": "/apps/assay/screenshots/make-smaller.png",
+        "alt": "Assay’s Make Smaller sheet on a Mac with choices for email, Messages and WhatsApp, the web, and Discord and Slack"
+      },
+      "whatFor": "<p>There are two ways to make an image file smaller: fewer pixels, or more compression. Upload limits only care about the total, so doing it by hand means guessing, saving, checking the size in Finder and guessing again.</p><p><strong>Make Smaller</strong> does the guessing. Pick where the picture is going, or set your own longest side and size limit, and Assay works out the rest.</p>",
+      "steps": [
+        {
+          "title": "Open the picture or PDF",
+          "body": "Get <strong>Assay</strong> from the Mac App Store (free), then drag the file onto its window."
+        },
+        {
+          "title": "Choose Make Smaller",
+          "body": "<em>File › Make Smaller…</em> or <kbd>⌥⌘E</kbd>."
+        },
+        {
+          "title": "Say where it’s going",
+          "body": "Email, Messages and WhatsApp, the web, Discord and Slack, or Custom."
+        },
+        {
+          "title": "Choose the format",
+          "body": "Automatic is right for most pictures. JPEG opens everywhere. HEIC is smaller. PNG suits screenshots and drawings. <em>Remove location</em> is on unless you turn it off."
+        },
+        {
+          "title": "Check the size and save",
+          "body": "Assay shows the exact size of the new file before you save. Click <em>Save Smaller Copy…</em>."
+        }
+      ],
+      "reference": "<h2>The presets</h2><table><thead><tr><th>Going to</th><th>Longest side</th><th>Aims for under</th></tr></thead><tbody><tr><td>Email</td><td>2048 px</td><td>2 MB</td></tr><tr><td>Messages and WhatsApp</td><td>1600 px</td><td>1 MB</td></tr><tr><td>Web page</td><td>1920 px</td><td>500 KB</td></tr><tr><td>Discord and Slack</td><td>4096 px</td><td>10 MB</td></tr></tbody></table><h2>With Preview instead</h2><p>Preview is already on your Mac. Open the image, choose <em>Tools › Adjust Size…</em>, set a smaller width and save a copy. Or use <em>File › Export…</em>, choose JPEG and drag the quality slider; Preview estimates the size. It works well. You do the guessing.</p><h2>When it won’t get any smaller</h2><p>A PDF made of text is already small, so Make Smaller has little to work on; it shrinks the pictures inside. A screenshot full of text can look rough as a small JPEG, so keep it as PNG.</p>",
+      "faq": [
+        {
+          "q": "Is Make Smaller free?",
+          "a": "Yes, with no limit and no watermark. Saving a whole batch of files at once is part of Assay Unlock, a one-time $19.99 purchase."
+        },
+        {
+          "q": "Does reducing the size lower the quality?",
+          "a": "Some detail goes, because that’s how the file gets smaller. Assay lowers the number of pixels before it compresses hard enough to leave blocky marks. The original isn’t changed."
+        },
+        {
+          "q": "Can it make a PDF smaller?",
+          "a": "Yes, by shrinking the pictures inside it. A PDF that’s mostly text won’t change much."
+        }
+      ],
+      "related": [
+        "convert-heic-to-jpg-on-mac",
+        "remove-location-from-photos-mac"
       ]
     }
   ]

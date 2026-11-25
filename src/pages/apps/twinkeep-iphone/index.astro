@@ -21,7 +21,7 @@ const jsonLd = [
     operatingSystem: 'iOS 17.0 or later',
     applicationCategory: 'UtilitiesApplication',
     description,
-    url: `${SITE}/ios-apps/twinkeep/`,
+    url: `${SITE}/apps/twinkeep-iphone/`,
     image: `${SITE}/ios-apps/twinkeep/icon-256.png`,
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
   },
@@ -30,19 +30,19 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'iOS Apps', item: `${SITE}/ios-apps/` },
-      { '@type': 'ListItem', position: 3, name: 'Twinkeep', item: `${SITE}/ios-apps/twinkeep/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'Twinkeep', item: `${SITE}/apps/twinkeep-iphone/` },
     ],
   },
 ];
 ---
 
-<Base title={title} description={description} path="/ios-apps/twinkeep/" active="ios-apps" jsonLd={jsonLd}>
+<Base title={title} description={description} path="/apps/twinkeep-iphone/" active="apps" jsonLd={jsonLd}>
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
-        <li><a href="/ios-apps/">iOS Apps</a></li>
+        <li><a href="/apps/">Apps</a></li>
         <li>Twinkeep</li>
       </ol>
     </nav>

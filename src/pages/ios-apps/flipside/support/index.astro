@@ -2,30 +2,30 @@
 import Base from '../../../../layouts/Base.astro';
 
 const SITE = 'https://precisionsolutionstech.com';
-const title = 'Flipside Support | Precision Solutions Tech';
+const title = 'Flipside Support for iPhone and Android';
 const description =
-  'Support for Flipside on iPhone: what the coach’s words mean, the self-timer on a stand, jumps, Just snap, saying “cheese”, permissions, and common questions.';
+  'Help with Flipside on iPhone and Android: photoshoots, the self-timer, jump height, what the coach’s words mean, hands-free control and permissions.';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'iOS Apps', item: `${SITE}/ios-apps/` },
-      { '@type': 'ListItem', position: 2, name: 'Flipside', item: `${SITE}/ios-apps/flipside/` },
+      { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 2, name: 'Flipside', item: `${SITE}/apps/flipside/` },
       { '@type': 'ListItem', position: 3, name: 'Support', item: `${SITE}/ios-apps/flipside/support/` },
     ],
   },
 ];
 ---
 
-<Base title={title} description={description} path="/ios-apps/flipside/support/" jsonLd={jsonLd} active="ios-apps">
+<Base title={title} description={description} path="/ios-apps/flipside/support/" jsonLd={jsonLd} active="support">
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
-        <li><a href="/ios-apps/">iOS Apps</a></li>
-        <li><a href="/ios-apps/flipside/">Flipside</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="/apps/flipside/">Flipside</a></li>
         <li>Support</li>
       </ol>
     </nav>
@@ -35,7 +35,7 @@ const jsonLd = [
       <p class="lead">
         Something not working, or a question the app doesn’t answer? Email
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
-        and tell us your iPhone model, iOS version, which shot you chose, and what you expected to
+        and tell us your phone model, its iOS or Android version, which shot you chose, and what you expected to
         happen. We read every message.
       </p>
 
@@ -46,6 +46,18 @@ const jsonLd = [
         <li>Listen, and move slowly. When everything’s right, Flipside takes the photo.</li>
         <li>Turn the phone back to see it, then save the ones you like.</li>
       </ol>
+
+      <h2 id="photoshoot">Photoshoot</h2>
+      <p>
+        Prop the phone up, choose how often (every 1, 3, 5 or 10 seconds) and how many (10, 20 or until
+        you stop, up to 60), and tap <strong>Start photoshoot</strong>. A chirp marks each photo. At 3
+        seconds and up it also says a pose idea; at 1 second it stays quiet. End early with the shutter,
+        a raised palm, or by saying “stop”.
+      </p>
+      <p>
+        Photos wait in <strong>This shoot</strong>. Thumbs up the ones you want and save them together,
+        before you close the app: photos you haven’t saved don’t stay.
+      </p>
 
       <h2 id="words">What the words mean</h2>
       <ul>
@@ -64,12 +76,18 @@ const jsonLd = [
         can’t feel a vibration from over there.
       </p>
 
-      <h2 id="jumps">Jumps</h2>
+
+      <h2 id="jumps">Jumps and jump height</h2>
       <p>
-        Choose Solo jump or Group jump, prop the phone up and step back. Flipside counts down to
-        “Jump!” and catches the jump from the live camera, about 15 frames a second. Afterwards pick
-        any of the Jump Combos: the best moment, everyone at their peak, a motion sequence, or a
-        jump loop video.
+        Choose <strong>Jump height</strong> or <strong>Group jump height</strong>, prop the phone up and
+        step back until your feet and a strip of ground show. Flipside counts down to “Jump!”, catches
+        the top of the jump and estimates the height and the time in the air. It’s an estimate: loose
+        clothes, a tilted phone or poor light can change it.
+      </p>
+      <p>
+        <strong>Flying jump</strong> and <strong>Group flying jump</strong> leave the ground out so you
+        look like you’re flying. They aren’t measured. Afterwards pick any of the Jump Combos: the best
+        moment, everyone at their peak, a motion sequence, or a jump loop video.
       </p>
 
       <h2 id="snap">Just snap</h2>
@@ -82,14 +100,14 @@ const jsonLd = [
       <h2 id="hands-free">Hands-free</h2>
       <ul>
         <li><strong>Raise your palm</strong> to the camera for a moment: 3, 2, 1, photo.</li>
-        <li><strong>Say “cheese”</strong> (or “take it”, “snap”): turn it on under Voice &amp; hands-free. It needs the microphone and speech recognition, and works on your iPhone only.</li>
+        <li><strong>Say “cheese”</strong> (or “take it”, “snap”): turn it on under Voice &amp; hands-free. It needs the microphone, and speech recognition on iPhone. Your voice is recognised on the phone. On Android it needs Android 13 or later.</li>
         <li>Either <strong>volume button</strong> takes the photo.</li>
       </ul>
 
       <h2 id="permissions">Permissions</h2>
       <p>
-        Only the camera is needed. Photos (add only) is asked for when you first save; the microphone
-        and speech recognition only if you turn on “Say cheese”. If one is off, Flipside shows a
+        Only the camera is needed. On iPhone, Photos (add only) is asked for when you first save. The
+        microphone (and on iPhone, speech recognition) is asked for only if you turn on “Say cheese”. If one is off, Flipside shows a
         message with a button to its page in Settings. You can also see every permission under
         <strong>About</strong> (the ⓘ button on Home).
       </p>
@@ -98,10 +116,12 @@ const jsonLd = [
       <h3>It doesn’t react when I say “cheese”.</h3>
       <p>
         Check that “Say cheese” is on under Voice &amp; hands-free, and that the camera screen shows
-        “Listening”. The badge shows the last words it heard. Some older iPhones can’t recognise speech
+        “Listening”. The badge shows the last words it heard. Some older phones can’t recognise speech
         on the device; Flipside then says “Say cheese” isn’t available rather than sending your voice
         anywhere.
       </p>
+      <h3>What do the tips unlock?</h3>
+      <p>Nothing. Every feature is free. Tips are optional.</p>
       <h3>Why the back camera?</h3>
       <p>
         It takes noticeably better photos than the front one, especially in low light, wide groups and
@@ -109,7 +129,8 @@ const jsonLd = [
       </p>
       <h3>Does Flipside upload my photos?</h3>
       <p>
-        No. Everything runs on your iPhone. See the <a href="/legal/privacy/flipside-ios/">privacy policy</a>.
+        No. Everything runs on your phone. Privacy policies:
+        <a href="/legal/privacy/flipside-ios/">iPhone</a> and <a href="/legal/privacy/flipside-android/">Android</a>.
       </p>
       <h3>Is it safe to step back while it’s talking?</h3>
       <p>
@@ -122,9 +143,9 @@ const jsonLd = [
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
       </p>
       <p>
-        <a href="/ios-apps/flipside/">Flipside</a>
+        <a href="/apps/flipside/">Flipside</a>
         ·
-        <a href="/legal/privacy/flipside-ios/">Privacy Policy</a>
+        Privacy: <a href="/legal/privacy/flipside-ios/">iPhone</a>, <a href="/legal/privacy/flipside-android/">Android</a>
         ·
         <a href="/about/">About us</a>
       </p>

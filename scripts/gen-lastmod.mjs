@@ -18,7 +18,7 @@
  * The shared layout is deliberately NOT considered: a nav tweak in Base.astro
  * is not a change to all 69 pages, and pretending it is defeats the point.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,7 +61,8 @@ const set = (url, date) => {
 
 /* ----------------------------- static pages ----------------------------- */
 
-set('/', dateOf(`${PAGES}/index.astro`, `${DATA}/apps.json`));
+set('/', dateOf(`${PAGES}/index.astro`, `${DATA}/apps.json`, `${DATA}/catalog.ts`, 'src/content/articles'));
+set('/support/', dateOf(`${PAGES}/support/index.astro`, `${DATA}/catalog.ts`));
 set('/about/', dateOf(`${PAGES}/about/index.astro`));
 set('/legal/privacy/', dateOf(`${PAGES}/legal/privacy/index.astro`));
 set('/legal/privacy/precisdesk/', dateOf(`${PAGES}/legal/privacy/precisdesk/index.astro`));
@@ -71,18 +72,17 @@ set(
 );
 set('/legal/privacy/assay/', dateOf(`${PAGES}/legal/privacy/assay/index.astro`));
 set('/apps/assay/support/', dateOf(`${PAGES}/apps/assay/support/index.astro`));
-set('/ios-apps/', dateOf(`${PAGES}/ios-apps/index.astro`));
-set('/ios-apps/twinkeep/', dateOf(`${PAGES}/ios-apps/twinkeep/index.astro`));
+set('/apps/twinkeep-iphone/', dateOf(`${PAGES}/apps/twinkeep-iphone/index.astro`));
 set('/ios-apps/twinkeep/support/', dateOf(`${PAGES}/ios-apps/twinkeep/support/index.astro`));
 set('/legal/privacy/twinkeep-ios/', dateOf(`${PAGES}/legal/privacy/twinkeep-ios/index.astro`));
-set('/ios-apps/trailsift/', dateOf(`${PAGES}/ios-apps/trailsift/index.astro`));
+set('/apps/trailsift/', dateOf(`${PAGES}/apps/trailsift/index.astro`));
 set('/ios-apps/trailsift/support/', dateOf(`${PAGES}/ios-apps/trailsift/support/index.astro`));
 set('/legal/privacy/trailsift-ios/', dateOf(`${PAGES}/legal/privacy/trailsift-ios/index.astro`));
 set('/legal/privacy/trailsift-android/', dateOf(`${PAGES}/legal/privacy/trailsift-android/index.astro`));
-set('/ios-apps/passport-photo-coach/', dateOf(`${PAGES}/ios-apps/passport-photo-coach/index.astro`));
+set('/apps/passport-photo-coach/', dateOf(`${PAGES}/apps/passport-photo-coach/index.astro`));
 set('/ios-apps/passport-photo-coach/support/', dateOf(`${PAGES}/ios-apps/passport-photo-coach/support/index.astro`));
 set('/legal/privacy/passport-photo-coach-ios/', dateOf(`${PAGES}/legal/privacy/passport-photo-coach-ios/index.astro`));
-set('/ios-apps/flipside/', dateOf(`${PAGES}/ios-apps/flipside/index.astro`));
+set('/apps/flipside/', dateOf(`${PAGES}/apps/flipside/index.astro`));
 set('/ios-apps/flipside/support/', dateOf(`${PAGES}/ios-apps/flipside/support/index.astro`));
 set('/legal/privacy/flipside-ios/', dateOf(`${PAGES}/legal/privacy/flipside-ios/index.astro`));
 set('/legal/privacy/flipside-android/', dateOf(`${PAGES}/legal/privacy/flipside-android/index.astro`));
@@ -90,8 +90,8 @@ set('/legal/privacy/flipside-android/', dateOf(`${PAGES}/legal/privacy/flipside-
 /* ------------------------------ index pages ----------------------------- */
 
 set('/apis/', dateOf(`${PAGES}/apis/index.astro`, `${DATA}/apis.json`));
-set('/apps/', dateOf(`${PAGES}/apps/index.astro`, `${DATA}/apps.json`));
-set('/blog/', dateOf(`${PAGES}/blog/index.astro`, `${DATA}/blog.json`));
+set('/apps/', dateOf(`${PAGES}/apps/index.astro`, `${DATA}/apps.json`, `${DATA}/catalog.ts`));
+set('/blog/', dateOf(`${PAGES}/blog/index.astro`, `${DATA}/blog.json`, 'src/content/articles'));
 set('/workflows/', dateOf(`${PAGES}/workflows/index.astro`, `${DATA}/workflows.json`));
 
 /* --------------------- APIs + blog: real content dates ------------------- */
@@ -102,6 +102,13 @@ for (const api of readJson('apis.json')) {
 
 for (const post of readJson('blog.json').posts) {
   set(`/blog/${post.slug}/`, post.dateModified || post.datePublished);
+}
+
+// App articles carry their own dates in front matter.
+const ARTICLES = join(root, 'src', 'content', 'articles');
+for (const file of readdirSync(ARTICLES).filter((n) => n.endsWith('.md'))) {
+  const modified = readFileSync(join(ARTICLES, file), 'utf8').match(/^dateModified: ['"]?(\d{4}-\d{2}-\d{2})/m);
+  set(`/blog/${file.replace(/\.md$/, '')}/`, modified && modified[1]);
 }
 
 /* ------------------------ apps, features, workflows ---------------------- */
