@@ -1,0 +1,190 @@
+/**
+ * Every app a visitor can install today, in one place: the home page, the apps hub, the
+ * footer, the support hub and the app boxes in articles all read this list.
+ *
+ * Mac facts (price, links, requirements) come from apps.json so they are only written once.
+ * Phone facts were checked against the App Store and Google Play on 2026-11-25.
+ */
+import macApps from './apps.json';
+
+export type Platform = 'Mac' | 'iPhone' | 'Android';
+
+export interface StoreLink {
+  kind: 'mac-app-store' | 'app-store' | 'google-play' | 'gumroad' | 'trial';
+  url: string;
+}
+
+export interface CatalogApp {
+  id: string;
+  name: string;
+  href: string;
+  icon: string;
+  /** What it does, in a few plain words. */
+  does: string;
+  /** One or two sentences for cards. */
+  summary: string;
+  platforms: Platform[];
+  requires: string;
+  price: string;
+  stores: StoreLink[];
+  shot: { src: string; srcset: string; alt: string; width: number; height: number; kind: 'mac' | 'phone' };
+  support: string;
+  privacy: { label: string; href: string }[];
+}
+
+const mac = (slug: string) => {
+  const a = macApps.find((x) => x.slug === slug);
+  if (!a) throw new Error(`No Mac app ${slug}`);
+  return a as typeof a & { appStoreUrl?: string; purchaseUrl?: string; trialDownloadUrl?: string; icon: string; os: string };
+};
+
+const macStores = (slug: string): StoreLink[] => {
+  const a = mac(slug);
+  return [
+    a.appStoreUrl && { kind: 'mac-app-store', url: a.appStoreUrl },
+    a.trialDownloadUrl && { kind: 'trial', url: a.trialDownloadUrl },
+    a.purchaseUrl && { kind: 'gumroad', url: a.purchaseUrl },
+  ].filter(Boolean) as StoreLink[];
+};
+
+const macShot = (slug: string, alt: string) => ({
+  src: `/home/${slug}-1280.webp`,
+  srcset: `/home/${slug}-640.webp 640w, /home/${slug}-1280.webp 1280w`,
+  alt,
+  width: 1280,
+  height: 800,
+  kind: 'mac' as const,
+});
+
+export const FLIPSIDE_APP_STORE = 'https://apps.apple.com/us/app/flipside-back-camera-selfies/id6824331658';
+export const FLIPSIDE_PLAY = 'https://play.google.com/store/apps/details?id=app.flipside.android';
+export const TRAILSIFT_PLAY = 'https://play.google.com/store/apps/details?id=app.trailsift.android';
+
+export const catalog: CatalogApp[] = [
+  {
+    id: 'twinkeep',
+    name: 'Twinkeep',
+    href: '/apps/twinkeep/',
+    icon: mac('twinkeep').icon,
+    does: 'Duplicate file and photo finder',
+    summary:
+      'Finds the same photo, video or file saved five times, keeps one, and moves the rest to Quarantine, where you can get them back.',
+    platforms: ['Mac'],
+    requires: `${mac('twinkeep').os}, Apple Silicon or Intel`,
+    price: '$9.99 once · 7-day trial',
+    stores: macStores('twinkeep'),
+    shot: macShot('twinkeep', 'Twinkeep on a Mac comparing two copies of the same photo side by side, with their sizes and dates listed underneath'),
+    support: '/support/#twinkeep',
+    privacy: [{ label: 'Privacy', href: '/legal/privacy/' }],
+  },
+  {
+    id: 'precisdesk',
+    name: 'PrecisDesk',
+    href: '/apps/precisdesk/',
+    icon: mac('precisdesk').icon,
+    does: 'Screenshots, screen recording and window manager',
+    summary:
+      'Take the screenshot, record the walkthrough with your webcam in the corner, and put every window back after you unplug the monitor.',
+    platforms: ['Mac'],
+    requires: `${mac('precisdesk').os}, Apple Silicon or Intel`,
+    price: '$9.99 once · 7-day trial',
+    stores: macStores('precisdesk'),
+    shot: macShot('precisdesk', 'PrecisDesk on a Mac editing a screen recording, with a round webcam picture placed in the corner'),
+    support: '/apps/precisdesk/support/',
+    privacy: [{ label: 'Privacy', href: '/legal/privacy/precisdesk/' }],
+  },
+  {
+    id: 'assay',
+    name: 'Assay',
+    href: '/apps/assay/',
+    icon: mac('assay').icon,
+    does: 'HEIC to JPG, image resizer and file converter',
+    summary:
+      'Converts HEIC to JPG, makes photos smaller, opens winmail.dat and strips the location out of pictures, all for free. Then it checks its own work.',
+    platforms: ['Mac'],
+    requires: `${mac('assay').os}, Apple Silicon or Intel`,
+    price: 'Free · optional $19.99 unlock',
+    stores: macStores('assay'),
+    shot: macShot('assay', 'Assay on a Mac converting a HEIC picture to JPG, with the report of what the conversion changed'),
+    support: '/apps/assay/support/',
+    privacy: [{ label: 'Privacy', href: '/legal/privacy/assay/' }],
+  },
+  {
+    id: 'flipside',
+    name: 'Flipside',
+    href: '/apps/flipside/',
+    icon: '/apps/flipside/icon-256.png',
+    does: 'Self-timer camera for photoshoots and back-camera selfies',
+    summary:
+      'Prop the phone up and it takes a photo every few seconds, calls out a pose after each one, and talks you into frame using the good camera on the back.',
+    platforms: ['iPhone', 'Android'],
+    requires: 'iPhone with iOS 18+, or Android 10+',
+    price: 'Free · optional tips',
+    stores: [
+      { kind: 'app-store', url: FLIPSIDE_APP_STORE },
+      { kind: 'google-play', url: FLIPSIDE_PLAY },
+    ],
+    shot: {
+      src: '/apps/flipside/photoshoot-480.webp',
+      srcset: '/apps/flipside/photoshoot-480.webp 480w, /apps/flipside/photoshoot-960.webp 960w',
+      alt: 'Flipside during a photoshoot: photo 2 of 10, with the next pose on screen, “Hands in pockets”',
+      width: 480,
+      height: 1043,
+      kind: 'phone',
+    },
+    support: '/ios-apps/flipside/support/',
+    privacy: [
+      { label: 'Privacy (iPhone)', href: '/legal/privacy/flipside-ios/' },
+      { label: 'Privacy (Android)', href: '/legal/privacy/flipside-android/' },
+    ],
+  },
+  {
+    id: 'trailsift',
+    name: 'TrailSift',
+    href: '/apps/trailsift/',
+    icon: '/apps/trailsift/icon-256.png',
+    does: 'Trail camera viewer that sorts SD cards',
+    summary:
+      'Plug the SD card into your phone. It sets the empty frames aside, names the animals and shows when they move, with no signal needed.',
+    platforms: ['Android'],
+    requires: 'Android 10+ and a USB-C SD card reader',
+    price: 'First card free · $12.99 once',
+    stores: [{ kind: 'google-play', url: TRAILSIFT_PLAY }],
+    shot: {
+      src: '/apps/trailsift/review-480.webp',
+      srcset: '/apps/trailsift/review-480.webp 480w, /apps/trailsift/review-960.webp 960w',
+      alt: 'TrailSift on Android after scanning a sample card: 9 of 32 frames were empty, with deer, moose, hog, bear, coyote and fox found',
+      width: 480,
+      height: 853,
+      kind: 'phone',
+    },
+    support: '/ios-apps/trailsift/support/',
+    privacy: [{ label: 'Privacy', href: '/legal/privacy/trailsift-android/' }],
+  },
+];
+
+export const appById = (id: string) => {
+  const a = catalog.find((x) => x.id === id);
+  if (!a) throw new Error(`No app ${id}`);
+  return a;
+};
+
+export const macCatalog = catalog.filter((a) => a.platforms.includes('Mac'));
+export const iphoneCatalog = catalog.filter((a) => a.platforms.includes('iPhone'));
+export const androidCatalog = catalog.filter((a) => a.platforms.includes('Android'));
+
+/** Built, not in a store yet. Listed on the apps hub only, never on the home page or menu. */
+export const inTheWorks = [
+  {
+    name: 'Twinkeep for iPhone & iPad',
+    href: '/apps/twinkeep-iphone/',
+    icon: '/ios-apps/twinkeep/icon-256.png',
+    summary: 'Finds duplicate photos, keeps the best shot and shrinks big videos, on the phone itself.',
+  },
+  {
+    name: 'Passport Photo Coach for iPhone',
+    href: '/apps/passport-photo-coach/',
+    icon: '/ios-apps/passport-photo-coach/icon-256.png',
+    summary: 'Coached passport, visa and ID photos, sized to the official rules.',
+  },
+];

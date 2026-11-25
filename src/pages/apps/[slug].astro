@@ -3,6 +3,9 @@ import Base from '../../layouts/Base.astro';
 import apps from '../../data/apps.json';
 import featureData from '../../data/app-features.json';
 import adsConversions from '../../data/ads-conversions.json';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { catalog } from '../../data/catalog';
+import { appArticles } from '../../lib/articles';
 
 export function getStaticPaths() {
   return apps.map((a) => ({ params: { slug: a.slug }, props: { app: a } }));
@@ -12,7 +15,9 @@ const { app: a } = Astro.props;
 const SITE = 'https://precisionsolutionstech.com';
 const pagePath = `/apps/${a.slug}/`;
 
-const related = apps.filter((r) => r.slug !== a.slug);
+const does = catalog.find((c) => c.id === a.slug)?.does ?? 'App';
+const related = catalog.filter((r) => r.id !== a.slug);
+const articles = (await appArticles()).filter((x) => x.app === a.slug);
 const screenshots = (a as { screenshots?: { src: string; alt: string; caption?: string }[] }).screenshots ?? [];
 const highlights = (a as { highlights?: { title: string; body: string }[] }).highlights ?? [];
 const trustPoints = (a as { trustPoints?: string[] }).trustPoints ?? [];
@@ -34,7 +39,7 @@ const ctaTitle = (a as { ctaTitle?: string }).ctaTitle;
 const ctaBody = (a as { ctaBody?: string }).ctaBody;
 const comingSoonNote = (a as { comingSoonNote?: string }).comingSoonNote;
 
-const title = metaTitle || `${a.name} | macOS App | Precision Solutions Tech`;
+const title = metaTitle || `${a.name} for Mac`;
 const description = a.shortDescription.length > 158
   ? a.shortDescription.slice(0, 155).replace(/\s+\S*$/, '') + '…'
   : a.shortDescription;
@@ -43,7 +48,7 @@ const imageUrl = ogImage
   ? `${SITE}${ogImage}`
   : screenshots[0]
     ? `${SITE}${screenshots[0].src}`
-    : `${SITE}/og-default.jpg`;
+    : `${SITE}/og/default.jpg`;
 
 const publisher = { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` };
 // "Free" (Assay: free download, paid unlock in-app) is a $0 offer.
@@ -94,7 +99,7 @@ const appEntity = {
   publisher,
   author: publisher,
   ...(a.comingSoon
-    ? { releaseNotes: 'In development — not yet released.' }
+    ? { releaseNotes: 'In development, not yet released.' }
     : {
         ...(trialUrl ? { downloadUrl: `${SITE}${trialUrl}` } : {}),
         ...(offers.length ? { offers } : {}),
@@ -130,7 +135,6 @@ const jsonLd = [
   title={title}
   description={description}
   path={pagePath}
-  ogType="article"
   ogImage={ogImage || (screenshots[0] ? screenshots[0].src : undefined)}
   active="apps"
   jsonLd={jsonLd}
@@ -196,9 +200,7 @@ const jsonLd = [
               />
             )}
             <div class="app-hero-titles">
-              <p class="app-kicker">macOS · Utilities</p>
-              <h1>{a.name}</h1>
-              {a.tagline && <p class="app-tagline">{a.tagline}</p>}
+              <h1>{a.name}<span class="h1-does">{does} for Mac</span></h1>
             </div>
           </div>
 
@@ -264,7 +266,7 @@ const jsonLd = [
               ) : (
                 <div class="app-cta-row">
                   <a class="btn btn-secondary" href="https://solutionsprecision.gumroad.com/" rel="noopener">
-                    Coming soon — visit our Gumroad store
+                    Visit our Gumroad store
                   </a>
                 </div>
               )}
@@ -332,8 +334,7 @@ const jsonLd = [
         <section class="feature-guides" aria-label={`${a.name} feature guides`}>
           <h2>How each feature works</h2>
           <p class="feature-guides-intro">
-            Step-by-step guides for every part of {a.name} — what it is for, how to set it up,
-            and what it does to your files.
+            What each part of {a.name} is for, how to use it, and what it does to your files.
           </p>
           <ul class="feature-guide-list">
             {appFeatures.map((f: any) => (
@@ -397,17 +398,24 @@ const jsonLd = [
         </section>
       )}
 
+      {articles.length > 0 && (
+        <section class="app-articles">
+          <h2>Articles</h2>
+          <div class="app-article-grid">{articles.map((x) => <ArticleCard article={x} />)}</div>
+        </section>
+      )}
+
       {related.length > 0 && (
         <section class="product-body related-apis" style="margin-top: 40px;">
-          <h2>More macOS apps</h2>
+          <h2>More apps</h2>
           <ul>
             {related.map((r) => (
               <li>
-                <a href={`/apps/${r.slug}/`}>{r.name}</a> — {r.shortDescription.slice(0, 110)}{r.shortDescription.length > 110 ? '…' : ''}
+                <a href={r.href}>{r.name}</a>: {r.does} ({r.platforms.join(' and ')})
               </li>
             ))}
           </ul>
-          <p><a class="browse-all" href="/apps/">Browse all macOS apps &rarr;</a></p>
+          <p><a class="browse-all" href="/apps/">All apps &rarr;</a></p>
         </section>
       )}
     </article>
@@ -457,9 +465,8 @@ const jsonLd = [
   .feature-guide-list a:hover { border-color: #1f6feb; transform: translateY(-1px); }
   .feature-guide-name { display: block; font-weight: 650; margin-bottom: 4px; color: #1f6feb; }
   .feature-guide-blurb { display: block; font-size: .93rem; line-height: 1.5; opacity: .78; }
-  @media (prefers-color-scheme: dark) {
-    .feature-guide-list a { border-color: rgba(255,255,255,.14); }
-  }
+  .app-articles { margin-top: 44px; }
+  .app-article-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 
   .app-coming-soon {
     display: inline-block;
@@ -492,15 +499,6 @@ const jsonLd = [
       0 10px 28px rgba(15, 23, 42, 0.14);
   }
 
-  .app-kicker {
-    margin: 0 0 4px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
   .app-hero-titles h1 {
     margin: 0;
     font-size: clamp(2.15rem, 4vw, 2.75rem);
@@ -508,13 +506,7 @@ const jsonLd = [
     line-height: 1.05;
   }
 
-  .app-tagline {
-    margin: 8px 0 0;
-    font-size: 1.22rem;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.015em;
-  }
+  .h1-does { display: block; font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 650; letter-spacing: -0.01em; line-height: 1.35; margin-top: 8px; color: var(--ink-soft); }
 
   .app-pitch {
     margin: 0 0 22px;

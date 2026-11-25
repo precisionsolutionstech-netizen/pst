@@ -19,8 +19,10 @@ npm run indexnow   # notify Bing/IndexNow of URL changes (after deploy)
 | Data | Source | Regenerate with |
 |---|---|---|
 | `src/data/apis.json` (20 APIs) | Legacy GitHub Pages repo `~/apps/apis/api-catalog` | `node scripts/extract-apis.mjs` |
-| `src/data/workflows.json` (12 workflows) | n8n repo `~/apps/n8n/templates/*/SUBMISSION.txt` | `node scripts/extract-workflows.mjs` |
-| `src/data/blog.json` (5 posts + Medium links) | Legacy `~/apps/apis/api-catalog/blog` | `node scripts/extract-blog.mjs` |
+| `src/data/workflows.json` (9 workflows) | n8n repo `~/apps/n8n/templates/*/SUBMISSION.txt` | `node scripts/extract-workflows.mjs` |
+| `src/content/articles/*.md` (app articles) | Written here; drawings in `public/blog/`, share images in `public/og/` | none |
+| `src/data/catalog.ts` (every app in a store: links, platforms, prices) | Mac rows read `apps.json`; phone rows checked by hand against the stores | none |
+| `src/data/blog.json` (6 developer posts + Medium links) | Legacy `~/apps/apis/api-catalog/blog` | `node scripts/extract-blog.mjs` |
 
 Both JSON files are committed, so the site builds standalone (CI never needs the other repos).
 To add a product, add an entry to the JSON (or re-run the script) — the page, sitemap entry,

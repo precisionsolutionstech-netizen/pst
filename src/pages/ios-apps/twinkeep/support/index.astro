@@ -11,21 +11,21 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'iOS Apps', item: `${SITE}/ios-apps/` },
-      { '@type': 'ListItem', position: 2, name: 'Twinkeep', item: `${SITE}/ios-apps/twinkeep/` },
+      { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 2, name: 'Twinkeep', item: `${SITE}/apps/twinkeep-iphone/` },
       { '@type': 'ListItem', position: 3, name: 'Support', item: `${SITE}/ios-apps/twinkeep/support/` },
     ],
   },
 ];
 ---
 
-<Base title={title} description={description} path="/ios-apps/twinkeep/support/" jsonLd={jsonLd} active="ios-apps">
+<Base title={title} description={description} path="/ios-apps/twinkeep/support/" jsonLd={jsonLd} active="support">
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
-        <li><a href="/ios-apps/">iOS Apps</a></li>
-        <li><a href="/ios-apps/twinkeep/">Twinkeep</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="/apps/twinkeep-iphone/">Twinkeep</a></li>
         <li>Support</li>
       </ol>
     </nav>
@@ -98,7 +98,7 @@ const jsonLd = [
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
       </p>
       <p>
-        <a href="/ios-apps/twinkeep/">Twinkeep for iPhone &amp; iPad</a>
+        <a href="/apps/twinkeep-iphone/">Twinkeep for iPhone &amp; iPad</a>
         ·
         <a href="/legal/privacy/twinkeep-ios/">Privacy Policy</a>
         ·

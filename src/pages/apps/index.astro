@@ -1,32 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro';
-import apps from '../../data/apps.json';
+import StoreButtons from '../../components/StoreButtons.astro';
+import PlatformTags from '../../components/PlatformTags.astro';
+import { catalog, macCatalog, iphoneCatalog, androidCatalog, inTheWorks } from '../../data/catalog';
 import featureData from '../../data/app-features.json';
 
 const SITE = 'https://precisionsolutionstech.com';
-const live = apps.filter((a) => !a.comingSoon);
-const soon = apps.filter((a) => a.comingSoon);
-
-// Deep links to the per-feature guides. These pages are reachable from the
-// Twinkeep product page and the sitemap; surfacing them on the apps hub as
-// well gives them a second internal path.
-const twinkeepFeatures = ((featureData as Record<string, { slug: string; name: string; summary?: string }[]>)
-  .twinkeep ?? []);
-
-const title = 'macOS Apps — Native Mac Utilities for Everyday Work';
+const title = 'All Apps for Mac, iPhone & Android | Precision Solutions Tech';
 const description =
-  'Native macOS apps: Twinkeep, a duplicate photo and file cleaner on the Mac App Store, and PrecisDesk for screen capture, recording and window layouts.';
+  'Every app we make, by platform. Mac: Twinkeep, PrecisDesk and Assay. iPhone: Flipside. Android: Flipside and TrailSift. Prices, requirements and store links.';
+
+const guides = featureData as Record<string, { slug: string; name: string }[]>;
+const groups = [
+  { id: 'mac', name: 'Mac apps', apps: macCatalog },
+  { id: 'iphone', name: 'iPhone apps', apps: iphoneCatalog },
+  { id: 'android', name: 'Android apps', apps: androidCatalog },
+];
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'macOS Apps',
-    numberOfItems: apps.length,
-    itemListElement: apps.map((a, i) => ({
+    name: 'Apps by Precision Solutions Tech',
+    numberOfItems: catalog.length,
+    itemListElement: catalog.map((a, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${SITE}/apps/${a.slug}/`,
+      url: `${SITE}${a.href}`,
       name: a.name,
     })),
   },
@@ -50,125 +50,88 @@ const jsonLd = [
       </ol>
     </nav>
 
-    <header class="prose" style="margin-bottom: 8px;">
-      <h1>macOS Apps</h1>
+    <header class="prose">
+      <h1>All our apps, by platform</h1>
       <p class="lead">
-        Native Mac utilities from Precision Solutions Tech — local-first tools for media cleanup,
-        screenshots, window layouts, and printing. Twinkeep and PrecisDesk are both available now on
-        the Mac App Store.
+        Pick the thing you’re holding: <a href="#mac">a Mac</a>, <a href="#iphone">an iPhone</a> or
+        <a href="#android">an Android phone</a>. Flipside is in two places because it runs on both.
       </p>
     </header>
 
-    {live.length > 0 && (
-      <section class="section" style="padding: 32px 0 8px;">
-        <div class="section-head" style="margin-bottom: 20px;">
-          <h2>Available now</h2>
-          <p>
-            <a href="https://apps.apple.com/us/app/twinkeep/id6804921120?mt=12" rel="noopener">Twinkeep</a>
-            and
-            <a href="https://apps.apple.com/us/app/precisdesk/id6810492077?mt=12" rel="noopener">PrecisDesk</a>
-            are on the Mac App Store. Twinkeep is also available direct, with a free trial and a
-            license via Gumroad.
-          </p>
-        </div>
-        <div class="card-grid">
-          {live.map((a) => {
-            const icon = (a as { icon?: string }).icon;
+    {groups.map((g) => (
+      <section class="group" id={g.id}>
+        <h2>{g.name}</h2>
+        <div class="rows">
+          {g.apps.map((a) => {
+            const stores =
+              g.id === 'iphone' ? a.stores.filter((s) => s.kind === 'app-store')
+              : g.id === 'android' ? a.stores.filter((s) => s.kind === 'google-play')
+              : a.stores;
             return (
-              <a class="card app-card" href={`/apps/${a.slug}/`}>
-                {icon && (
-                  <img class="app-card-icon" src={icon} alt="" width="48" height="48" decoding="async" />
-                )}
-                <h3>{a.name}</h3>
-                <p>{(a as { tagline?: string }).tagline || a.shortDescription}</p>
-                <span class="card-meta">
-                  <span class="pill pill-accent">{a.os}</span>
-                  {a.price && <span class="pill pill-success">{a.price}</span>}
-                  <span class="pill pill-success">Live</span>
-                </span>
-              </a>
+              <article class="row">
+                <img class="row-icon" src={a.icon} alt="" width="72" height="72" loading="lazy" decoding="async" />
+                <div class="row-text">
+                  <h3><a href={a.href}>{a.name}</a> <PlatformTags platforms={a.platforms} /></h3>
+                  <p class="row-does">{a.does}</p>
+                  <p>{a.summary}</p>
+                  <p class="row-facts">{a.price} · {a.requires}</p>
+                  {g.id === 'mac' && guides[a.id] && (
+                    <details class="row-guides">
+                      <summary>{guides[a.id].length} guides to {a.name}</summary>
+                      <ul>
+                        {guides[a.id].map((f) => <li><a href={`${a.href}${f.slug}/`}>{f.name}</a></li>)}
+                      </ul>
+                    </details>
+                  )}
+                </div>
+                <div class="row-get"><StoreButtons stores={stores} name={a.name} /></div>
+              </article>
             );
           })}
         </div>
       </section>
-    )}
+    ))}
 
-    {twinkeepFeatures.length > 0 && (
-      <section class="section" style="padding: 8px 0 24px;">
-        <div class="section-head" style="margin-bottom: 16px;">
-          <h2>What Twinkeep does, feature by feature</h2>
-          <p>Each tool has its own guide covering what it looks at and what it will not touch.</p>
-        </div>
-        <ul class="feature-links">
-          {twinkeepFeatures.map((f) => (
-            <li><a href={`/apps/twinkeep/${f.slug}/`}>{f.name}</a></li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <section class="section prose" style="padding: 8px 0 24px;">
-      <h2>How these apps are built</h2>
-      <p>
-        Every app here is native macOS, written in Swift and SwiftUI rather than wrapped
-        from the web. They run entirely on your Mac: no account to create, no telemetry,
-        and nothing uploaded. Twinkeep runs inside the App Sandbox with access only to the
-        folders you pick, and hashes files locally with CryptoKit.
+    <section class="group" id="in-the-works">
+      <h2>Not in a store yet</h2>
+      <p class="works-note">
+        These two are being built for iPhone, and so is an iPhone version of
+        <a href="/apps/trailsift/">TrailSift</a>. You can’t download them yet, so please don’t go
+        looking.
       </p>
-      <p>
-        Pricing is a one-time purchase, not a subscription. Twinkeep costs the same
-        <strong>$9.99</strong> whether you buy it on the Mac App Store or take a direct
-        license — the difference is that the direct build comes with a 7-day trial first,
-        while the App Store version is licensed the moment you buy it. Both are the same app.
-      </p>
-      <p>
-        Anything destructive is reversible by default. Twinkeep moves files to Quarantine
-        rather than deleting them, and restoring puts a file back exactly where it came from.
-        Permanently emptying Quarantine is the one action it will not do without asking.
-      </p>
+      <ul class="works">
+        {inTheWorks.map((a) => (
+          <li><img src={a.icon} alt="" width="40" height="40" loading="lazy" decoding="async" /><span><a href={a.href}>{a.name}</a><br />{a.summary}</span></li>
+        ))}
+      </ul>
     </section>
-
-    {soon.length > 0 && (
-      <section class="section" style="padding: 24px 0 32px;">
-        <div class="section-head" style="margin-bottom: 20px;">
-          <h2>Coming soon</h2>
-          <p>
-            In development. Each app’s page says where it will be released, and has the full
-            feature list.
-          </p>
-        </div>
-        <div class="card-grid">
-          {soon.map((a) => (
-            <a class="card" href={`/apps/${a.slug}/`}>
-              <h3>{a.name}</h3>
-              <p>{a.shortDescription}</p>
-              <span class="card-meta">
-                <span class="pill pill-accent">{a.os}</span>
-                <span class="pill">Coming soon</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
   </div>
 </Base>
 
 <style>
-  .feature-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 8px 20px;
-  }
-  .feature-links a { text-decoration: none; }
-  .feature-links a:hover { text-decoration: underline; }
-  .app-card-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 11px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+  .group { margin: 40px 0 0; scroll-margin-top: 80px; }
+  .group > h2 { font-size: 1.5rem; letter-spacing: -.02em; margin: 0 0 6px; }
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 230px; gap: 24px; padding: 26px 0; border-top: 1px solid var(--border); align-items: start; }
+  .row-icon { width: 72px; height: 72px; border-radius: 16px; }
+  .row h3 { margin: 0; font-size: 1.28rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row h3 a { color: var(--ink); }
+  .row p { margin: 4px 0 8px; color: var(--ink-soft); }
+  .row-does { font-weight: 650; color: var(--ink) !important; }
+  .row-facts { color: var(--muted) !important; font-size: .9rem; }
+  .row-get :global(.stores) { flex-direction: column; align-items: stretch; }
+  .row-get :global(.store) { justify-content: center; }
+  .row-guides summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .94rem; padding: 6px 0; }
+  .row-guides ul { margin: 6px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+  .row-guides li { padding: 4px 0; font-size: .94rem; break-inside: avoid; }
+  .works-note { color: var(--ink-soft); max-width: 42rem; }
+  .works { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+  .works li { display: flex; gap: 14px; color: var(--ink-soft); font-size: .95rem; }
+  .works img { width: 40px; height: 40px; border-radius: 9px; }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; }
+    .row-icon { width: 56px; height: 56px; border-radius: 13px; }
+    .row-get { grid-column: 1 / -1; }
+    .row-guides ul { columns: 1; }
   }
 </style>

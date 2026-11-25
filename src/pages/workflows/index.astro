@@ -6,7 +6,6 @@ const SITE = 'https://precisionsolutionstech.com';
 
 const paid = workflows.filter((w) => w.gumroadUrl);
 const free = workflows.filter((w) => !w.gumroadUrl && w.n8nListed);
-const upcoming = workflows.filter((w) => !w.gumroadUrl && !w.n8nListed);
 
 const title = 'n8n Workflow Templates — Ready-to-Run Automations';
 const description =
@@ -36,7 +35,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} path="/workflows/" active="workflows" jsonLd={jsonLd}>
+<Base ogImage="/og-default.jpg" title={title} description={description} path="/workflows/" active="workflows" jsonLd={jsonLd}>
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
@@ -94,22 +93,5 @@ const jsonLd = [
       </section>
     )}
 
-    {upcoming.length > 0 && (
-      <section class="section" style="padding: 32px 0;">
-        <div class="section-head" style="margin-bottom: 20px;">
-          <h2>Coming soon</h2>
-          <p>In final packaging — watch our <a href="https://solutionsprecision.gumroad.com/" rel="noopener">Gumroad store</a> for release.</p>
-        </div>
-        <div class="card-grid">
-          {upcoming.map((w) => (
-            <a class="card" href={`/workflows/${w.slug}/`}>
-              <h3>{w.name}</h3>
-              <p>{w.shortDescription}</p>
-              <span class="card-meta"><span class="pill">Coming soon</span></span>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
   </div>
 </Base>

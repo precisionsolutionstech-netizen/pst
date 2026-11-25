@@ -31,7 +31,6 @@ const jsonLd = [
     name: f.h1,
     description: f.metaDescription,
     image: f.hero ? `${SITE}${f.hero.src}` : undefined,
-    totalTime: 'PT5M',
     tool: [{ '@type': 'HowToTool', name: `${app.name} for macOS` }],
     step: f.steps.map((s: any, i: number) => ({
       '@type': 'HowToStep',
@@ -73,9 +72,11 @@ const jsonLd = [
 >
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/apps/">Apps</a> <span aria-hidden="true">/</span>
-      <a href={`/apps/${slug}/`}>{app.name}</a> <span aria-hidden="true">/</span>
-      <span aria-current="page">{f.name}</span>
+      <ol>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href={`/apps/${slug}/`}>{app.name}</a></li>
+        <li aria-current="page">{f.name}</li>
+      </ol>
     </nav>
 
     <article class="feature">
@@ -86,7 +87,7 @@ const jsonLd = [
         <div class="feature-cta-row">
           {app.appStoreUrl && (
             <a class="btn btn-primary" href={app.appStoreUrl} rel="noopener">
-              Get {app.name} — {app.price}
+              Get {app.name} · {app.price}
             </a>
           )}
           {app.trialDownloadUrl && (
@@ -133,11 +134,11 @@ const jsonLd = [
       </section>
 
       <section class="feature-bottom">
-        <h2>Try it on your own files</h2>
+        <h2>Get {app.name}</h2>
         <p>
           {app.price === 'Free'
-            ? `${app.name} is free on the Mac App Store — no subscription, no account, and nothing leaves your Mac. Requires ${app.os}.`
-            : `${app.name} is a one-time ${app.price} purchase — no subscription, no account, and nothing leaves your Mac. Requires ${app.os}.`}
+            ? `${app.name} is free on the Mac App Store. No subscription, no account, and nothing leaves your Mac. Requires ${app.os}.`
+            : `${app.name} is ${app.price}, once. No subscription, no account, and nothing leaves your Mac. Requires ${app.os}.`}
         </p>
         <div class="feature-cta-row">
           {app.appStoreUrl && (
@@ -150,6 +151,11 @@ const jsonLd = [
               Buy direct on Gumroad
             </a>
           )}
+          {app.trialDownloadUrl && (
+            <a class="btn btn-secondary" href={app.trialDownloadUrl} download>
+              Free 7-day trial
+            </a>
+          )}
         </div>
       </section>
 
@@ -159,7 +165,7 @@ const jsonLd = [
           <ul>
             {related.map((r: any) => (
               <li>
-                <a href={`/apps/${slug}/${r.slug}/`}>{r.name}</a> — {r.summary.slice(0, 120)}…
+                <a href={`/apps/${slug}/${r.slug}/`}>{r.name}</a>
               </li>
             ))}
             <li><a href={`/apps/${slug}/`}>Back to {app.name} overview</a></li>
@@ -174,8 +180,8 @@ const jsonLd = [
   .feature { max-width: 780px; margin: 0 auto 64px; }
   .feature-hero { margin: 8px 0 28px; }
   .feature-kicker {
-    text-transform: uppercase; letter-spacing: .08em; font-size: .75rem;
-    font-weight: 600; opacity: .6; margin: 0 0 6px;
+    font-size: .88rem;
+    font-weight: 600; color: var(--muted); margin: 0 0 6px;
   }
   .feature h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 14px; }
   .feature-summary { font-size: 1.12rem; line-height: 1.6; opacity: .85; margin: 0 0 22px; }
@@ -224,13 +230,7 @@ const jsonLd = [
   .feature-bottom h2 { margin: 0 0 8px; }
   .feature-bottom p { margin: 0 0 16px; line-height: 1.6; }
   .feature-related ul { margin: 10px 0 0 20px; line-height: 1.7; }
-  @media (prefers-color-scheme: dark) {
-    .feature-shot img { border-color: rgba(255,255,255,.12); }
-    .feature-block :global(code),
-    .feature-block :global(kbd) { background: rgba(255,255,255,.08); }
-    .feature-block :global(kbd) { border-color: rgba(255,255,255,.25); }
-    .feature-steps > li { border-bottom-color: rgba(255,255,255,.1); }
-    .feature-faq details { border-color: rgba(255,255,255,.14); }
-    .feature-bottom { border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.03); }
-  }
+  .feature-block :global(table) { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: .97rem; }
+  .feature-block :global(th), .feature-block :global(td) { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+  .feature-bottom .alt { margin: 14px 0 0; font-size: .95rem; }
 </style>

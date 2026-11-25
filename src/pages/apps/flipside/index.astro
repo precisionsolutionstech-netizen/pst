@@ -1,0 +1,277 @@
+---
+import Base from '../../../layouts/Base.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
+import PlatformTags from '../../../components/PlatformTags.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import { appById, FLIPSIDE_APP_STORE, FLIPSIDE_PLAY } from '../../../data/catalog';
+import { appArticles } from '../../../lib/articles';
+
+const SITE = 'https://precisionsolutionstech.com';
+const PATH = '/apps/flipside/';
+const IMG = '/apps/flipside';
+const app = appById('flipside');
+const articles = (await appArticles()).filter((a) => a.app === 'flipside');
+const title = 'Flipside: Self-Timer Camera for Photoshoots & Selfies';
+const description =
+  'Free self-timer camera for iPhone and Android. Takes a photo every 1, 3, 5 or 10 seconds, calls out poses, and coaches back-camera selfies by voice.';
+
+const shot = (name: string, alt: string) => ({
+  src: `${IMG}/${name}-480.webp`,
+  srcset: `${IMG}/${name}-480.webp 480w, ${IMG}/${name}-960.webp 960w`,
+  alt,
+});
+const photoshoot = shot('photoshoot', 'Flipside taking a photoshoot on iPhone: photo 2 of 10, a countdown of 2, and the next pose, “Hands in pockets”');
+const coach = shot('coach', 'A couple’s selfie with the back camera, with Flipside saying “Phone left”');
+const group = shot('group', 'Flipside lining up a group photo of four people: “Squeeze in”');
+const jump = shot('jump-height', 'Flipside’s jump height result: three friends in mid-air in the snow, “About 20 in, 0.64 s in the air”');
+const gallery = [
+  shot('this-shoot', 'This shoot: every photo from today in a grid, with a button to save the three liked ones'),
+  shot('pick', 'After the shot: Flipside suggests photo 5 of 8, with touch up, Spotlight and background blur switches'),
+  shot('jump-history', 'Jump history: a personal best of 23 inches and a chart over time'),
+];
+
+const faq: { q: string; a: string }[] = [
+  {
+    q: 'Is there an app that takes a picture every 5 seconds?',
+    a: 'Flipside does: every 1, 3, 5 or 10 seconds, for 10 photos, 20 photos, or until you stop it (60 at most in one go). It works on iPhone and Android.',
+  },
+  {
+    q: 'Can I take a selfie with the back camera without seeing the screen?',
+    a: 'Yes. Flipside tells you where to move the phone (“Phone left”, “Phone up”), ticks faster as you get closer, says “Good.” and takes the photo.',
+  },
+  {
+    q: 'How do I take a group photo with everyone in it?',
+    a: 'Prop the phone up, choose Group and step in. Flipside counts heads out loud (“I see 5 of you”), asks you to squeeze in or step back until everyone fits, then gives you a 3, 5 or 10 second timer.',
+  },
+  {
+    q: 'How accurate is the jump height?',
+    a: 'It is an estimate from the camera. It uses how long you were in the air and how far your feet rose compared with your height, so loose clothes, a tilted phone or bad light can change it. Good for beating yesterday’s number, not for settling a bet with a coach.',
+  },
+  {
+    q: 'Do I need a tripod?',
+    a: 'No. Anything that holds the phone still works: a rock, a fence post, a backpack. A small phone tripod makes it easier to get the height right.',
+  },
+  {
+    q: 'Is Flipside really free?',
+    a: 'Yes. Every feature is free, with no account, no ads and no subscription. There are optional tips in the app ($1.99 to $9.99). They unlock nothing.',
+  },
+  {
+    q: 'Are the iPhone and Android versions the same?',
+    a: 'Nearly. Live Photos are iPhone only, and on Android “say cheese” needs Android 13 or later.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Flipside',
+    alternateName: ['Flipside: Back Camera Selfies', 'Flipside: Photoshoot & Selfies'],
+    operatingSystem: 'iOS 18.0 or later, Android 10 or later',
+    applicationCategory: 'MultimediaApplication',
+    description,
+    url: `${SITE}${PATH}`,
+    installUrl: [FLIPSIDE_APP_STORE, FLIPSIDE_PLAY],
+    downloadUrl: [FLIPSIDE_APP_STORE, FLIPSIDE_PLAY],
+    image: `${SITE}${IMG}/icon-256.png`,
+    screenshot: [photoshoot, coach, group, jump, ...gallery].map((s) => `${SITE}${s.src}`),
+    featureList: [
+      'Interval photoshoot: a photo every 1, 3, 5 or 10 seconds',
+      'A spoken pose idea after each photo',
+      'Back-camera selfies coached by voice',
+      'Group photos with a spoken head count',
+      'Jump height and time in the air, estimated from the camera',
+      'Hands-free: raise your palm, say “cheese” or use a volume button',
+    ],
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'Flipside', item: `${SITE}${PATH}` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path={PATH} active="apps" ogImage="/og/flipside.jpg" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>Flipside</li>
+      </ol>
+    </nav>
+
+    <header class="fs-hero">
+      <div>
+        <p class="fs-app">
+          <img src={`${IMG}/icon-256.png`} alt="" width="56" height="56" class="fs-icon" />
+          <span>Flipside</span> <PlatformTags platforms={app.platforms} />
+        </p>
+        <h1>A self-timer camera that takes the whole photoshoot</h1>
+        <p class="lead">
+          Prop your phone up, tap Start and walk away. Flipside takes a photo every few seconds with the
+          good camera, says a pose idea after each one, and never sighs when you ask for one more.
+        </p>
+        <StoreButtons stores={app.stores} name="Flipside" />
+        <p class="fs-req">Free, with optional tips. No account, no ads. iPhone with iOS 18 or later, or Android 10 or later.</p>
+      </div>
+      <img class="fs-phone" src={photoshoot.src} srcset={photoshoot.srcset} sizes="(max-width: 720px) 70vw, 290px" alt={photoshoot.alt} width="480" height="1043" fetchpriority="high" decoding="async" />
+    </header>
+
+    <article>
+      <section class="prose" id="photoshoot">
+        <h2>Photoshoot: a picture every 1, 3, 5 or 10 seconds</h2>
+        <ol>
+          <li><strong>Lean the phone on something</strong> with the back camera facing you. Choose how often, and how many: 10 photos, 20, or until you stop it.</li>
+          <li><strong>Tap Start and step in.</strong> You get a countdown before the first photo.</li>
+          <li><strong>Move.</strong> A chirp tells you the moment each photo is taken. At 3 seconds and up it also says the next pose, such as “Hands in pockets”, because you can’t read a screen that’s facing the other way. At 1 second it just shoots.</li>
+          <li><strong>Stop</strong> with the shutter, a raised palm, or by saying “stop”.</li>
+          <li><strong>Keep the good ones.</strong> Every photo waits in This shoot. Thumbs up the keepers and save them together; nothing reaches your camera roll until then, so do it before you close the app.</li>
+        </ol>
+      </section>
+
+      <section class="fs-split" id="back-camera">
+        <img class="fs-phone" src={coach.src} srcset={coach.srcset} sizes="(max-width: 720px) 60vw, 260px" alt={coach.alt} width="480" height="1043" loading="lazy" decoding="async" />
+        <div class="prose">
+          <h2>Selfies with the back camera</h2>
+          <p>
+            The camera on the back of a phone is usually the better one. The trouble is that the screen is
+            on the front. Flipside gets around that by talking.
+          </p>
+          <ul>
+            <li>In your hand: “Phone left”, “Phone up”, “Phone closer”</li>
+            <li>On a stand: “Step left”, “Step back”, in your own left and right</li>
+            <li>Soft ticks that speed up as you get close, like a parking sensor</li>
+            <li>“Good.” the moment you’ve got it</li>
+            <li>A warning when a fingertip is over the lens, before it ruins the photo</li>
+          </ul>
+          <p>Would rather not be told what to do? <strong>Just snap</strong> counts 3, 2, 1, takes a few and suggests the best.</p>
+        </div>
+      </section>
+
+      <section class="fs-split fs-rev" id="group-photo">
+        <img class="fs-phone" src={group.src} srcset={group.srcset} sizes="(max-width: 720px) 60vw, 260px" alt={group.alt} width="480" height="1043" loading="lazy" decoding="async" />
+        <div class="prose">
+          <h2>Group photos, including whoever usually takes them</h2>
+          <ul>
+            <li>It counts out loud as people step in: “I see 5 of you.”</li>
+            <li>“Squeeze in”, “Step back”, until nobody is half a person at the edge</li>
+            <li>A 3, 5 or 10 second timer once everyone’s lined up</li>
+            <li>A burst every time, with the frame where everyone’s eyes are open suggested. If someone blinked in all of them, it can swap in their open eyes from another frame.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="fs-split" id="jump">
+        <img class="fs-phone" src={jump.src} srcset={jump.srcset} sizes="(max-width: 720px) 60vw, 260px" alt={jump.alt} width="480" height="1043" loading="lazy" decoding="async" />
+        <div class="prose">
+          <h2>Jump height, and jump photos</h2>
+          <p>
+            Step back, keep your feet and a strip of ground in the picture, and wait for “3, 2, 1, Jump!”
+            Flipside catches you at the top, then estimates how high you went and how long you were in
+            the air.
+          </p>
+          <ul>
+            <li>Best today, personal best, and a chart for each jumper</li>
+            <li>Group jumps: who went highest</li>
+            <li>Flying jump: leave the ground out of the shot and you look like you’re flying (not measured, for obvious reasons)</li>
+            <li>Jump Combos: everyone at their own peak in one photo, a motion sequence, or a loop video</li>
+          </ul>
+          <p>
+            The height is an estimate. The physics is the same one jump mats use, worked out from
+            frames: <strong>height = g × t² ÷ 8</strong>, where t is the time in the air.
+          </p>
+        </div>
+      </section>
+
+      <div class="fs-gallery">
+        {gallery.map((s) => <img src={s.src} srcset={s.srcset} sizes="(max-width: 720px) 30vw, 220px" alt={s.alt} width="480" height="1043" loading="lazy" decoding="async" />)}
+      </div>
+
+      <section class="prose">
+        <h2 id="hands-free">Hands-free</h2>
+        <ul>
+          <li>Raise your palm, or say “cheese” (recognised on the phone, nothing recorded)</li>
+          <li>Either volume button takes the photo</li>
+          <li><strong>Far away</strong> counts your steps in your earbuds while you walk back</li>
+          <li>On a stand it talks out loud even on silent, since you can’t feel a buzz from over there</li>
+        </ul>
+
+        <h2 id="limits">What it doesn’t do</h2>
+        <ul>
+          <li>It isn’t a timelapse camera. The longest gap between photos is 10 seconds and one shoot ends at 60.</li>
+          <li>The phone has to stay awake with Flipside open.</li>
+          <li>It can’t see what’s behind you. Look before you step back.</li>
+        </ul>
+
+        <h2 id="private">Private</h2>
+        <p>
+          Everything happens on the phone: no account, no uploads, no tracking, and no location in the
+          photos it saves. Privacy policies for <a href="/legal/privacy/flipside-ios/">iPhone</a> and
+          <a href="/legal/privacy/flipside-android/">Android</a>.
+        </p>
+
+        <h2 id="faq">Questions</h2>
+        {faq.map(({ q, a }) => (
+          <details class="app-faq-item">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+
+        <p class="fs-get"><StoreButtons stores={app.stores} name="Flipside" /></p>
+        <p><a href="/ios-apps/flipside/support/">Flipside support</a></p>
+      </section>
+
+      {articles.length > 0 && (
+        <section class="fs-articles">
+          <h2>Articles about taking your own photos</h2>
+          <div class="fs-cards">{articles.map((a) => <ArticleCard article={a} />)}</div>
+        </section>
+      )}
+    </article>
+  </div>
+</Base>
+
+<style>
+  .fs-hero { display: grid; grid-template-columns: 1fr 290px; gap: 56px; align-items: center; margin: 8px 0 24px; padding: 40px 48px 0; border-radius: 24px; background: linear-gradient(165deg, #fff7ed, #ffe3c4); overflow: hidden; }
+  .fs-hero > div { padding-bottom: 40px; }
+  .fs-hero .fs-phone { align-self: end; margin-bottom: -110px; border: 5px solid #111827; }
+  .fs-hero h1 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.03em; text-wrap: balance; }
+  .fs-hero .lead { font-size: 1.15rem; margin: 0 0 22px; color: var(--ink-soft); }
+  .fs-req { margin: 14px 0 0; font-size: .92rem; color: #7c3f0c; }
+  .fs-app { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-weight: 700; font-size: 1.15rem; }
+  .fs-icon { width: 56px; height: 56px; border-radius: 13px; }
+  .fs-phone { width: 100%; height: auto; border-radius: 24px; box-shadow: 0 14px 36px rgba(124, 63, 12, .2); }
+  .fs-split { display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center; margin: 56px 0; }
+  .fs-rev { grid-template-columns: 1fr 260px; }
+  .fs-rev .fs-phone { order: 2; }
+  .fs-split h2 { margin-top: 0; }
+  .fs-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 22px; margin: 48px 0; }
+  .fs-gallery img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); }
+  .fs-get { margin: 28px 0 !important; }
+  .fs-articles { margin-top: 56px; }
+  .fs-articles h2 { letter-spacing: -.02em; }
+  .fs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 720px) {
+    .fs-hero { grid-template-columns: 1fr; gap: 0; padding: 28px 22px 0; }
+    .fs-hero > div { padding-bottom: 28px; }
+    .fs-hero .fs-phone { max-width: 220px; justify-self: center; margin-bottom: -150px; }
+    .fs-split, .fs-rev, .fs-cards { grid-template-columns: 1fr; gap: 24px; }
+    .fs-rev .fs-phone { order: 0; }
+    .fs-split .fs-phone { max-width: 220px; }
+    .fs-gallery { gap: 10px; }
+  }
+</style>

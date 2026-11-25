@@ -23,7 +23,7 @@ const isPaidProduct = Boolean(w.gumroadUrl && priceNumber);
 const imageUrl = `${SITE}/og-default.jpg`;
 
 /** Paid templates keep Product+offers for Shopping rich results.
- *  Free / coming-soon must not emit bare Product (GSC: needs offers|review|aggregateRating). */
+ *  Free ones must not emit bare Product (GSC: needs offers|review|aggregateRating). */
 const workflowEntity = isPaidProduct
   ? {
       '@context': 'https://schema.org',
@@ -44,24 +44,20 @@ const workflowEntity = isPaidProduct
     }
   : {
       '@context': 'https://schema.org',
-      '@type': w.comingSoon ? 'CreativeWork' : 'SoftwareApplication',
+      '@type': 'SoftwareApplication',
       name: w.name,
       description: w.shortDescription,
       url: `${SITE}${pagePath}`,
       image: imageUrl,
-      ...(w.comingSoon
-        ? { creativeWorkStatus: 'Incomplete' }
-        : {
-            applicationCategory: 'BusinessApplication',
-            operatingSystem: 'n8n',
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              url: w.n8nCreatorUrl || `${SITE}${pagePath}`,
-              availability: 'https://schema.org/InStock',
-            },
-          }),
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'n8n',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+        url: w.n8nCreatorUrl || `${SITE}${pagePath}`,
+        availability: 'https://schema.org/InStock',
+      },
     };
 
 const jsonLd = [
@@ -78,7 +74,7 @@ const jsonLd = [
 ];
 ---
 
-<Base
+<Base ogImage="/og-default.jpg"
   title={title}
   description={description}
   path={pagePath}
@@ -123,7 +119,6 @@ const jsonLd = [
         <div class="hero-pills">
           <span class="pill pill-accent">Automation workflow</span>
           {w.categories.map((c: string) => <span class="pill">{c}</span>)}
-          {w.comingSoon && <span class="pill">Coming soon</span>}
         </div>
         <h1>{w.name}</h1>
         <p class="lead">{w.shortDescription}</p>
@@ -146,7 +141,7 @@ const jsonLd = [
             </a>
           ) : (
             <a class="btn btn-secondary" href="https://solutionsprecision.gumroad.com/" rel="noopener">
-              Coming soon — visit our Gumroad store
+              Visit our Gumroad store
             </a>
           )}
           {w.gumroadUrl && w.n8nListed && (
