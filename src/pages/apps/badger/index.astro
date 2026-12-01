@@ -1,0 +1,425 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const PATH = '/apps/badger/';
+const IMG = '/apps/badger';
+const PUBLISHED = '2026-11-30';
+
+const title = 'Get Your Fitbit Badges Back on Android | Badger, Coming Soon';
+const description =
+  'Fitbit badges, daily goals and the sleep animal are gone from the Google Health app. Badger brings them back on Android, with years of your history.';
+
+const shots = [
+  {
+    name: 'badges',
+    alt: 'Badger on Android: 35 of 52 badges earned, with daily step badges from 5K to 40K and how many times each was won',
+    caption: 'Every daily badge, and how many times you’ve earned it.',
+  },
+  {
+    name: 'sleep',
+    alt: 'Badger’s sleep screen: “You’re an Otter”, with average sleep, usual bedtime, deep and REM share, and an animal for each past month',
+    caption: 'A sleep animal again, and one for every month back to your first night.',
+  },
+  {
+    name: 'today',
+    alt: 'Badger’s Today screen: 10,693 of 10,000 steps with the goal met, and daily goals for steps, sleep, floors and active minutes with streaks',
+    caption: 'Daily goals, not weekly ones. Each with its own streak.',
+  },
+  {
+    name: 'reveal',
+    alt: 'Badger after its first read: “35 badges, back where they belong”, found in 2,100 days of steps since December 2020',
+    caption: 'The first read goes back years, not days.',
+  },
+].map((s) => ({ ...s, src: `${IMG}/${s.name}-480.webp`, srcset: `${IMG}/${s.name}-480.webp 480w, ${IMG}/${s.name}-960.webp 960w` }));
+
+const faq: { q: string; a: string }[] = [
+  {
+    q: 'Why did my Fitbit badges disappear?',
+    a: 'When the Fitbit app became the Google Health app in May 2026, Google dropped badges, the Sleep Profile and its sleep animals, and daily activity goals (replaced by a weekly cardio target). Your steps and sleep were kept. The badges built on top of them were not.',
+  },
+  {
+    q: 'Can I get my old Fitbit badges back?',
+    a: 'Yes, by earning them again from your own history. Badger reads the steps, floors, distance and sleep already in Health Connect and, for the years before that, your Fitbit export from Google Takeout. Each badge lands on the day you actually earned it. Badger’s badges are its own designs, not copies of Fitbit’s.',
+  },
+  {
+    q: 'Does Badger work with the Google Health app?',
+    a: 'Yes, through Health Connect. In Google Health, open Connections, then Partner apps, tap “Sync your favorite health apps” and Set up, and switch on steps, distance, floors, exercise and sleep. Google Health writes them to Health Connect, and Badger reads them from there. Badger walks you through this on first launch.',
+  },
+  {
+    q: 'Why does Badger need my Fitbit export as well?',
+    a: 'Health Connect only holds what an app has written into it, and Google Health starts writing on the day you switch sharing on. Everything before that, which for most people is years, is in the Fitbit data you can download from takeout.google.com. Badger reads the zip on your phone.',
+  },
+  {
+    q: 'What happened to the Fitbit sleep animal?',
+    a: 'Google removed the Sleep Profile, and the animals with it. Badger has its own: Otter, Koala, Squirrel, Owl, Rooster and Cat, worked out from your bedtime, how long and how regularly you sleep, and how much of it is deep or REM. It needs 14 nights in a month, and it keeps one for every past month.',
+  },
+  {
+    q: 'Does it work with Pixel Watch, Samsung Galaxy Watch or Garmin?',
+    a: 'Yes, if their app shares with Health Connect. Samsung Health, Garmin Connect, Pixel Watch (through Google Health) and most other trackers have a Health Connect switch in their settings.',
+  },
+  {
+    q: 'Is Badger on iPhone?',
+    a: 'No. Badger is built on Health Connect, which only exists on Android.',
+  },
+  {
+    q: 'How much will Badger cost?',
+    a: 'Nothing during early access: every feature is free. If you install it during early access, you keep every feature for good, including when later versions start charging new users for the full history. Later charges will be a one-time upgrade, never a subscription.',
+  },
+  {
+    q: 'Does Badger upload my health data?',
+    a: 'No. The app has no internet permission at all. It reads Health Connect and your export on the phone, keeps its results on the phone, and has no account to sign in to.',
+  },
+  {
+    q: 'Why does Badger ask for “access past data”?',
+    a: 'Without it, Android only lets an app see the last 30 days, and every badge you earned before that would stay lost. Past data is the whole point, so Badger asks for it up front.',
+  },
+  {
+    q: 'Is Badger made by Fitbit or Google?',
+    a: 'No. Badger is an independent app by Precision Solutions Tech. It isn’t affiliated with, endorsed by or sponsored by Fitbit or Google.',
+  },
+  {
+    q: 'When will Badger be on Google Play?',
+    a: 'Soon. The app is built and in testing. Email hello@precisionsolutionstech.com with the subject “Badger” and we’ll write back once, on the day it’s live.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Badger',
+    alternateName: 'Badger: badges, streaks and sleep animal for Health Connect',
+    operatingSystem: 'Android 10 or later',
+    applicationCategory: 'HealthApplication',
+    applicationSubCategory: 'Fitness tracker companion',
+    description,
+    url: `${SITE}${PATH}`,
+    image: `${SITE}${IMG}/icon-256.png`,
+    screenshot: shots.map((s) => `${SITE}${IMG}/${s.name}-960.webp`),
+    datePublished: PUBLISHED,
+    featureList: [
+      '52 badges: daily steps, daily floors, lifetime distance, lifetime climb, streaks and sleep',
+      'Badges re-earned from years of history, on the day they were earned',
+      'Daily goals for steps, sleep, floors, active minutes and distance',
+      'Streaks with streak freezes',
+      'Monthly sleep animal with history',
+      'Personal records and lifetime totals',
+      'Reads Health Connect and Fitbit or Google Fit exports from Google Takeout',
+      'Home screen widgets and share cards',
+      'No account, no ads, no internet permission',
+    ],
+    offers: {
+      '@type': 'Offer',
+      name: 'Early access',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/PreOrder',
+      url: `${SITE}${PATH}`,
+    },
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Your Fitbit badges, streaks and sleep animal, back on Android',
+    description,
+    image: `${SITE}/og/badger.jpg`,
+    datePublished: PUBLISHED,
+    dateModified: PUBLISHED,
+    mainEntityOfPage: `${SITE}${PATH}`,
+    author: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/about/` },
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
+    about: [
+      { '@type': 'Thing', name: 'Fitbit badges' },
+      { '@type': 'Thing', name: 'Google Health app' },
+      { '@type': 'Thing', name: 'Health Connect' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'Badger', item: `${SITE}${PATH}` },
+    ],
+  },
+];
+
+const lost = [
+  ['Badges for daily steps and floors', '52 badges, from a 5,000-step day to a 100,000-step one, plus floors, streaks and sleep'],
+  ['Lifetime badges for distance and climbing', 'Lifetime distance up to once around the Earth, and climbing up to 33,333 floors'],
+  ['The sleep animal (Sleep Profile)', 'Six animals of our own, one for each month back to your first night'],
+  ['Daily goals', 'Daily goals for steps, sleep, floors, active minutes and distance, each with a streak'],
+  ['The streak you didn’t want to break', 'Streaks, two freezes a month for the day you were sick, and an evening nudge'],
+  ['“You earned a badge!”', 'A notification the moment you earn one, and a card to share it'],
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={PATH}
+  active="apps"
+  ogType="article"
+  ogImage="/og/badger.jpg"
+  jsonLd={jsonLd}
+  publishedTime={PUBLISHED}
+  modifiedTime={PUBLISHED}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>Badger</li>
+      </ol>
+    </nav>
+
+    <header class="bg-hero">
+      <div>
+        <p class="bg-app">
+          <img src={`${IMG}/icon-256.png`} alt="Badger app icon: a gold medal on a ribbon" width="56" height="56" />
+          <span>Badger</span> <span class="bg-tag">Android</span>
+        </p>
+        <h1>Your Fitbit badges, streaks and sleep animal, back on Android</h1>
+        <p class="lead">
+          The Google Health app kept your steps and dropped the reasons you took them. Badger reads the
+          data already on your phone and gives back the badges, daily goals, streaks and sleep animal, all
+          the way back to your first tracker.
+        </p>
+        <p class="bg-pills">
+          <span class="bg-pill bg-pill-main">Coming soon to Google Play</span>
+          <span class="bg-pill">Free during early access</span>
+        </p>
+        <p class="bg-req">Android 10 or later, with Health Connect. Works with Fitbit, Pixel Watch, Samsung, Garmin and others.</p>
+      </div>
+      <img class="bg-phone" src={shots[0].src} srcset={shots[0].srcset} sizes="(max-width: 720px) 70vw, 290px" alt={shots[0].alt} width="480" height="1067" fetchpriority="high" decoding="async" />
+    </header>
+
+    <article>
+      <section class="prose">
+        <h2 id="why">Why we built it</h2>
+        <p>
+          We make apps for a living, which mostly means we spend our days arguing about other people’s
+          problems. This one walked into the office on its own.
+        </p>
+        <p>
+          A few weeks after Google turned the Fitbit app into Google Health, one of the people who work
+          here put their phone on the table during a meeting and said, more or less, “It doesn’t count
+          anymore.” The watch still counted the steps. The app still showed them. What was gone was
+          everything that made the number mean something: the little badge for a 25,000-step day, the
+          lifetime badge that said you’d walked the length of a country, the goal that turned green at
+          10,000, and the woodland creature that told you what kind of sleeper you were. Years of it,
+          quietly removed in an update.
+        </p>
+        <p>
+          We assumed someone had already fixed this. We went looking. The complaints were everywhere:
+          thread after thread on r/fitbit from May into the autumn, people who’d worn a tracker for a
+          decade asking whether there was any way to get their badges back, and the honest answer in every
+          thread was no. On Google Play, searching for badges that work with Health Connect turned up
+          nothing at all.
+        </p>
+        <p>
+          So we built it. Not a social network, not another step counter, not a subscription. Just the part
+          that got taken away, put back on top of the data you already have.
+        </p>
+
+        <h2 id="what-changed">What the Google Health app took away</h2>
+        <p>
+          When the Fitbit app became Google Health on May 19, 2026, Google kept the tracking and dropped a
+          lot of what sat on top of it. Badges went. The Sleep Profile went, and the sleep animals with it.
+          Daily activity goals were replaced by a weekly cardio target. The community feed and groups went
+          too. (<a href="https://9to5google.com/2026/05/07/google-health-fitbit-features/" rel="noopener">9to5Google</a>
+          and <a href="https://www.androidcentral.com/wearables/fitbit/fitbit-features-missing-in-the-google-health-app" rel="noopener">Android Central</a>
+          have the full lists; Google explains its own reasons in
+          <a href="https://support.google.com/googlehealth/answer/17068213" rel="noopener">Changes in the Google Health app</a>.)
+        </p>
+        <p>
+          The backlash was loud enough that Google put the step streak back
+          (<a href="https://www.techradar.com/health-fitness/why-does-technology-just-keep-getting-less-fun-fitbit-users-are-mad-about-losing-key-features-as-a-result-of-the-huge-google-health-changes-but-i-want-to-hear-what-you-think" rel="noopener">TechRadar</a>).
+          The badges and the animals stayed gone.
+        </p>
+      </section>
+
+      <section class="bg-table" aria-labelledby="back">
+        <h2 id="back">What Badger brings back</h2>
+        <div class="bg-rows">
+          {lost.map(([gone, back]) => (
+            <div class="bg-row">
+              <p class="bg-gone"><span class="bg-label">Gone from Google Health</span><del>{gone}</del></p>
+              <p class="bg-back"><span class="bg-label">In Badger</span>{back}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div class="bg-shots">
+        {shots.slice(1).map((s) => (
+          <figure>
+            <img src={s.src} srcset={s.srcset} sizes="(max-width: 720px) 30vw, 240px" alt={s.alt} width="480" height="1067" loading="lazy" decoding="async" />
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <section class="prose">
+        <h2 id="history">Your old badges, on the days you earned them</h2>
+        <p>
+          This is the part we care most about, and the part that’s easiest to get wrong. A badge app that
+          starts counting from the day you install it is a consolation prize. If you hit 40,000 steps on a
+          hike in 2019, that badge should say 2019.
+        </p>
+        <p>
+          So Badger reads backwards first. On the first launch it goes through everything Health Connect
+          has, year by year, and works out every badge, streak and record as if it had been there all along.
+          It asks for Android’s “access past data” permission to do that, because without it apps only see
+          the last 30 days.
+        </p>
+        <p>
+          There’s one catch, and we’d rather tell you now than have you find out later.
+          <strong>Health Connect only holds what an app has written into it,</strong> and Google Health
+          starts writing on the day you switch sharing on. For most people that’s recent. Everything older
+          lives in your Fitbit export, so Badger reads that too: the Google Takeout zip, the older Fitbit
+          account archive, the even older fitbit.com spreadsheets, and Google Fit exports, including
+          zips inside zips. We tested it against damaged and half-downloaded files on purpose. A bad file
+          gets skipped with a reason; it never takes the rest down with it.
+        </p>
+
+        <h2 id="how">How it works</h2>
+        <ol>
+          <li>
+            <strong>Switch on sharing in Google Health.</strong> Connections › Partner apps › Sync your
+            favorite health apps › Set up. Turn on steps, distance, floors, exercise and sleep. (Samsung
+            Health, Garmin Connect and most others have a Health Connect switch in their settings.)
+          </li>
+          <li>
+            <strong>Open Badger and allow access, including past data.</strong> It reads only. It never
+            writes to Health Connect or changes anything in Google Health.
+          </li>
+          <li>
+            <strong>Add your Fitbit export for the early years.</strong> On takeout.google.com, deselect
+            all, tick Fitbit, and create the export. Google emails a link. Pick the zip in Badger.
+          </li>
+          <li>
+            <strong>Watch the badges come back.</strong> Then keep going: new badges arrive as notifications,
+            and an evening nudge tells you when a streak is about to break.
+          </li>
+        </ol>
+
+        <h2 id="features">Everything in it</h2>
+        <ul>
+          <li><strong>52 badges</strong> across daily steps, daily floors, lifetime distance, lifetime climbing, streaks and sleep, each with how many times you’ve won it</li>
+          <li><strong>Daily goals</strong> for steps, sleep, floors, active minutes and distance, each with its own streak and best</li>
+          <li><strong>Streak freezes</strong>: two a month, for the day you were ill or the tracker was on the charger</li>
+          <li><strong>A sleep animal</strong>: Otter, Koala, Squirrel, Owl, Rooster or Cat, from 14 or more nights a month, with a history of past months</li>
+          <li><strong>Records</strong>: best day, week and month, longest streak, and lifetime steps, distance and floors</li>
+          <li><strong>Widgets</strong> for today’s steps, your streak and your latest badge</li>
+          <li><strong>Share cards</strong> for a badge or your sleep animal</li>
+          <li><strong>Miles or kilometres</strong>, and a few colour themes</li>
+        </ul>
+        <p>
+          It works with anything that writes to Health Connect, not just Fitbit: Pixel Watch, Samsung Galaxy
+          Watch, Garmin and most other trackers.
+        </p>
+
+        <h2 id="early-access">Early access: free, and you keep it</h2>
+        <p>
+          Badger launches free, with every feature. We want people using it and telling us what’s wrong
+          before we charge anyone for anything.
+        </p>
+        <p>
+          Here’s the promise, in writing: <strong>if you install Badger during early access, you keep every
+          feature for good.</strong> When a later version starts charging new users for the full history,
+          your copy won’t lose a thing. We’ve all had an app update take away something we were using. We
+          don’t want to be that app. And when there is a price, it’ll be a one-time one. No subscription.
+        </p>
+
+        <h2 id="private">Private by design</h2>
+        <p>
+          Your health data is about as personal as data gets, so Badger is built to never have it leave the
+          phone. The app has <strong>no internet permission</strong>, no account and no ads. It reads Health
+          Connect, reads the export files you pick, and keeps its results on the phone. If you delete
+          Badger, it’s gone.
+        </p>
+
+        <h2 id="limits">What it doesn’t do (yet)</h2>
+        <ul>
+          <li>No friends, challenges or leaderboards. Those need a server, and Badger doesn’t have one.</li>
+          <li>It can’t put badges back inside the Google Health app. They live in Badger.</li>
+          <li>It doesn’t count steps itself. It reads what your tracker’s app shares.</li>
+          <li>It isn’t on iPhone. Health Connect is Android only.</li>
+          <li>Floors depend on your tracker. If it has no altimeter, Badger tells you instead of leaving those badges locked with no explanation.</li>
+        </ul>
+
+        <h2 id="faq">Questions</h2>
+        {faq.map(({ q, a }) => (
+          <details class="app-faq-item">
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+
+        <div class="bg-notify">
+          <h2 id="notify">Get told when it’s live</h2>
+          <p>
+            Badger is built and in testing. Want one email on the day it reaches Google Play, and nothing
+            else? Write to us and say so.
+          </p>
+          <p><a class="bg-btn" href="mailto:hello@precisionsolutionstech.com?subject=Badger">Email hello@precisionsolutionstech.com</a></p>
+        </div>
+
+        <p class="bg-legal">
+          Badger is an independent app by Precision Solutions Tech. It is not affiliated with, endorsed by or
+          sponsored by Fitbit or Google. Fitbit, Google Health, Health Connect, Pixel Watch and Google Play are
+          trademarks of Google LLC. Badge designs and sleep animals in Badger are our own.
+        </p>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .bg-hero { display: grid; grid-template-columns: 1fr 290px; gap: 56px; align-items: center; margin: 8px 0 24px; padding: 40px 48px 0; border-radius: 24px; background: linear-gradient(165deg, #3a2c20, #1c1510); color: #fff; overflow: hidden; }
+  .bg-hero > div { padding-bottom: 40px; }
+  .bg-hero h1 { font-size: clamp(1.9rem, 3.7vw, 2.6rem); line-height: 1.13; margin: 0 0 16px; letter-spacing: -0.028em; text-wrap: balance; }
+  .bg-hero .lead { font-size: 1.13rem; margin: 0 0 22px; color: #eadbc6; }
+  .bg-app { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-weight: 700; font-size: 1.15rem; }
+  .bg-app img { width: 56px; height: 56px; border-radius: 13px; }
+  .bg-tag { font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,.35); color: #eadbc6; }
+  .bg-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .bg-pill { display: inline-block; padding: 9px 16px; border-radius: 30px; font-weight: 600; font-size: .95rem; border: 1px solid rgba(255,255,255,.35); }
+  .bg-pill-main { background: #e8a33d; border-color: #e8a33d; color: #24180b; }
+  .bg-req { margin: 14px 0 0; font-size: .92rem; color: #cdb9a0; }
+  .bg-phone { width: 100%; height: auto; border-radius: 24px 24px 0 0; align-self: end; border: 5px solid #000; border-bottom: 0; display: block; }
+  .bg-table { margin: 48px 0; }
+  .bg-table h2 { letter-spacing: -.02em; }
+  .bg-rows { display: grid; gap: 12px; }
+  .bg-row { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .bg-row p { margin: 0; padding: 16px 20px; line-height: 1.5; }
+  .bg-gone { color: #6b5d52; }
+  .bg-gone del { text-decoration-color: rgba(107,93,82,.5); }
+  .bg-back { background: #fbf3e6; }
+  .bg-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9a7b55; margin-bottom: 4px; }
+  .bg-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); gap: 22px; margin: 40px 0; }
+  .bg-shots figure { margin: 0; }
+  .bg-shots img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); }
+  .bg-shots figcaption { font-size: .9rem; color: #6b5d52; margin-top: 8px; line-height: 1.4; }
+  .bg-notify { margin: 40px 0 24px; padding: 24px 28px; border-radius: 18px; background: #fbf3e6; }
+  .bg-notify h2 { margin-top: 0; }
+  .bg-btn { display: inline-block; padding: 12px 20px; border-radius: 30px; background: #2a211a; color: #fff !important; text-decoration: none; font-weight: 600; }
+  .bg-legal { font-size: .85rem; color: #6b5d52; }
+  @media (max-width: 720px) {
+    .bg-hero { grid-template-columns: 1fr; gap: 0; padding: 28px 22px 0; }
+    .bg-hero > div { padding-bottom: 28px; }
+    .bg-phone { max-width: 230px; justify-self: center; }
+    .bg-row { grid-template-columns: 1fr; }
+    .bg-shots { gap: 10px; }
+  }
+</style>

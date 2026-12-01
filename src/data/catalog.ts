@@ -182,6 +182,12 @@ export const inTheWorks = [
     summary: 'Finds duplicate photos, keeps the best shot and shrinks big videos, on the phone itself.',
   },
   {
+    name: 'Badger for Android',
+    href: '/apps/badger/',
+    icon: '/apps/badger/icon-256.png',
+    summary: 'Your Fitbit badges, daily goals, streaks and sleep animal, back, from years of Health Connect data and your Fitbit export.',
+  },
+  {
     name: 'Passport Photo Coach for iPhone',
     href: '/apps/passport-photo-coach/',
     icon: '/ios-apps/passport-photo-coach/icon-256.png',

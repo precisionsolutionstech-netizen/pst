@@ -83,6 +83,7 @@ set('/apps/passport-photo-coach/', dateOf(`${PAGES}/apps/passport-photo-coach/in
 set('/ios-apps/passport-photo-coach/support/', dateOf(`${PAGES}/ios-apps/passport-photo-coach/support/index.astro`));
 set('/legal/privacy/passport-photo-coach-ios/', dateOf(`${PAGES}/legal/privacy/passport-photo-coach-ios/index.astro`));
 set('/apps/flipside/', dateOf(`${PAGES}/apps/flipside/index.astro`));
+set('/apps/badger/', dateOf(`${PAGES}/apps/badger/index.astro`));
 set('/ios-apps/flipside/support/', dateOf(`${PAGES}/ios-apps/flipside/support/index.astro`));
 set('/legal/privacy/flipside-ios/', dateOf(`${PAGES}/legal/privacy/flipside-ios/index.astro`));
 set('/legal/privacy/flipside-android/', dateOf(`${PAGES}/legal/privacy/flipside-android/index.astro`));
