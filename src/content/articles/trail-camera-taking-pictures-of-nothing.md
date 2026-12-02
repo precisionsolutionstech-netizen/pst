@@ -5,7 +5,7 @@ metaDescription: "Why a trail camera fills its card with empty photos, and how t
 blurb: "Six hundred photos, and the star of every one is a fern. Here is what the camera thought it saw, and how to talk it out of it."
 topic: "Trail cameras"
 datePublished: "2026-11-25"
-dateModified: "2026-11-25"
+dateModified: "2026-12-02"
 image:
   src: "/blog/trail-camera-nothing-hero.webp"
   alt: "Drawing of a trail camera strapped to a tree, taking its 612th photo of a waving fern while a deer walks past behind it"
@@ -104,7 +104,7 @@ You can get a camera down from mostly nothing to some nothing. You won't get to 
 
 - **On a computer:** set the folder to large thumbnails and scroll. The eye is quick at “something's different in this one”. It's free, and honestly fine for a couple of hundred photos.
 - **With software:** several programs hide empty frames using AI models. Researchers use [MegaDetector](https://github.com/agentmorris/MegaDetector), which is free and open source, and expects you to be comfortable with that sort of thing.
-- **On your phone:** [TrailSift](/apps/trailsift/) is ours. It does the same kind of sorting on an Android phone with the card plugged in, and needs no signal. Getting the card into the phone is [its own small adventure](/blog/view-trail-camera-photos-on-android-phone/).
+- **On your phone:** [TrailSift](/apps/trailsift/) is ours. It does the same kind of sorting on an iPhone, iPad or Android phone with the card plugged in, and needs no signal. On Android, getting the card into the phone is [its own small adventure](/blog/view-trail-camera-photos-on-android-phone/).
 
 Whatever does the sorting, look through the rejects before you wipe the card. All of these make mistakes, and a deer that's mostly behind a tree looks a lot like a tree.
 

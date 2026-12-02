@@ -8,7 +8,7 @@ import featureData from '../../data/app-features.json';
 const SITE = 'https://precisionsolutionstech.com';
 const title = 'All Apps for Mac, iPhone & Android | Precision Solutions Tech';
 const description =
-  'Every app we make, by platform. Mac: Twinkeep, PrecisDesk and Assay. iPhone: Flipside. Android: Flipside and TrailSift. Prices, requirements and store links.';
+  'Every app we make, by platform. Mac: Twinkeep, PrecisDesk and Assay. iPhone: Flipside, TrailSift and Twinkeep. Android: Flipside and TrailSift. Prices and store links.';
 
 const guides = featureData as Record<string, { slug: string; name: string }[]>;
 const groups = [
@@ -54,7 +54,7 @@ const jsonLd = [
       <h1>All our apps, by platform</h1>
       <p class="lead">
         Pick the thing you’re holding: <a href="#mac">a Mac</a>, <a href="#iphone">an iPhone</a> or
-        <a href="#android">an Android phone</a>. Flipside is in two places because it runs on both.
+        <a href="#android">an Android phone</a>. Flipside and TrailSift are in two places because they run on both.
       </p>
     </header>
 
@@ -95,9 +95,8 @@ const jsonLd = [
     <section class="group" id="in-the-works">
       <h2>Not in a store yet</h2>
       <p class="works-note">
-        Badger is coming to Android; the other two are being built for iPhone, and so is an iPhone
-        version of <a href="/apps/trailsift/">TrailSift</a>. You can’t download them yet, so please
-        don’t go looking.
+        Badger is coming to Android, and Passport Photo Coach is being built for iPhone. You can’t
+        download them yet, so please don’t go looking.
       </p>
       <ul class="works">
         {inTheWorks.map((a) => (

@@ -9,11 +9,12 @@ import { appArticles } from '../lib/articles';
 const SITE = 'https://precisionsolutionstech.com';
 const title = 'Precision Solutions Tech: Apps for Mac, iPhone & Android';
 const description =
-  'Small, honest apps. On Mac: Twinkeep finds duplicates, PrecisDesk records the screen, Assay converts files. On phones: Flipside and TrailSift. No accounts.';
+  'Small, honest apps. On Mac: Twinkeep finds duplicates, PrecisDesk records the screen, Assay converts files. On iPhone and Android: Flipside, TrailSift and Twinkeep.';
 
 const articles = (await appArticles()).slice(0, 4);
 const flipside = appById('flipside');
 const trailsift = appById('trailsift');
+const twinkeepIphone = appById('twinkeep-iphone');
 const heroMac = appById('twinkeep');
 
 const jsonLd = [
@@ -38,7 +39,7 @@ const jsonLd = [
       <div class="hero-text">
         <h1>Apps for Mac, iPhone and Android that mind their own business</h1>
         <p class="hero-sub">
-          Five of them so far. They work on your device, they don’t ask you to make an account, and
+          Six of them so far. They work on your device, they don’t ask you to make an account, and
           not one of them is a subscription.
         </p>
         <ul class="hero-list">
@@ -93,10 +94,10 @@ const jsonLd = [
     <div class="wrap">
       <div class="section-head">
         <h2>On your phone</h2>
-        <p>One for the side of the camera you’re standing on. One for the camera strapped to a tree.</p>
+        <p>One for the side of the camera you’re standing on. One for the camera strapped to a tree. One for the four copies of every photo already on your phone.</p>
       </div>
       <div class="phone-list">
-        {[flipside, trailsift].map((a) => (
+        {[flipside, trailsift, twinkeepIphone].map((a) => (
           <article class:list={['phone-app', `phone-${a.id}`]}>
             <div class="phone-text">
               <p class="app-line"><img src={a.icon} alt="" width="52" height="52" loading="lazy" decoding="async" class="round" /> <PlatformTags platforms={a.platforms} /></p>
@@ -177,6 +178,7 @@ const jsonLd = [
   .phone-app { display: grid; grid-template-columns: 1fr 180px; gap: 24px; border-radius: 22px; padding: 30px 30px 0; overflow: hidden; background: #fff; border: 1px solid var(--border); }
   .phone-flipside { background: linear-gradient(160deg, #fff 45%, #ffedd5 100%); }
   .phone-trailsift { background: linear-gradient(160deg, #fff 45%, #dcefe2 100%); }
+  .phone-twinkeep-iphone { grid-column: 1 / -1; background: linear-gradient(160deg, #fff 55%, #dbe4ff 100%); }
   .phone-text { padding-bottom: 30px; }
   .phone-text p:not(.app-line):not(.facts):not(.does) { font-size: .98rem; color: var(--ink-soft); }
   .phone-shot { align-self: end; display: block; height: 340px; overflow: hidden; border-radius: 20px 20px 0 0; border: 5px solid #111827; border-bottom: 0; }
