@@ -3,7 +3,8 @@
  * footer, the support hub and the app boxes in articles all read this list.
  *
  * Mac facts (price, links, requirements) come from apps.json so they are only written once.
- * Phone facts were checked against the App Store and Google Play on 2026-11-25.
+ * Phone facts were checked against the App Store and Google Play on 2026-12-02 (prices against
+ * App Store Connect: TrailSift unlock $12.99, Twinkeep for iPhone unlock $9.99).
  */
 import macApps from './apps.json';
 
@@ -59,6 +60,8 @@ const macShot = (slug: string, alt: string) => ({
 export const FLIPSIDE_APP_STORE = 'https://apps.apple.com/us/app/flipside-back-camera-selfies/id6824331658';
 export const FLIPSIDE_PLAY = 'https://play.google.com/store/apps/details?id=app.flipside.android';
 export const TRAILSIFT_PLAY = 'https://play.google.com/store/apps/details?id=app.trailsift.android';
+export const TRAILSIFT_APP_STORE = 'https://apps.apple.com/us/app/trailsift/id6822570363';
+export const TWINKEEP_IOS_APP_STORE = 'https://apps.apple.com/us/app/twinkeep-duplicate-cleaner/id6821700924';
 
 export const catalog: CatalogApp[] = [
   {
@@ -145,11 +148,14 @@ export const catalog: CatalogApp[] = [
     icon: '/apps/trailsift/icon-256.png',
     does: 'Trail camera viewer that sorts SD cards',
     summary:
-      'Plug the SD card into your phone. It sets the empty frames aside, names the animals and shows when they move, with no signal needed.',
-    platforms: ['Android'],
-    requires: 'Android 10+ and a USB-C SD card reader',
+      'Plug the SD card into your iPhone, iPad or Android phone. It sets the empty frames aside, names the animals and shows when they move, with no signal needed.',
+    platforms: ['iPhone', 'Android'],
+    requires: 'iPhone or iPad with iOS 17+, or Android 10+, and an SD card reader',
     price: 'First card free · $12.99 once',
-    stores: [{ kind: 'google-play', url: TRAILSIFT_PLAY }],
+    stores: [
+      { kind: 'app-store', url: TRAILSIFT_APP_STORE },
+      { kind: 'google-play', url: TRAILSIFT_PLAY },
+    ],
     shot: {
       src: '/apps/trailsift/review-480.webp',
       srcset: '/apps/trailsift/review-480.webp 480w, /apps/trailsift/review-960.webp 960w',
@@ -159,7 +165,33 @@ export const catalog: CatalogApp[] = [
       kind: 'phone',
     },
     support: '/ios-apps/trailsift/support/',
-    privacy: [{ label: 'Privacy', href: '/legal/privacy/trailsift-android/' }],
+    privacy: [
+      { label: 'Privacy (iPhone)', href: '/legal/privacy/trailsift-ios/' },
+      { label: 'Privacy (Android)', href: '/legal/privacy/trailsift-android/' },
+    ],
+  },
+  {
+    id: 'twinkeep-iphone',
+    name: 'Twinkeep for iPhone',
+    href: '/apps/twinkeep-iphone/',
+    icon: '/ios-apps/twinkeep/icon-256.png',
+    does: 'Duplicate photo cleaner for iPhone and iPad',
+    summary:
+      'Finds duplicate and lookalike photos, keeps the sharpest shot and shrinks big videos, on the phone itself. Free to scan, one payment to clean.',
+    platforms: ['iPhone'],
+    requires: 'iPhone or iPad with iOS 17+',
+    price: 'Free to scan · $9.99 once',
+    stores: [{ kind: 'app-store', url: TWINKEEP_IOS_APP_STORE }],
+    shot: {
+      src: '/ios-apps/twinkeep/03-group.jpg',
+      srcset: '/ios-apps/twinkeep/03-group.jpg 506w',
+      alt: 'Twinkeep on iPhone: a group of lookalike photos with the sharpest marked Keep and the shaky one marked Remove',
+      width: 506,
+      height: 1100,
+      kind: 'phone',
+    },
+    support: '/ios-apps/twinkeep/support/',
+    privacy: [{ label: 'Privacy', href: '/legal/privacy/twinkeep-ios/' }],
   },
 ];
 
@@ -175,12 +207,6 @@ export const androidCatalog = catalog.filter((a) => a.platforms.includes('Androi
 
 /** Built, not in a store yet. Listed on the apps hub only, never on the home page or menu. */
 export const inTheWorks = [
-  {
-    name: 'Twinkeep for iPhone & iPad',
-    href: '/apps/twinkeep-iphone/',
-    icon: '/ios-apps/twinkeep/icon-256.png',
-    summary: 'Finds duplicate photos, keeps the best shot and shrinks big videos, on the phone itself.',
-  },
   {
     name: 'Badger for Android',
     href: '/apps/badger/',

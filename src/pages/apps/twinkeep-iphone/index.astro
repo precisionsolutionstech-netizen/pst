@@ -1,10 +1,33 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
+import { appById, TWINKEEP_IOS_APP_STORE } from '../../../data/catalog';
+
+const app = appById('twinkeep-iphone');
 
 const SITE = 'https://precisionsolutionstech.com';
-const title = 'Twinkeep for iPhone & iPad — Duplicate Photo Cleaner, Pay Once';
+const title = 'Twinkeep: Duplicate Photo Cleaner for iPhone & iPad, No Subscription';
 const description =
-  'Twinkeep finds duplicate and lookalike photos, keeps the sharpest shot, and shrinks 4K videos — on your iPhone, with nothing uploaded. Free to scan, $9.99 once to clean.';
+  'Delete duplicate photos on iPhone and iPad. Twinkeep finds copies and lookalikes, keeps the sharpest shot and shrinks 4K videos, with nothing uploaded. Free to scan, $9.99 once.';
+
+const faq: { q: string; a: string }[] = [
+  {
+    q: 'How do I delete duplicate photos on my iPhone?',
+    a: 'Install Twinkeep and let it scan your library. It groups exact copies, lookalikes and bursts, marks the one to keep, and moves the rest to a Twinkeep Quarantine album. Empty that album when you are sure; iOS then keeps them in Recently Deleted for another 30 days.',
+  },
+  {
+    q: 'Is Twinkeep free?',
+    a: 'Scanning is free, so you can see exactly what it finds. Cleaning up is a one-time $9.99 purchase in the app. There is no subscription, and Family Sharing covers your family.',
+  },
+  {
+    q: 'Does it upload my photos?',
+    a: 'No. Everything runs on your iPhone or iPad. There is no account, no upload, no tracking and no ads.',
+  },
+  {
+    q: 'Is it the same app as Twinkeep for Mac?',
+    a: 'No, it is a separate app with its own purchase. Twinkeep for Mac cleans duplicate files, photos, videos and audio on a Mac.',
+  },
+];
 
 const shots = [
   { src: '/ios-apps/twinkeep/01-home.jpg', alt: 'Twinkeep home screen showing 134 MB of duplicates you could get back' },
@@ -19,11 +42,22 @@ const jsonLd = [
     '@type': 'SoftwareApplication',
     name: 'Twinkeep – Duplicate Cleaner',
     operatingSystem: 'iOS 17.0 or later',
+    installUrl: TWINKEEP_IOS_APP_STORE,
+    downloadUrl: TWINKEEP_IOS_APP_STORE,
     applicationCategory: 'UtilitiesApplication',
     description,
     url: `${SITE}/apps/twinkeep-iphone/`,
     image: `${SITE}/ios-apps/twinkeep/icon-256.png`,
+    offers: [
+      { '@type': 'Offer', name: 'Scan', price: '0', priceCurrency: 'USD', url: TWINKEEP_IOS_APP_STORE },
+      { '@type': 'Offer', name: 'Clean up, one-time unlock', price: '9.99', priceCurrency: 'USD', url: TWINKEEP_IOS_APP_STORE },
+    ],
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -50,12 +84,12 @@ const jsonLd = [
     <header class="hero-ios">
       <img src="/ios-apps/twinkeep/icon-256.png" alt="Twinkeep app icon" width="96" height="96" class="ios-icon" />
       <div>
-        <h1>Twinkeep for iPhone &amp; iPad</h1>
+        <h1>Twinkeep: duplicate photo cleaner for iPhone &amp; iPad</h1>
         <p class="lead">Keep one twin. Clean up the rest — for one payment, not a subscription.</p>
         <p class="status">
           <span class="pill pill-success">Free to scan · $9.99 once</span>
-          <span class="pill">Coming soon to the App Store</span>
         </p>
+        <StoreButtons stores={app.stores} name="Twinkeep" />
       </div>
     </header>
 
@@ -105,6 +139,16 @@ const jsonLd = [
         <li>Family Sharing: one purchase covers your family</li>
       </ul>
 
+      <h2 id="faq">Questions</h2>
+      {faq.map(({ q, a }) => (
+        <details class="app-faq-item">
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+
+      <p class="get"><StoreButtons stores={app.stores} name="Twinkeep" /></p>
+
       <h2 id="mac">On a Mac?</h2>
       <p>
         <a href="/apps/twinkeep/">Twinkeep for Mac</a> is a separate app, on the
@@ -126,7 +170,8 @@ const jsonLd = [
   .hero-ios { display: flex; gap: 20px; align-items: center; margin: 8px 0 24px; }
   .hero-ios h1 { margin: 0 0 6px; }
   .hero-ios .lead { margin: 0 0 10px; }
-  .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+  .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .get { margin: 28px 0 !important; }
   .ios-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18); flex-shrink: 0; }
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 32px; }
   .shots img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12); }

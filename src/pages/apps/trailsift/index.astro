@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import StoreButtons from '../../../components/StoreButtons.astro';
 import PlatformTags from '../../../components/PlatformTags.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
-import { appById, TRAILSIFT_PLAY } from '../../../data/catalog';
+import { appById, TRAILSIFT_PLAY, TRAILSIFT_APP_STORE } from '../../../data/catalog';
 import { appArticles } from '../../../lib/articles';
 
 const SITE = 'https://precisionsolutionstech.com';
@@ -11,9 +11,9 @@ const PATH = '/apps/trailsift/';
 const IMG = '/apps/trailsift';
 const app = appById('trailsift');
 const articles = (await appArticles()).filter((a) => a.app === 'trailsift');
-const title = 'TrailSift: Trail Camera Viewer & SD Card App for Android';
+const title = 'TrailSift: Trail Camera Viewer App for iPhone & Android';
 const description =
-  'View and sort trail camera SD cards on your Android phone. TrailSift hides empty photos, names deer and other animals, and works offline. First card free.';
+  'View trail camera SD cards on your iPhone, iPad or Android phone. TrailSift hides empty photos, names deer and other animals, and works offline. First card free.';
 
 const shots = ['review', 'photo', 'sightings', 'insights'].map((name, i) => ({
   src: `${IMG}/${name}-480.webp`,
@@ -32,6 +32,10 @@ const faq: { q: string; a: string }[] = [
     a: 'An SD card reader with a USB-C plug. Plug the card in, open TrailSift, tap Open SD Card and pick the card (or its DCIM folder). Your phone’s file manager can open the same card if all you want is to look.',
   },
   {
+    q: 'How do I view trail camera photos on my iPhone?',
+    a: 'Plug the SD card into your iPhone or iPad with a card reader: Lightning or USB-C, whichever your device has. Open TrailSift and pick the card. It goes through every photo and video and sets the empty ones aside, with no signal needed.',
+  },
+  {
     q: 'Does it work with any trail camera?',
     a: 'Any camera that saves ordinary JPEG photos and MP4 or MOV videos to an SD card. Some cameras record AVI video that a phone can’t play; TrailSift keeps those files and flags them.',
   },
@@ -41,7 +45,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: 'Do I need a signal?',
-    a: 'No. The scanning runs on the phone, and the Android app has no internet permission.',
+    a: 'No. The scanning runs on the phone or iPad. The Android app has no internet permission at all. On iPhone, the only thing that uses a signal is the optional wind and weather for each sighting.',
   },
   {
     q: 'Can it delete photos of mine by mistake?',
@@ -57,7 +61,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: 'Is TrailSift on iPhone?',
-    a: 'Not yet. An iPhone and iPad version is in the works and is not on the App Store.',
+    a: 'Yes. TrailSift is on the App Store for iPhone and iPad (iOS 17 or later), and on Google Play for Android 10 or later. Each has its first card free and a one-time $12.99 unlock, bought separately in each store.',
   },
 ];
 
@@ -66,26 +70,30 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'TrailSift',
-    operatingSystem: 'Android 10 or later',
+    alternateName: 'TrailSift: Trail Camera Viewer',
+    operatingSystem: 'iOS 17 or later, Android 10 or later',
     applicationCategory: 'MultimediaApplication',
     description,
     url: `${SITE}${PATH}`,
-    installUrl: TRAILSIFT_PLAY,
-    downloadUrl: TRAILSIFT_PLAY,
+    installUrl: [TRAILSIFT_APP_STORE, TRAILSIFT_PLAY],
+    downloadUrl: [TRAILSIFT_APP_STORE, TRAILSIFT_PLAY],
     image: `${SITE}${IMG}/icon-256.png`,
     screenshot: shots.map((s) => `${SITE}${s.src}`),
     featureList: [
-      'Opens trail camera SD cards through a USB-C reader',
+      'Opens trail camera SD cards through a Lightning or USB-C reader',
       'Sets empty frames aside',
       'Names deer, hogs, turkeys, bears, coyotes and more',
       'Groups bursts into visits',
       'Hit list for named bucks',
       'Activity by hour, moon phase and temperature',
       'Verified import before the card is cleared',
+      'Wind and weather for each sighting (iPhone and iPad)',
     ],
     offers: [
-      { '@type': 'Offer', name: 'First card', price: '0', priceCurrency: 'USD', url: TRAILSIFT_PLAY },
-      { '@type': 'Offer', name: 'Unlimited cards, one-time unlock', price: '12.99', priceCurrency: 'USD', url: TRAILSIFT_PLAY },
+      { '@type': 'Offer', name: 'First card (App Store)', price: '0', priceCurrency: 'USD', url: TRAILSIFT_APP_STORE },
+      { '@type': 'Offer', name: 'Unlimited cards, one-time unlock (App Store)', price: '12.99', priceCurrency: 'USD', url: TRAILSIFT_APP_STORE },
+      { '@type': 'Offer', name: 'First card (Google Play)', price: '0', priceCurrency: 'USD', url: TRAILSIFT_PLAY },
+      { '@type': 'Offer', name: 'Unlimited cards, one-time unlock (Google Play)', price: '12.99', priceCurrency: 'USD', url: TRAILSIFT_PLAY },
     ],
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` },
   },
@@ -124,11 +132,11 @@ const jsonLd = [
         </p>
         <h1>View your trail camera’s SD card on your phone, minus the 400 photos of grass</h1>
         <p class="lead">
-          Pull the card, plug it into your Android phone, and TrailSift goes through every photo. Empty
+          Pull the card, plug it into your iPhone, iPad or Android phone, and TrailSift goes through every photo. Empty
           frames get set aside. Deer, hogs, turkeys, bears and coyotes get named and grouped into visits.
         </p>
         <StoreButtons stores={app.stores} name="TrailSift" />
-        <p class="ts-req">First card free, then $12.99 once. Android 10 or later, with a USB-C SD card reader.</p>
+        <p class="ts-req">First card free, then $12.99 once. iPhone or iPad with iOS 17 or later, or Android 10 or later, plus an SD card reader.</p>
       </div>
       <img class="ts-phone" src={shots[0].src} srcset={shots[0].srcset} sizes="(max-width: 720px) 70vw, 290px" alt={shots[0].alt} width="480" height="853" fetchpriority="high" decoding="async" />
     </header>
@@ -137,7 +145,7 @@ const jsonLd = [
       <section class="prose">
         <h2 id="how">How it works</h2>
         <ol>
-          <li><strong>Plug in the card.</strong> Any USB-C SD card reader your phone can use. Tap Open SD Card and pick the card, or its DCIM folder.</li>
+          <li><strong>Plug in the card.</strong> Any SD card reader your phone or iPad can use: Lightning or USB-C. Tap Open SD Card and pick the card, or its DCIM folder.</li>
           <li><strong>Let it look.</strong> On-device models check every photo and video. If the scan is interrupted, open the same card again and it picks up where it stopped.</li>
           <li><strong>Check the empties.</strong> Choose Strict, Balanced or Keep more, and look through what it set aside before anything is hidden.</li>
           <li><strong>Import the keepers.</strong> They’re copied and checked byte for byte. Then, if you want, clear the card for the next month of raccoons.</li>
@@ -168,6 +176,7 @@ const jsonLd = [
         <h2 id="pattern">See when they move</h2>
         <ul>
           <li>Best hours, a day-by-hour heatmap, moon phase and temperature</li>
+          <li>On iPhone and iPad: wind and weather for each sighting, and which wind your deer come in on (Apple Weather, needs a signal and a camera location)</li>
           <li>Herd survey: an estimate of deer, does per buck and fawns per doe from your own photos</li>
           <li>Export a spreadsheet of sightings</li>
         </ul>
@@ -182,14 +191,15 @@ const jsonLd = [
         <h2 id="limits">What it doesn’t do</h2>
         <ul>
           <li>It doesn’t talk to cameras over Wi-Fi, Bluetooth or a cell plan. It reads cards.</li>
-          <li>It doesn’t do weather or wind on Android.</li>
+          <li>It doesn’t do weather or wind on Android. The iPhone and iPad version does.</li>
           <li>It can be wrong about an animal. So can your brother-in-law, but you can correct TrailSift.</li>
         </ul>
 
         <h2 id="private">Private</h2>
         <p>
-          Photos never leave the phone. The app has no internet permission, no account and no tracking.
-          Read the <a href="/legal/privacy/trailsift-android/">Android privacy policy</a>.
+          Photos never leave your phone or iPad. No account, no cloud and no tracking. The Android app
+          has no internet permission at all. Read the <a href="/legal/privacy/trailsift-ios/">iPhone and iPad privacy policy</a>
+          or the <a href="/legal/privacy/trailsift-android/">Android privacy policy</a>.
         </p>
 
         <h2 id="faq">Questions</h2>

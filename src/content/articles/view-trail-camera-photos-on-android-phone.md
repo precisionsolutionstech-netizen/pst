@@ -5,7 +5,7 @@ metaDescription: "Plug a trail camera’s SD card into an Android phone: which r
 blurb: "A card, a reader the size of a thumb, and the app that’s already on your phone. Plus what to do when the phone claims the card is blank."
 topic: "Trail cameras"
 datePublished: "2026-11-25"
-dateModified: "2026-11-25"
+dateModified: "2026-12-02"
 image:
   src: "/blog/view-trail-camera-android-hero.webp"
   alt: "Drawing of an SD card going into a card reader plugged into an Android phone, with a grid of trail camera photos on the screen, one of them a raccoon looking straight into the lens"
@@ -24,7 +24,7 @@ faq:
   - q: "Why won’t the videos play?"
     a: "Some trail cameras record AVI video, which many phone players can’t decode. The free VLC player handles more formats than most, or play them on a computer."
   - q: "Will this work on an iPhone?"
-    a: "Viewing a card does. With a reader that fits your iPhone, the card appears in the Files app under Browse, or under Import in Photos."
+    a: "Viewing a card does. With a reader that fits your iPhone, the card appears in the Files app under Browse, or under Import in Photos. TrailSift is on the App Store too, for iPhone and iPad, and sorts the card the same way."
 ---
 
 There's a particular kind of optimism in walking back to the truck with a full SD card. The laptop is at home. The phone is in your pocket. It seems like these two things should be able to meet.
