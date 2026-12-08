@@ -5,7 +5,7 @@ metaDescription: "What your iPhone, Samsung or Pixel camera can already do, when
 blurb: "One timer photo means one face, and it’s usually the face of someone wondering if the timer worked. Taking many is easier than it sounds."
 topic: "Taking your own photos"
 datePublished: "2026-11-25"
-dateModified: "2026-11-25"
+dateModified: "2026-12-08"
 image:
   src: "/blog/picture-every-5-seconds-hero.webp"
   alt: "Drawing of a phone on a park bench photographing the same person in six poses, one every five seconds, the last one with a pigeon landing on their head"
@@ -98,5 +98,7 @@ If you can't decide, start with ten photos at five seconds. First photo to last,
 **Change one thing at a time.** Same stance, turn your head. Same head, shift your weight. A whole new pose every five seconds is how people end up doing finger guns.
 
 **Expect to keep two.** Twelve photos for two good ones isn't failure. It's roughly how photographers work. They just don't show you the other ten either.
+
+**Or use the other ten.** Twelve similar photos in a row are most of a short video already. On iPhone, Flipside can [turn a photoshoot into a reel, a photobooth strip or a 2 × 2 grid](/apps/flipside/#reel), with the ones you liked first.
 
 Still looking for somewhere to put the phone? That's a subject of its own: [taking pictures of yourself without a tripod](/blog/take-pictures-of-yourself-without-a-tripod/).
