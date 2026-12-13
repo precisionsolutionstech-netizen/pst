@@ -15,6 +15,7 @@ ogImage: "/og/take-pictures-of-yourself-without-a-tripod.jpg"
 app: "flipside"
 appNote: "Uses the back camera, talks you into frame, and takes a photo every few seconds so you don’t have to keep running back. It can’t see what’s behind you, so look before you step. Free, with optional tips."
 related:
+  - how-to-take-a-selfie-with-the-back-camera
   - app-that-takes-pictures-every-5-seconds
 faq:
   - q: "How far away should the phone be for a full-length photo?"

@@ -15,6 +15,7 @@ ogImage: "/og/trail-camera-taking-pictures-of-nothing.jpg"
 app: "trailsift"
 appNote: "For the empties you can’t prevent. It reads the SD card on your Android phone, sets empty frames aside and names the animals. It can be wrong, so look through the empties before you clear anything. First card free, then $12.99 once."
 related:
+  - pattern-deer-with-trail-camera
   - view-trail-camera-photos-on-android-phone
 faq:
   - q: "How many false triggers are normal?"

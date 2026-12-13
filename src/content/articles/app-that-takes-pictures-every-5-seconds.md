@@ -15,6 +15,7 @@ ogImage: "/og/app-that-takes-pictures-every-5-seconds.jpg"
 app: "flipside"
 appNote: "Takes a photo every 1, 3, 5 or 10 seconds, says a pose idea between photos, and lets you keep only the good ones. It stops at 60 photos and isn’t a timelapse camera. Free, with optional tips."
 related:
+  - how-to-take-a-group-photo-with-everyone-in-it
   - take-pictures-of-yourself-without-a-tripod
 faq:
   - q: "Can the iPhone Camera app take a photo every 5 seconds?"

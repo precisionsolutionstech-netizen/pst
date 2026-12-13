@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+<rect width="1200" height="560" rx="20" fill="#e8efe1"/>
+<text x="60" y="70" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#22302a" text-anchor="start">Which reader fits?</text>
+<rect x="60" y="110" width="520" height="400" rx="18" fill="#fff"/>
+<rect x="620" y="110" width="520" height="400" rx="18" fill="#fff"/>
+<text x="320" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" fill="#22302a" text-anchor="middle">USB-C</text>
+<text x="320" y="216" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#55655c" text-anchor="middle">iPhone 15 and later</text>
+<text x="320" y="252" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#55655c" text-anchor="middle">iPads with a USB-C port</text>
+<rect x="250" y="300" width="140" height="80" rx="16" fill="#d8dde3" stroke="#22302a" stroke-width="4"/><rect x="290" y="380" width="60" height="50" rx="12" fill="#d8dde3" stroke="#22302a" stroke-width="4"/><rect x="306" y="396" width="28" height="12" rx="6" fill="#22302a"/>
+<text x="320" y="476" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#22302a" text-anchor="middle">Plain USB-C card readers work</text>
+<text x="880" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" fill="#22302a" text-anchor="middle">Lightning</text>
+<text x="880" y="216" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#55655c" text-anchor="middle">iPhone 14 and earlier</text>
+<text x="880" y="252" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#55655c" text-anchor="middle">older iPads with a Lightning port</text>
+<rect x="810" y="300" width="140" height="80" rx="16" fill="#f2f2f2" stroke="#22302a" stroke-width="4"/><rect x="862" y="380" width="36" height="50" rx="8" fill="#f2f2f2" stroke="#22302a" stroke-width="4"/><rect x="872" y="398" width="16" height="22" rx="4" fill="#bbb"/>
+<text x="880" y="476" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#22302a" text-anchor="middle">Get a reader made for Lightning</text>
+</svg>

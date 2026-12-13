@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect width="1200" height="640" rx="20" fill="#eaf0e4"/>
+<text x="60" y="70" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#22302a" text-anchor="start">Seen from above</text>
+<rect x="80" y="300" width="60" height="40" rx="8" fill="#262c35"/>
+<text x="110" y="380" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#22302a" text-anchor="middle">Phone</text><text x="110" y="410" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#55655c" text-anchor="middle">chest height</text>
+<path d="M140 320 L700 130 M140 320 L700 510" stroke="#3b8ed0" stroke-width="4" stroke-dasharray="14 12"/>
+<path d="M160 560 H560" stroke="#22302a" stroke-width="4"/><path d="M176 548 L160 560 L176 572 M544 548 L560 560 L544 572" stroke="#22302a" stroke-width="4" fill="none"/>
+<text x="360" y="600" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#22302a" text-anchor="middle">2.5–4 m (8–13 ft) for 5 to 10 people</text>
+<circle cx="620" cy="220" r="24" fill="#e4572e"/><circle cx="620" cy="286" r="24" fill="#2f7f6f"/><circle cx="620" cy="352" r="24" fill="#f2b134"/><circle cx="620" cy="418" r="24" fill="#5b6bbf"/>
+<circle cx="690" cy="253" r="24" fill="#5b6bbf"/><circle cx="690" cy="319" r="24" fill="#d9487a"/><circle cx="690" cy="385" r="24" fill="#3b8ed0"/>
+<circle cx="620" cy="484" r="24" fill="none" stroke="#c8402a" stroke-width="5" stroke-dasharray="8 7"/>
+<path d="M200 470 Q420 520 590 486" stroke="#c8402a" stroke-width="5" fill="none" stroke-dasharray="4 10" stroke-linecap="round"/>
+<text x="820" y="200" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#22302a" text-anchor="start">Front row: shorter people,</text>
+<text x="820" y="236" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#22302a" text-anchor="start">back row in the gaps</text>
+<text x="820" y="320" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#22302a" text-anchor="start">Every face can see the lens</text>
+<text x="820" y="440" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#c8402a" text-anchor="start">A saved spot on the end</text>
+<text x="820" y="476" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#c8402a" text-anchor="start">nearest the phone</text>
+</svg>
