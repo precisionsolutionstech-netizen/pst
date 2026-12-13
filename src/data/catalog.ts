@@ -60,6 +60,7 @@ const macShot = (slug: string, alt: string) => ({
 export const FLIPSIDE_APP_STORE = 'https://apps.apple.com/us/app/flipside-back-camera-selfies/id6824331658';
 export const FLIPSIDE_PLAY = 'https://play.google.com/store/apps/details?id=app.flipside.android';
 export const TRAILSIFT_PLAY = 'https://play.google.com/store/apps/details?id=app.trailsift.android';
+export const BADGER_PLAY = 'https://play.google.com/store/apps/details?id=app.badger.android';
 export const TRAILSIFT_APP_STORE = 'https://apps.apple.com/us/app/trailsift/id6822570363';
 export const TWINKEEP_IOS_APP_STORE = 'https://apps.apple.com/us/app/twinkeep-duplicate-cleaner/id6821700924';
 
@@ -193,6 +194,29 @@ export const catalog: CatalogApp[] = [
     support: '/ios-apps/twinkeep/support/',
     privacy: [{ label: 'Privacy', href: '/legal/privacy/twinkeep-ios/' }],
   },
+  {
+    id: 'badger',
+    name: 'Badger',
+    href: '/apps/badger/',
+    icon: '/apps/badger/icon-256.png',
+    does: 'Fitbit badges, goals, streaks and sleep animal for Android',
+    summary:
+      'Your Fitbit badges, daily goals, streaks and sleep animal, back, from years of Health Connect data and your Fitbit export.',
+    platforms: ['Android'],
+    requires: 'Android 10+ with Health Connect',
+    price: 'Free during early access',
+    stores: [{ kind: 'google-play', url: BADGER_PLAY }],
+    shot: {
+      src: '/apps/badger/badges-480.webp',
+      srcset: '/apps/badger/badges-480.webp 480w, /apps/badger/badges-960.webp 960w',
+      alt: 'Badger on Android: 35 of 52 badges earned, with daily step badges from 5K to 40K and how many times each was won',
+      width: 480,
+      height: 1067,
+      kind: 'phone',
+    },
+    support: '/apps/badger/#faq',
+    privacy: [{ label: 'Privacy', href: '/legal/privacy/badger-android/' }],
+  },
 ];
 
 export const appById = (id: string) => {
@@ -207,12 +231,6 @@ export const androidCatalog = catalog.filter((a) => a.platforms.includes('Androi
 
 /** Built, not in a store yet. Listed on the apps hub only, never on the home page or menu. */
 export const inTheWorks = [
-  {
-    name: 'Badger for Android',
-    href: '/apps/badger/',
-    icon: '/apps/badger/icon-256.png',
-    summary: 'Your Fitbit badges, daily goals, streaks and sleep animal, back, from years of Health Connect data and your Fitbit export.',
-  },
   {
     name: 'Passport Photo Coach for iPhone',
     href: '/apps/passport-photo-coach/',

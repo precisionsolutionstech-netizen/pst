@@ -5,8 +5,10 @@ const SITE = 'https://precisionsolutionstech.com';
 const PATH = '/apps/badger/';
 const IMG = '/apps/badger';
 const PUBLISHED = '2026-11-30';
+const MODIFIED = '2026-12-13';
+const PLAY = 'https://play.google.com/store/apps/details?id=app.badger.android';
 
-const title = 'Get Your Fitbit Badges Back on Android | Badger, Coming Soon';
+const title = 'Get Your Fitbit Badges Back on Android | Badger for Android';
 const description =
   'Fitbit badges, daily goals and the sleep animal are gone from the Google Health app. Badger brings them back on Android, with years of your history.';
 
@@ -63,8 +65,8 @@ const faq: { q: string; a: string }[] = [
     a: 'No. Badger is built on Health Connect, which only exists on Android.',
   },
   {
-    q: 'How much will Badger cost?',
-    a: 'Nothing during early access: every feature is free. If you install it during early access, you keep every feature for good, including when later versions start charging new users for the full history. Later charges will be a one-time upgrade, never a subscription.',
+    q: 'How much does Badger cost?',
+    a: 'Nothing right now: Badger is in early access and every feature is free. If you install it during early access, you keep every feature for good, including when later versions start charging new users for the full history. Later charges will be a one-time upgrade, never a subscription.',
   },
   {
     q: 'Does Badger upload my health data?',
@@ -79,8 +81,8 @@ const faq: { q: string; a: string }[] = [
     a: 'No. Badger is an independent app by Precision Solutions Tech. It isn’t affiliated with, endorsed by or sponsored by Fitbit or Google.',
   },
   {
-    q: 'When will Badger be on Google Play?',
-    a: 'Soon. The app is built and in testing. Email hello@precisionsolutionstech.com with the subject “Badger” and we’ll write back once, on the day it’s live.',
+    q: 'Where do I get Badger?',
+    a: 'On Google Play. Search for Badger, or use the Get it on Google Play button on this page.',
   },
 ];
 
@@ -114,8 +116,8 @@ const jsonLd = [
       name: 'Early access',
       price: '0',
       priceCurrency: 'USD',
-      availability: 'https://schema.org/PreOrder',
-      url: `${SITE}${PATH}`,
+      availability: 'https://schema.org/InStock',
+      url: PLAY,
     },
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` },
   },
@@ -126,7 +128,7 @@ const jsonLd = [
     description,
     image: `${SITE}/og/badger.jpg`,
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: MODIFIED,
     mainEntityOfPage: `${SITE}${PATH}`,
     author: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/about/` },
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
@@ -171,7 +173,7 @@ const lost = [
   ogImage="/og/badger.jpg"
   jsonLd={jsonLd}
   publishedTime={PUBLISHED}
-  modifiedTime={PUBLISHED}
+  modifiedTime={MODIFIED}
 >
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -195,7 +197,7 @@ const lost = [
           the way back to your first tracker.
         </p>
         <p class="bg-pills">
-          <span class="bg-pill bg-pill-main">Coming soon to Google Play</span>
+          <a class="bg-pill bg-pill-main" href={PLAY} rel="noopener">Get it on Google Play</a>
           <span class="bg-pill">Free during early access</span>
         </p>
         <p class="bg-req">Android 10 or later, with Health Connect. Works with Fitbit, Pixel Watch, Samsung, Garmin and others.</p>
@@ -331,7 +333,7 @@ const lost = [
 
         <h2 id="early-access">Early access: free, and you keep it</h2>
         <p>
-          Badger launches free, with every feature. We want people using it and telling us what’s wrong
+          Badger is free during early access, with every feature. We want people using it and telling us what’s wrong
           before we charge anyone for anything.
         </p>
         <p>
@@ -367,12 +369,16 @@ const lost = [
         ))}
 
         <div class="bg-notify">
-          <h2 id="notify">Get told when it’s live</h2>
+          <h2 id="get">Get Badger</h2>
           <p>
-            Badger is built and in testing. Want one email on the day it reaches Google Play, and nothing
-            else? Write to us and say so.
+            Badger is on Google Play, free during early access. Install it now and you keep every feature
+            for good.
           </p>
-          <p><a class="bg-btn" href="mailto:hello@precisionsolutionstech.com?subject=Badger">Email hello@precisionsolutionstech.com</a></p>
+          <p><a class="bg-btn" href={PLAY} rel="noopener">Get it on Google Play</a></p>
+          <p>
+            Something wrong, or a badge you miss? Email
+            <a href="mailto:hello@precisionsolutionstech.com?subject=Badger">hello@precisionsolutionstech.com</a>.
+          </p>
         </div>
 
         <p class="bg-legal">
