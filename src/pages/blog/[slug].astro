@@ -33,6 +33,12 @@ const modified = post?.dateModified ?? data?.dateModified;
 const Content = article ? (await render(article.entry)).Content : null;
 const headings = article ? (await render(article.entry)).headings.filter((h) => h.depth === 2) : [];
 const app = data ? appById(data.app) : null;
+/** Every drawing and diagram in the app articles was made with AI; app screenshots are not. */
+const aiNote = article
+  ? (article.entry.body ?? '').includes('src="/apps/')
+    ? 'All images in this article were created using AI, except the app screenshots.'
+    : 'All images in this article were created using AI.'
+  : null;
 const related = data
   ? data.related
       .map((s) => all.find((a) => a.slug === s))
@@ -168,6 +174,8 @@ const jsonLd = [
               <StoreButtons stores={app.stores} name={app.name} compact />
             </div>
           </aside>
+
+          <p class="art-ai">{aiNote}</p>
         </article>
 
         {related.length > 0 && (
@@ -209,6 +217,7 @@ const jsonLd = [
   .art-app > img { border-radius: 15px; width: 64px; height: 64px; }
   .art-app p { margin: 0 0 14px; line-height: 1.6; }
   .art-app-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px !important; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .art-ai { margin: 28px 0 0; color: var(--muted); font-size: .92rem; font-style: italic; }
   .art-related { margin-top: 64px; }
   .art-related h2 { letter-spacing: -.02em; }
   .art-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }

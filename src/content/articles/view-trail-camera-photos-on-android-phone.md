@@ -15,6 +15,7 @@ ogImage: "/og/view-trail-camera-photos-on-android-phone.jpg"
 app: "trailsift"
 appNote: "Opens the card on an Android phone, sets empty frames aside and names the animals, with no signal. It doesn’t connect to cameras over Wi-Fi or a cell plan, and its animal names can be wrong. First card free, then $12.99 once."
 related:
+  - view-trail-camera-photos-on-iphone
   - trail-camera-taking-pictures-of-nothing
 faq:
   - q: "Can I view a trail camera’s SD card on Android without an app?"
