@@ -3,7 +3,7 @@
     "slug": "twinkeep",
     "name": "Twinkeep",
     "tagline": "Keep one twin. Quarantine the rest.",
-    "shortDescription": "Duplicate file finder for Mac. Finds duplicate and similar photos, videos, music and documents, keeps one, and lets you restore the rest. $9.99 once.",
+    "shortDescription": "Duplicate file finder for Mac. Finds duplicate and similar photos, videos, music and documents, keeps one, and lets you restore the rest. Free on the Mac App Store.",
     "categories": [
       "Utilities",
       "Photos",
@@ -74,7 +74,7 @@
       "Local-only",
       "No subscription",
       "Quarantine with restore",
-      "$9.99 once"
+      "Free download · $9.99 Unlock"
     ],
     "version": "1.2.1",
     "metaTitle": "Twinkeep: Duplicate File & Photo Finder for Mac",
@@ -98,11 +98,11 @@
     "faqs": [
       {
         "q": "Is Twinkeep a subscription?",
-        "a": "No. Twinkeep is a one-time $9.99 purchase with no account, no telemetry and no subscription. That price is the same on the Mac App Store and direct."
+        "a": "No. Twinkeep Unlock is a one-time $9.99 purchase with no account, no telemetry and no subscription. The price is the same on the Mac App Store and direct."
       },
       {
         "q": "Is there a free trial?",
-        "a": "The direct download from this page includes a 7-day trial that unlocks in the app, after which you enter a license key. The Mac App Store version is a paid app with no trial, so buying there licenses it immediately. Both cost $9.99 once."
+        "a": "Yes, on both channels. On the Mac App Store Twinkeep is a free download: scanning, review and your first 3 duplicate cleanups are free, and Twinkeep Unlock ($9.99 once, in the app) adds unlimited cleaning, File Rules, Compress and the Maintain cleanups. The direct download from this page includes a 7-day trial of everything, after which you enter a license key bought on Gumroad for $9.99."
       },
       {
         "q": "Does Twinkeep delete my files?",
@@ -130,17 +130,18 @@
       },
       {
         "q": "What is the difference between the Mac App Store and the direct version?",
-        "a": "The same app at the same $9.99 price. The direct build is notarized and comes with a 7-day trial plus a license key; the Mac App Store build is a paid app that is licensed the moment you buy it."
+        "a": "The same app, and everything costs $9.99 once either way. The Mac App Store build is a free download with Twinkeep Unlock as an in-app purchase; if you bought Twinkeep there before it went free, everything stays unlocked. The direct build is notarized and comes with a 7-day trial plus a license key."
       }
     ],
     "ctaTitle": "Ready to reclaim the space?",
-    "ctaBody": "One-time purchase. Local on your Mac. Quarantine before anything is gone for good."
+    "ctaBody": "Free on the Mac App Store, $9.99 once to unlock everything. Local on your Mac. Quarantine before anything is gone for good.",
+    "appStorePrice": "Free"
   },
   {
     "slug": "precisdesk",
     "name": "PrecisDesk",
     "tagline": "Capture, record, and arrange",
-    "shortDescription": "Screenshots, screen recording with audio and webcam, and a window manager for the Mac in one app, with QR codes too. $9.99 once, free trial.",
+    "shortDescription": "Screenshots, screen recording with audio and webcam, and a window manager for the Mac in one app, with QR codes too. Free on the Mac App Store.",
     "categories": [
       "Utilities",
       "Productivity",
@@ -179,7 +180,7 @@
       "Runs entirely on your Mac — nothing you capture is uploaded",
       "No account, no subscription, no analytics or advertising SDKs",
       "Native for Apple Silicon and Intel",
-      "$9.99 once"
+      "Free download · $9.99 Unlock"
     ],
     "screenshots": [
       {
@@ -248,7 +249,7 @@
       },
       {
         "q": "What does it cost?",
-        "a": "$9.99, once — on the Mac App Store or directly through Gumroad. No account and no subscription."
+        "a": "On the Mac App Store PrecisDesk is a free download. Screenshots, annotation, screen recording and half/quarter window snapping are free for good; PrecisDesk Unlock ($9.99 once, in the app) adds the webcam overlay, captions, GIF export, the Switcher, saved window layouts and every snap position, and you can try each 3 times first. Directly through Gumroad it is $9.99 once with a 7-day trial. No account and no subscription either way."
       },
       {
         "q": "What does it run on?",
@@ -256,13 +257,14 @@
       },
       {
         "q": "Where can I buy PrecisDesk?",
-        "a": "On the Mac App Store, or directly through Gumroad with a free 7-day trial you can download from this page. Both are the same app; the direct build updates itself."
+        "a": "On the Mac App Store, where it is free with PrecisDesk Unlock in the app, or directly through Gumroad with a free 7-day trial you can download from this page. Both are the same app; the direct build updates itself. If you bought PrecisDesk on the Mac App Store before it went free, everything stays unlocked."
       }
     ],
     "appStoreUrl": "https://apps.apple.com/us/app/precisdesk/id6810492077?mt=12",
     "appStoreHasTrial": false,
     "ctaTitle": "Ready to take the shot?",
-    "ctaBody": "One-time purchase on the Mac App Store or Gumroad. Everything runs on your Mac — nothing you capture is uploaded."
+    "ctaBody": "Free on the Mac App Store with a $9.99 Unlock, or a direct license on Gumroad. Everything runs on your Mac — nothing you capture is uploaded.",
+    "appStorePrice": "Free"
   },
   {
     "slug": "assay",
