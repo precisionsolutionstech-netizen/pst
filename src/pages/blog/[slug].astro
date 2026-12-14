@@ -35,7 +35,7 @@ const headings = article ? (await render(article.entry)).headings.filter((h) => 
 const app = data ? appById(data.app) : null;
 /** Every drawing and diagram in the app articles was made with AI; app screenshots are not. */
 const aiNote = article
-  ? (article.entry.body ?? '').includes('src="/apps/')
+  ? /src="\/(ios-)?apps\//.test(article.entry.body ?? '')
     ? 'All images in this article were created using AI, except the app screenshots.'
     : 'All images in this article were created using AI.'
   : null;

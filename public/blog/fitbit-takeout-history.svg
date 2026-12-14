@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+<rect width="1200" height="520" rx="20" fill="#e9f3ec"/>
+<text x="60" y="70" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#22302a" text-anchor="start">Where your history lives</text>
+<rect x="60" y="180" width="760" height="70" rx="12" fill="#f2b134"/><text x="440" y="226" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#22302a" text-anchor="middle">Fitbit export from Google Takeout</text>
+<rect x="820" y="180" width="320" height="70" rx="12" fill="#2f7f6f"/><text x="980" y="226" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#fff" text-anchor="middle">Health Connect</text>
+<path d="M820 140 V300" stroke="#22302a" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="820" y="130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#22302a" text-anchor="middle">The day you switch on sharing</text>
+<text x="60" y="300" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#55655c" text-anchor="start">Your first tracker</text><text x="1140" y="300" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#55655c" text-anchor="end">Today</text>
+<text x="60" y="390" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#22302a" text-anchor="start">Google Health writes to Health Connect from the day sharing is on.</text>
+<text x="60" y="434" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="500" fill="#22302a" text-anchor="start">Everything older is only in your export.</text>
+</svg>
