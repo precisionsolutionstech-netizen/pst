@@ -172,6 +172,20 @@ const jsonLd = [
           <li>“Is this Big 8?” suggests other photos from the same visit. You decide</li>
           <li>Highlight reels of your best sightings</li>
         </ul>
+        <div class="ts-soon" id="age">
+          <p class="ts-soon-tag">Coming soon</p>
+          <p class="ts-soon-title">How old is he?</p>
+          <p>
+            The next update gives every buck on your hit list an age guesstimate. Answer a few quick taps about
+            his antlers and body on one of his photos, or from what you saw yourself. Add when you saw him
+            before, even roughly: “about a year ago”, “2 or more years ago”. TrailSift shows the likeliest age,
+            how sure it is, and every clue behind it. More clues, a firmer guess.
+          </p>
+          <p class="ts-soon-note">
+            It’s an estimate, not a fact: even deer biologists judging photos of bucks of known age get the exact
+            age only about a third of the time. Coming to iPhone, iPad and Android as a free update.
+          </p>
+        </div>
 
         <h2 id="pattern">See when they move</h2>
         <ul>
@@ -225,6 +239,11 @@ const jsonLd = [
 </Base>
 
 <style>
+  .ts-soon { margin: 6px 0 28px; padding: 18px 22px; border-radius: 14px; background: #eef5f0; border: 1px solid #cfe2d6; }
+  .ts-soon p { margin: 0 0 8px; }
+  .ts-soon-tag { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #1c1004; background: #f0912f; border-radius: 999px; padding: 2px 10px; }
+  .ts-soon-title { font-weight: 700; font-size: 1.12rem; }
+  .ts-soon-note { font-size: .92rem; color: #4a5a50; margin-bottom: 0 !important; }
   .ts-hero { display: grid; grid-template-columns: 1fr 290px; gap: 56px; align-items: center; margin: 8px 0 24px; padding: 40px 48px 0; border-radius: 24px; background: linear-gradient(165deg, #143526, #0d2019); color: #fff; overflow: hidden; }
   .ts-hero > div { padding-bottom: 40px; }
   .ts-hero h1 { font-size: clamp(1.9rem, 3.7vw, 2.6rem); line-height: 1.13; margin: 0 0 16px; letter-spacing: -0.028em; text-wrap: balance; }
