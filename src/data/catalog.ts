@@ -237,4 +237,10 @@ export const inTheWorks = [
     icon: '/ios-apps/passport-photo-coach/icon-256.png',
     summary: 'Coached passport, visa and ID photos, sized to the official rules.',
   },
+  {
+    name: 'Clickwork for iPhone',
+    href: '/apps/clickwork/',
+    icon: '/apps/clickwork/icon-256.png',
+    summary: 'Tactile toys you can feel, hear and see: bubble wrap, a stapler, a safe to crack. Coming soon, $1.99 once.',
+  },
 ];

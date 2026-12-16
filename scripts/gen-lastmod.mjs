@@ -82,6 +82,9 @@ set('/legal/privacy/trailsift-android/', dateOf(`${PAGES}/legal/privacy/trailsif
 set('/apps/passport-photo-coach/', dateOf(`${PAGES}/apps/passport-photo-coach/index.astro`));
 set('/ios-apps/passport-photo-coach/support/', dateOf(`${PAGES}/ios-apps/passport-photo-coach/support/index.astro`));
 set('/legal/privacy/passport-photo-coach-ios/', dateOf(`${PAGES}/legal/privacy/passport-photo-coach-ios/index.astro`));
+set('/apps/clickwork/', dateOf(`${PAGES}/apps/clickwork/index.astro`));
+set('/ios-apps/clickwork/support/', dateOf(`${PAGES}/ios-apps/clickwork/support/index.astro`));
+set('/legal/privacy/clickwork-ios/', dateOf(`${PAGES}/legal/privacy/clickwork-ios/index.astro`));
 set('/apps/flipside/', dateOf(`${PAGES}/apps/flipside/index.astro`));
 set('/apps/badger/', dateOf(`${PAGES}/apps/badger/index.astro`));
 set('/legal/privacy/badger-android/', dateOf(`${PAGES}/legal/privacy/badger-android/index.astro`));
