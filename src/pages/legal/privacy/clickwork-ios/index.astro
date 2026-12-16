@@ -1,0 +1,145 @@
+---
+import Base from '../../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Clickwork Privacy Policy | Precision Solutions Tech';
+const description =
+  'How Clickwork for iPhone handles your photos, recordings and data. The app never connects to the internet and collects nothing; everything stays on your device.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${SITE}/legal/privacy/` },
+      { '@type': 'ListItem', position: 3, name: 'Clickwork', item: `${SITE}/legal/privacy/clickwork-ios/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Clickwork Privacy Policy',
+    url: `${SITE}/legal/privacy/clickwork-ios/`,
+    description,
+    dateModified: '2026-12-15',
+    isPartOf: { '@type': 'WebSite', name: 'Precision Solutions Tech', url: `${SITE}/` },
+  },
+];
+---
+
+<Base title={title} description={description} path="/legal/privacy/clickwork-ios/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/legal/privacy/">Privacy Policy</a></li>
+        <li>Clickwork</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>Clickwork Privacy Policy</h1>
+      <p class="meta">Last updated: December 15, 2026</p>
+      <p class="lead">
+        This Privacy Policy describes how <strong>Clickwork</strong> (“we”, “us”) handles information
+        when you use the Clickwork app for iPhone (the “App”), published by
+        <strong>Precision Solutions Tech</strong>, operated by <strong>SG TECHNOLOGY LLC</strong>.
+      </p>
+
+      <h2 id="summary">Short version</h2>
+      <p>
+        Clickwork <strong>never connects to the internet</strong>. It has no account system, no
+        analytics, no advertising and no tracking, and it <strong>collects no data</strong>. Photos you
+        take and tapes you record are stored only inside the App on your iPhone. Nothing leaves your
+        device unless you choose to share or save it.
+      </p>
+
+      <h2 id="camera">Camera (Film Camera)</h2>
+      <p>
+        The Film Camera toy uses your iPhone’s camera to take real photos. The App asks for camera
+        permission the first time you open it. Photos you take are kept only inside the App, in its
+        private <strong>Photo Box</strong>. They do not go to your Photos library, to us or to anyone
+        else unless you tap <strong>Save to Photos</strong> or <strong>Share</strong>. You can delete
+        photos from the Photo Box at any time.
+      </p>
+
+      <h2 id="photos">Photos library</h2>
+      <p>
+        When you tap Save to Photos, the App asks for permission to <em>add</em> that photo to your
+        Photos library. It does not read or browse your library.
+      </p>
+
+      <h2 id="microphone">Microphone (Tape Recorder)</h2>
+      <p>
+        The Tape Recorder toy uses the microphone to record your voice onto a tape. The App asks for
+        microphone permission the first time you record. Recordings are stored only inside the App. They
+        leave your device only if you use Share the recording. You can throw a tape away at any time.
+      </p>
+
+      <h2 id="motion">Motion</h2>
+      <p>
+        The App reads your iPhone’s motion sensors to feel for shaky hands in the Film Camera and to
+        develop an instant print when you shake the phone. Motion readings are used on the spot and
+        are not stored or sent anywhere.
+      </p>
+
+      <h2 id="face-id">Face ID</h2>
+      <p>
+        You can choose to lock the Photo Box with Face ID (or your passcode). Face ID is handled
+        entirely by iOS: the App only learns whether you were recognised, and never receives or stores
+        your face data.
+      </p>
+
+      <h2 id="sharing">Sharing</h2>
+      <p>
+        When you share a photo or a recording (for example by AirDrop, Messages or Mail), iOS sends it
+        only where you choose. The privacy policy of the app or service you send it to applies from
+        there.
+      </p>
+
+      <h2 id="purchase">Purchase</h2>
+      <p>
+        Clickwork is a paid app bought through the App Store. Apple handles the payment; we do not
+        receive your payment details or Apple Account information.
+      </p>
+
+      <h2 id="analytics">Analytics, tracking, and advertising</h2>
+      <p>
+        The App contains <strong>no analytics SDKs, no advertising SDKs, and no third-party
+        trackers</strong>, and makes no network connections. We do not profile you, and we do not sell
+        or share personal information. If that ever changes, this policy will be updated before the
+        change ships.
+      </p>
+
+      <h2 id="children">Children</h2>
+      <p>
+        Clickwork asks no one for personal information and collects none, from children or adults.
+      </p>
+
+      <h2 id="retention">Data retention and deletion</h2>
+      <p>
+        We hold no data from the App. Your photos, tapes, settings and progress live only on your
+        iPhone. Deleting the App deletes all of them. Photos you saved to your Photos library, and
+        anything you shared, stay where you put them. If you contact support, we keep your message as
+        long as needed to help you.
+      </p>
+
+      <h2 id="changes">Changes</h2>
+      <p>We may update this policy. The “Last updated” date will change when we do.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Privacy questions:
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+      </p>
+      <p>
+        <a href="/apps/clickwork/">Clickwork</a>
+        ·
+        <a href="/ios-apps/clickwork/support/">Support</a>
+        ·
+        <a href="/legal/privacy/">Company privacy policy</a>
+      </p>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,169 @@
+---
+import Base from '../../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Clickwork Support | Precision Solutions Tech';
+const description =
+  'Support for Clickwork on iPhone: turning sound and vibration up or down, the silent switch, Reduce Motion, where your photos and tapes are kept and how to delete them, the Face ID lock, and how to reach us.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 2, name: 'Clickwork', item: `${SITE}/apps/clickwork/` },
+      { '@type': 'ListItem', position: 3, name: 'Support', item: `${SITE}/ios-apps/clickwork/support/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/ios-apps/clickwork/support/" jsonLd={jsonLd} active="support">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="/apps/clickwork/">Clickwork</a></li>
+        <li>Support</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>Clickwork Support</h1>
+      <p class="lead">
+        Something not working, or a toy that doesn’t feel right? Email
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+        and tell us your iPhone model, iOS version, which toy it was, and what happened. We read every
+        message.
+      </p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>iPhone with iOS 18 or later</li>
+      </ul>
+
+      <h2 id="settings">Where the settings are</h2>
+      <p>
+        Tap the gear at the top of the home screen. Everything below is in there unless it says
+        otherwise.
+      </p>
+
+      <h2 id="sound">Sound</h2>
+      <h3>Why does it make sound when my silent switch is on?</h3>
+      <p>
+        The sounds are half of each toy, so Clickwork plays them even when the silent switch (or the
+        Action button’s Silent mode) is on. To keep it quiet, turn off <strong>Sound</strong> in
+        Clickwork’s settings, or turn the volume down with the side buttons. You’ll still feel every
+        click.
+      </p>
+      <h3>Can I mute just one toy?</h3>
+      <p>
+        Yes. Under <strong>Sound for each machine</strong>, turn off any toy you’d rather not hear.
+        <strong>Gentle machines</strong> softens the engine noise of powered machines like the
+        snowblower.
+      </p>
+      <h3>I can’t hear anything.</h3>
+      <p>
+        Check that <strong>Sound</strong> is on in Clickwork’s settings and that the toy isn’t muted in
+        the list underneath, then turn the volume up with the side buttons. If headphones or a speaker
+        are connected over Bluetooth, the sound goes there.
+      </p>
+
+      <h2 id="vibration">Vibration</h2>
+      <h3>The vibration is too strong, or too weak.</h3>
+      <p>
+        Move the <strong>Strength</strong> slider under <strong>Feel</strong>, then tap
+        <strong>Feel a click</strong> to try it. Turn <strong>Vibration</strong> off to play with sound
+        and movement only.
+      </p>
+      <h3>I don’t feel anything.</h3>
+      <p>
+        Make sure <strong>Vibration</strong> is on in Clickwork’s settings. Low Power Mode can weaken or
+        pause vibration on some iPhones, and so can a thick case. If the slider is greyed out,
+        Vibration is turned off.
+      </p>
+
+      <h2 id="motion">Motion and calm play</h2>
+      <h3>Can I turn down the movement?</h3>
+      <p>
+        Clickwork follows <strong>Reduce Motion</strong> in iOS (Settings › Accessibility › Motion). With
+        it on, springy dials, swinging doors and bouncing parts settle straight into place.
+      </p>
+      <h3>I don’t want a clock.</h3>
+      <p>
+        Turn on <strong>Relaxed: no clocks</strong> under <strong>Play</strong>. Toys with a timer then
+        let you take as long as you like.
+      </p>
+      <h3>Dials are hard to turn with one hand.</h3>
+      <p>
+        Turn on <strong>Step buttons beside dials and wheels</strong>. They turn a dial one click at a
+        time, and work with Switch Control. With VoiceOver, swipe up or down on any dial.
+      </p>
+      <h3>I’m stuck on a safe.</h3>
+      <p>
+        Turn on <strong>Safe hints</strong>. You get a line of coaching under the dial and a needle that
+        warms up as you get close to the number.
+      </p>
+
+      <h2 id="photos-tapes">Your photos and tapes</h2>
+      <h3>Where are my Film Camera photos?</h3>
+      <p>
+        In the <strong>Photo Box</strong>, inside Clickwork. Open it from the home screen or from the
+        camera. Photos stay there, and nowhere else, until you tap <strong>Save to Photos</strong> or
+        share one.
+      </p>
+      <h3>How do I delete photos?</h3>
+      <p>
+        In the Photo Box, open a photo and tap delete, or pick several and delete them together. Once
+        deleted they’re gone, unless you saved or shared them first.
+      </p>
+      <h3>Where are my tapes?</h3>
+      <p>
+        On the tape shelf in the Tape Recorder. Tapes are kept inside Clickwork. To send one to someone,
+        use <strong>Share the recording</strong>.
+      </p>
+      <h3>How do I delete a tape?</h3>
+      <p>
+        Pick the tape up from the shelf to open its case, then tap <strong>Throw it away</strong> and
+        confirm.
+      </p>
+      <h3>What happens if I delete the app?</h3>
+      <p>
+        Everything inside it is deleted too: photos in the Photo Box, tapes, and your progress. Save or
+        share anything you want to keep first. Photos you saved to your Photos library stay there.
+      </p>
+      <h3>How do I start over?</h3>
+      <p>
+        <strong>Start over…</strong> at the bottom of the settings clears your stars, unlocked machines
+        and prizes.
+      </p>
+
+      <h2 id="face-id">Locking the Photo Box with Face ID</h2>
+      <p>
+        Turn on <strong>Lock the Photo Box with Face ID</strong> under <strong>Privacy</strong>. The Photo
+        Box then asks for Face ID (or your iPhone passcode) each time you open it. The lock needs a
+        passcode set on your iPhone; without one there’s nothing to lock with, so the box stays open.
+      </p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>
+        Clickwork never connects to the internet, has no account and no ads, and collects nothing. See
+        the <a href="/legal/privacy/clickwork-ios/">privacy policy</a>.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+      </p>
+      <p>
+        <a href="/apps/clickwork/">Clickwork</a>
+        ·
+        <a href="/legal/privacy/clickwork-ios/">Privacy Policy</a>
+        ·
+        <a href="/about/">About us</a>
+      </p>
+    </article>
+  </div>
+</Base>

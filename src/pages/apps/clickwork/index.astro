@@ -1,0 +1,232 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Clickwork for iPhone — Tactile Toys You Can Feel, Hear and See';
+const description =
+  'Clickwork is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. Coming soon to the App Store, $1.99 once, no ads.';
+
+const rooms: { name: string; intro: string; toys: { name: string; text: string }[] }[] = [
+  {
+    name: 'Toy Box',
+    intro: 'The things you pick up without thinking.',
+    toys: [
+      { name: 'Bubble Sheet', text: 'Tiny bubbles, normal bubbles and the huge ones from a mailer, each with its own pop.' },
+      { name: 'Push Pop', text: 'Press the domes through, flip the sheet, press them back. The sheets never run out.' },
+      { name: "Newton's Cradle", text: 'Lift a ball, let go, and feel each knock travel down the line.' },
+      { name: 'Wind Chimes', text: 'Brush the tubes and let them ring into each other.' },
+      { name: 'Xylophone', text: 'Wooden bars and a mallet. Play a tune or just hit the low one again.' },
+      { name: 'Coin Flip', text: 'Flick a coin into the air and watch it spin down. Heads or tails.' },
+    ],
+  },
+  {
+    name: 'Desk',
+    intro: 'Office supplies, for the pleasure of using them.',
+    toys: [
+      { name: 'Stapler', text: 'The push, the give, the crunch through the paper.' },
+      { name: 'Shredder', text: 'Feed a page in and feel the blades pull it through.' },
+      { name: 'Label Maker', text: 'Turn the letter wheel click by click, squeeze to emboss, cut the strip and stick it on a jar.' },
+      { name: 'Paper Toss', text: 'Crumple a page and flick it into the bin. Start bouncing it off two walls in a corner, then one wall, then the open room.' },
+      { name: 'Friday Afternoon', text: 'A bit of everything on the desk, mixed together.' },
+    ],
+  },
+  {
+    name: 'Yard Work',
+    intro: 'The chores that turn out to be oddly satisfying.',
+    toys: [
+      { name: 'Snow', text: 'Clear the path with a shovel and hear it scrape, or with a snowblower that throws the snow off to the side.' },
+      { name: 'Hedge Trimming', text: 'Shape the shrubs with hand shears or a powered trimmer while the cuttings fall.' },
+      { name: 'Snowball Toss', text: 'Like Paper Toss, but with snowballs, and a proper knock-off when you hit.' },
+      { name: 'Power Wash', text: 'Strip the grime off a driveway, a sidewalk and a deck, one clean stripe at a time.' },
+    ],
+  },
+  {
+    name: 'Gadgets',
+    intro: 'Machines with buttons, dials and moving parts.',
+    toys: [
+      { name: 'Tape Recorder', text: 'Record your own voice onto a cassette and play it back. Keep a shelf of tapes, snap the tabs out so a tape can’t be recorded over, wind a pulled tape back in with a pencil, and copy from one deck to the other.' },
+      { name: 'Film Camera', text: 'Takes real photos through your iPhone’s camera. Wind the lever, take the shot, shake an instant print to develop it.' },
+      { name: 'Safe', text: 'A gym locker, a home safe, an office safe and a bank vault. Turn the dial and feel for the catch. Hints are there if you want them.' },
+      { name: 'Switchboard', text: 'Toggles, rockers, push-buttons and one big lever.' },
+      { name: 'Key Switches', text: 'Clicky, tactile and linear keyboard keys, side by side, so you can feel the difference.' },
+    ],
+  },
+  {
+    name: 'Sand',
+    intro: 'Slow and quiet.',
+    toys: [
+      { name: 'Zen Garden', text: 'Drag the rake around the rocks. The feel follows how fast you rake.' },
+      { name: 'Slicing Sand', text: 'A silent cut through packed sand, then the crumble.' },
+    ],
+  },
+  {
+    name: 'Ice',
+    intro: 'Cold, crisp and crackly.',
+    toys: [
+      { name: 'Frosty Windshield', text: 'Scrape the frost off a car window on a winter morning.' },
+      { name: 'Frozen Lakes', text: 'Crack the ice on a puddle, then a pond, a lake and a huge lake, and listen to the long cracks run off into the distance.' },
+    ],
+  },
+  {
+    name: 'Pull & Peel',
+    intro: 'Things that come apart.',
+    toys: [
+      { name: 'Zipper', text: 'Every tooth clicks. Pull faster and it zips faster.' },
+      { name: 'Hook & Loop', text: 'Rip the strips apart. Bigger strips fight back harder, and the rip sounds the whole way.' },
+    ],
+  },
+  {
+    name: 'Kitchen',
+    intro: 'Prep work without the washing up.',
+    toys: [
+      { name: 'Knife Work', text: 'Seen from above the counter, knife held straight. Saw up and down and feel every stroke.' },
+      { name: 'Veggie Dicer', text: 'Push a vegetable through the grid lid. Each one resists differently.' },
+      { name: 'Melon Carving', text: 'Carve faces, flowers and a rose, then go inside the melon for balls, a fish and a heart-shaped bowl.' },
+      { name: 'Fruit Toss', text: 'Fruit flies up, you swipe through it, and the smoothie meter fills until the blender pours you a glass.' },
+    ],
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Clickwork',
+    operatingSystem: 'iOS 18.0 or later',
+    applicationCategory: 'GameApplication',
+    description,
+    url: `${SITE}/apps/clickwork/`,
+    image: `${SITE}/apps/clickwork/icon-256.png`,
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'Clickwork', item: `${SITE}/apps/clickwork/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/apps/clickwork/" active="apps" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>Clickwork</li>
+      </ol>
+    </nav>
+
+    <header class="hero-ios">
+      <img src="/apps/clickwork/icon-256.png" alt="Clickwork app icon" width="96" height="96" class="ios-icon" />
+      <div>
+        <h1>Clickwork</h1>
+        <p class="lead">Little machines and toys for your iPhone that you can feel, hear and see. Pop, click, scrape, zip and crack your way through them.</p>
+        <p class="status">
+          <span class="pill pill-success">$1.99 once · no ads · no account</span>
+          <span class="pill">Coming soon to the App Store</span>
+        </p>
+      </div>
+    </header>
+
+    <article class="prose">
+      <p>
+        You know the feeling of a stapler going through a thick stack, or the first bubble on a fresh
+        sheet of bubble wrap, or a zipper running all the way up. Clickwork is a box of those moments.
+        Thirty toys and small machines, each one built to feel right under your thumb.
+      </p>
+      <p>
+        There’s no story to follow and nothing to win if you don’t want to. Open it on the bus, in a
+        waiting room, or in bed when your hands want something to do. Pop a sheet of bubbles. Shred a
+        page. Scrape the frost off a windshield. Then put the phone down.
+      </p>
+
+      <h2 id="feel">Every touch clicks, sounds and moves at once</h2>
+      <p>
+        Each toy fills the screen at about the size it would be in your hand. When you press a button
+        it goes down the moment you touch it, with a clack and a sharp tap from the iPhone’s haptic
+        engine, and comes back up with a softer click when you let go. A safe dial has detents you can
+        count with your thumb. A zipper ticks on every tooth. Nothing is silent and nothing is fake-slow.
+      </p>
+      <p>
+        The sounds are real recordings, and the vibrations are tuned by hand for each toy, so a
+        bubble pop and a stapler crunch feel as different as they sound.
+      </p>
+
+      <h2 id="rooms">Eight rooms, full of things to touch</h2>
+      <p>The toys live in rooms. Wander between them, or keep going back to the one you like.</p>
+
+      {rooms.map((room) => (
+        <section class="room">
+          <h3>{room.name}</h3>
+          <p class="room-intro">{room.intro}</p>
+          <ul>
+            {room.toys.map((t) => (
+              <li><strong>{t.name}.</strong> {t.text}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <h2 id="comfort">Gentle when you need it</h2>
+      <p>
+        Clickwork is made for winding down, so you can make it as quiet or as calm as you like.
+      </p>
+      <ul>
+        <li>Turn sound off altogether, or just for the toys you’d rather not hear</li>
+        <li>Turn vibration down with a strength slider, or off</li>
+        <li>Relaxed mode takes the clocks away</li>
+        <li>Step buttons turn dials one click at a time, for one-handed play or Switch Control</li>
+        <li>Turn on Reduce Motion in iOS and the springy dials and swinging doors settle down</li>
+      </ul>
+
+      <h2 id="private">Everything stays on your phone</h2>
+      <p>
+        Clickwork never connects to the internet. No account, no ads, no tracking. Photos from the
+        Film Camera and tapes from the Tape Recorder are kept inside the app, and the Photo Box can be
+        locked with Face ID. A photo only reaches your Photos library when you tap Save to Photos or
+        share it. Read the <a href="/legal/privacy/clickwork-ios/">privacy policy</a>.
+      </p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>iPhone with iOS 18 or later</li>
+      </ul>
+
+      <h2 id="pricing">Pricing</h2>
+      <p>
+        $1.99 at launch, paid once on the App Store. Every room and every toy is included. No
+        subscription, no in-app purchases to unlock things, no ads.
+      </p>
+
+      <p class="fine">
+        Clickwork is being finished for the App Store now. There’s no download link yet; this page
+        will have one the day it goes live.
+      </p>
+
+      <p>
+        <a href="/ios-apps/clickwork/support/">Support</a>
+        ·
+        <a href="/legal/privacy/clickwork-ios/">Privacy Policy</a>
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .hero-ios { display: flex; gap: 20px; align-items: center; margin: 8px 0 24px; }
+  .hero-ios h1 { margin: 0 0 6px; }
+  .hero-ios .lead { margin: 0 0 10px; }
+  .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+  .ios-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18); flex-shrink: 0; }
+  .room h3 { margin-bottom: 2px; }
+  .room-intro { margin-top: 0; opacity: 0.8; }
+  .fine { font-size: 0.9em; opacity: 0.8; }
+  @media (max-width: 720px) {
+    .hero-ios { flex-direction: column; align-items: flex-start; }
+  }
+</style>
