@@ -5,6 +5,7 @@
  * Mac facts (price, links, requirements) come from apps.json so they are only written once.
  * Phone facts were checked against the App Store and Google Play on 2026-12-02 (prices against
  * App Store Connect: TrailSift unlock $12.99, Twinkeep for iPhone unlock $9.99).
+ * Clickwork checked against the App Store on 2026-12-17: $1.99, iOS 18+.
  */
 import macApps from './apps.json';
 
@@ -63,6 +64,7 @@ export const TRAILSIFT_PLAY = 'https://play.google.com/store/apps/details?id=app
 export const BADGER_PLAY = 'https://play.google.com/store/apps/details?id=app.badger.android';
 export const TRAILSIFT_APP_STORE = 'https://apps.apple.com/us/app/trailsift/id6822570363';
 export const TWINKEEP_IOS_APP_STORE = 'https://apps.apple.com/us/app/twinkeep-duplicate-cleaner/id6821700924';
+export const CLICKWORK_APP_STORE = 'https://apps.apple.com/us/app/clickwork-satisfying-toys/id6847908779';
 
 export const catalog: CatalogApp[] = [
   {
@@ -195,6 +197,29 @@ export const catalog: CatalogApp[] = [
     privacy: [{ label: 'Privacy', href: '/legal/privacy/twinkeep-ios/' }],
   },
   {
+    id: 'clickwork',
+    name: 'Clickwork',
+    href: '/apps/clickwork/',
+    icon: '/apps/clickwork/icon-256.png',
+    does: 'Satisfying tactile toys for iPhone',
+    summary:
+      'Bubble wrap, a stapler, a shredder, a frosty windshield and a safe to crack by feel. Thirty little toys that click, sound and move under your thumb.',
+    platforms: ['iPhone'],
+    requires: 'iPhone with iOS 18+',
+    price: '$1.99 once · no ads',
+    stores: [{ kind: 'app-store', url: CLICKWORK_APP_STORE }],
+    shot: {
+      src: '/apps/clickwork/bubbles-480.webp',
+      srcset: '/apps/clickwork/bubbles-480.webp 480w, /apps/clickwork/bubbles-960.webp 960w',
+      alt: 'Clickwork on iPhone: a sheet of bubble wrap with three bubbles popped',
+      width: 480,
+      height: 1043,
+      kind: 'phone',
+    },
+    support: '/ios-apps/clickwork/support/',
+    privacy: [{ label: 'Privacy', href: '/legal/privacy/clickwork-ios/' }],
+  },
+  {
     id: 'badger',
     name: 'Badger',
     href: '/apps/badger/',
@@ -236,11 +261,5 @@ export const inTheWorks = [
     href: '/apps/passport-photo-coach/',
     icon: '/ios-apps/passport-photo-coach/icon-256.png',
     summary: 'Coached passport, visa and ID photos, sized to the official rules.',
-  },
-  {
-    name: 'Clickwork for iPhone',
-    href: '/apps/clickwork/',
-    icon: '/apps/clickwork/icon-256.png',
-    summary: 'Tactile toys you can feel, hear and see: bubble wrap, a stapler, a safe to crack. Coming soon, $1.99 once.',
   },
 ];
