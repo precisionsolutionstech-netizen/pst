@@ -1,10 +1,14 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import StoreButtons from '../../../components/StoreButtons.astro';
+import { appById, CLICKWORK_APP_STORE } from '../../../data/catalog';
+
+const app = appById('clickwork');
 
 const SITE = 'https://precisionsolutionstech.com';
 const title = 'Clickwork for iPhone — Tactile Toys You Can Feel, Hear and See';
 const description =
-  'Clickwork is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. Coming soon to the App Store, $1.99 once, no ads.';
+  'Clickwork is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. On the App Store, $1.99 once, no ads.';
 
 const rooms: { name: string; intro: string; toys: { name: string; text: string }[] }[] = [
   {
@@ -98,6 +102,8 @@ const jsonLd = [
     url: `${SITE}/apps/clickwork/`,
     image: `${SITE}/apps/clickwork/icon-256.png`,
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
+    offers: { '@type': 'Offer', price: '1.99', priceCurrency: 'USD', url: CLICKWORK_APP_STORE },
+    downloadUrl: CLICKWORK_APP_STORE,
   },
   {
     '@context': 'https://schema.org',
@@ -128,8 +134,8 @@ const jsonLd = [
         <p class="lead">Little machines and toys for your iPhone that you can feel, hear and see. Pop, click, scrape, zip and crack your way through them.</p>
         <p class="status">
           <span class="pill pill-success">$1.99 once · no ads · no account</span>
-          <span class="pill">Coming soon to the App Store</span>
         </p>
+        <StoreButtons stores={app.stores} name="Clickwork" />
       </div>
     </header>
 
@@ -199,14 +205,11 @@ const jsonLd = [
 
       <h2 id="pricing">Pricing</h2>
       <p>
-        $1.99 at launch, paid once on the App Store. Every room and every toy is included. No
+        $1.99, paid once on the App Store. Every room and every toy is included. No
         subscription, no in-app purchases to unlock things, no ads.
       </p>
 
-      <p class="fine">
-        Clickwork is being finished for the App Store now. There’s no download link yet; this page
-        will have one the day it goes live.
-      </p>
+      <p class="get"><StoreButtons stores={app.stores} name="Clickwork" /></p>
 
       <p>
         <a href="/ios-apps/clickwork/support/">Support</a>
@@ -221,11 +224,11 @@ const jsonLd = [
   .hero-ios { display: flex; gap: 20px; align-items: center; margin: 8px 0 24px; }
   .hero-ios h1 { margin: 0 0 6px; }
   .hero-ios .lead { margin: 0 0 10px; }
-  .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+  .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
   .ios-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18); flex-shrink: 0; }
+  .get { margin: 28px 0 !important; }
   .room h3 { margin-bottom: 2px; }
   .room-intro { margin-top: 0; opacity: 0.8; }
-  .fine { font-size: 0.9em; opacity: 0.8; }
   @media (max-width: 720px) {
     .hero-ios { flex-direction: column; align-items: flex-start; }
   }
