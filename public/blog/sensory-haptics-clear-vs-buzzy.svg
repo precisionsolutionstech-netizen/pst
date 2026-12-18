@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d">
+<title id="t">Clear taps versus a long buzz</title>
+<desc id="d">Strength over time for three vibrations. A Clickwork bubble pop: a soft press for 25 milliseconds, a full-strength sharp tap at 30 milliseconds, and a light echo at 60. A Clickwork sand crumble: eight soft taps 40 milliseconds apart, each weaker than the last. A long constant buzz that lasts the whole 400 milliseconds.</desc>
+<defs>
+<pattern id="buzz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="16" height="16" fill="#c9c4d6"/><rect width="7" height="16" fill="#aaa3bd"/>
+</pattern>
+</defs>
+<rect width="1200" height="760" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800">What a good tap looks like, slowed down</text>
+<text x="60" y="112" font-size="22" fill="#5d5870">Bar height is strength. The first 400 milliseconds of each vibration.</text>
+
+<g stroke="#ddd6ea" stroke-width="2">
+<line x1="330" y1="150" x2="330" y2="660"/><line x1="532.5" y1="150" x2="532.5" y2="660"/>
+<line x1="735" y1="150" x2="735" y2="660"/><line x1="937.5" y1="150" x2="937.5" y2="660"/>
+<line x1="1140" y1="150" x2="1140" y2="660"/>
+</g>
+
+<text x="60" y="215" font-size="26" font-weight="700">Bubble pop</text>
+<text x="60" y="246" font-size="20" fill="#5d5870">give, snap, echo</text>
+<line x1="330" y1="270" x2="1140" y2="270" stroke="#24212e" stroke-width="2"/>
+<rect x="330" y="237" width="51" height="33" rx="3" fill="#b3a8e6"/>
+<rect x="391" y="160" width="9" height="110" rx="3" fill="#6a56c9"/>
+<rect x="451" y="232" width="9" height="38" rx="3" fill="#6a56c9"/>
+<text x="500" y="200" font-size="19" fill="#5d5870">over in 0.06 s</text>
+
+<text x="60" y="380" font-size="26" font-weight="700">Sand crumble</text>
+<text x="60" y="411" font-size="20" fill="#5d5870">eight grains, fading</text>
+<line x1="330" y1="440" x2="1140" y2="440" stroke="#24212e" stroke-width="2"/>
+<g fill="#e0793a">
+<rect x="330" y="390" width="9" height="50" rx="3"/><rect x="411" y="395" width="9" height="45" rx="3"/>
+<rect x="492" y="399" width="9" height="41" rx="3"/><rect x="573" y="404" width="9" height="36" rx="3"/>
+<rect x="654" y="408" width="9" height="32" rx="3"/><rect x="735" y="412" width="9" height="28" rx="3"/>
+<rect x="816" y="417" width="9" height="23" rx="3"/><rect x="897" y="421" width="9" height="19" rx="3"/>
+</g>
+
+<text x="60" y="550" font-size="26" font-weight="700">Long buzz</text>
+<text x="60" y="581" font-size="20" fill="#5d5870">one tone, no shape</text>
+<line x1="330" y1="610" x2="1140" y2="610" stroke="#24212e" stroke-width="2"/>
+<rect x="330" y="522" width="810" height="88" rx="3" fill="url(#buzz)"/>
+
+<g font-size="20" fill="#5d5870" text-anchor="middle">
+<text x="330" y="690">0</text><text x="532.5" y="690">0.1 s</text><text x="735" y="690">0.2 s</text>
+<text x="937.5" y="690">0.3 s</text><text x="1140" y="690">0.4 s</text>
+</g>
+<text x="60" y="730" font-size="19" fill="#5d5870">Top two: the patterns Clickwork plays on iPhone. Bottom: a generic constant vibration, for comparison.</text>
+</g>
+</svg>

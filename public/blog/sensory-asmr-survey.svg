@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d">
+<title id="t">Why people use ASMR, and what sets it off</title>
+<desc id="d">From a survey of 475 people who experience ASMR. Reasons: relaxation 98%, help sleeping 82%, dealing with stress 70%. Triggers: whispering 75%, personal attention 69%, crisp sounds 64%, slow movements 53%, repetitive movements 36%.</desc>
+<rect width="1200" height="760" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800">Why people use ASMR, and what sets it off</text>
+<text x="60" y="112" font-size="22" fill="#5d5870">Share of 475 people who experience ASMR</text>
+
+<text x="60" y="170" font-size="22" font-weight="700" fill="#5d5870" letter-spacing="1.5">THEY USE IT FOR</text>
+<g font-size="24">
+<text x="60" y="219">Relaxing</text>
+<rect x="330" y="196" width="735" height="32" rx="4" fill="#6a56c9"/>
+<text x="1080" y="221" font-weight="700">98%</text>
+<text x="60" y="269">Getting to sleep</text>
+<rect x="330" y="246" width="615" height="32" rx="4" fill="#6a56c9"/>
+<text x="960" y="271" font-weight="700">82%</text>
+<text x="60" y="319">Dealing with stress</text>
+<rect x="330" y="296" width="525" height="32" rx="4" fill="#6a56c9"/>
+<text x="870" y="321" font-weight="700">70%</text>
+</g>
+
+<text x="60" y="398" font-size="22" font-weight="700" fill="#5d5870" letter-spacing="1.5">WHAT TRIGGERS THE TINGLES</text>
+<g font-size="24">
+<text x="60" y="447">Whispering</text>
+<rect x="330" y="424" width="563" height="32" rx="4" fill="#e0793a"/>
+<text x="908" y="449" font-weight="700">75%</text>
+<text x="60" y="497">Personal attention</text>
+<rect x="330" y="474" width="518" height="32" rx="4" fill="#e0793a"/>
+<text x="863" y="499" font-weight="700">69%</text>
+<text x="60" y="547">Crisp sounds</text>
+<rect x="330" y="524" width="480" height="32" rx="4" fill="#e0793a"/>
+<text x="825" y="549" font-weight="700">64%</text>
+<text x="60" y="597">Slow movements</text>
+<rect x="330" y="574" width="398" height="32" rx="4" fill="#e0793a"/>
+<text x="743" y="599" font-weight="700">53%</text>
+<text x="60" y="647">Repetitive movements</text>
+<rect x="330" y="624" width="270" height="32" rx="4" fill="#e0793a"/>
+<text x="615" y="649" font-weight="700">36%</text>
+</g>
+<text x="60" y="716" font-size="19" fill="#5d5870">Source: Barratt &amp; Davis, PeerJ (2015). People could pick more than one answer.</text>
+</g>
+</svg>

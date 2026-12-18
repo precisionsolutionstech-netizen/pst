@@ -1,9 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import StoreButtons from '../../../components/StoreButtons.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
 import { appById, CLICKWORK_APP_STORE } from '../../../data/catalog';
+import { appArticles } from '../../../lib/articles';
 
 const app = appById('clickwork');
+const articles = (await appArticles()).filter((a) => a.app === 'clickwork');
 
 const SITE = 'https://precisionsolutionstech.com';
 const title = 'Clickwork for iPhone — Tactile Toys You Can Feel, Hear and See';
@@ -216,6 +219,13 @@ const jsonLd = [
         ·
         <a href="/legal/privacy/clickwork-ios/">Privacy Policy</a>
       </p>
+
+      {articles.length > 0 && (
+        <section class="cw-articles">
+          <h2>Articles</h2>
+          <div class="cw-cards">{articles.map((a) => <ArticleCard article={a} />)}</div>
+        </section>
+      )}
     </article>
   </div>
 </Base>
@@ -229,7 +239,11 @@ const jsonLd = [
   .get { margin: 28px 0 !important; }
   .room h3 { margin-bottom: 2px; }
   .room-intro { margin-top: 0; opacity: 0.8; }
+  .cw-articles { margin-top: 56px; }
+  .cw-articles h2 { letter-spacing: -.02em; }
+  .cw-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   @media (max-width: 720px) {
     .hero-ios { flex-direction: column; align-items: flex-start; }
+    .cw-cards { grid-template-columns: 1fr; }
   }
 </style>
