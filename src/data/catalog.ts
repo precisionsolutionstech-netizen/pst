@@ -217,7 +217,10 @@ export const catalog: CatalogApp[] = [
       kind: 'phone',
     },
     support: '/ios-apps/clickwork/support/',
-    privacy: [{ label: 'Privacy', href: '/legal/privacy/clickwork-ios/' }],
+    privacy: [
+      { label: 'Privacy (iPhone)', href: '/legal/privacy/clickwork-ios/' },
+      { label: 'Privacy (Android)', href: '/legal/privacy/clickwork-android/' },
+    ],
   },
   {
     id: 'badger',
