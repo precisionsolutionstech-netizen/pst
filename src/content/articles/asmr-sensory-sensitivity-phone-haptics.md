@@ -14,7 +14,7 @@ image:
 ogImage: "/og/asmr-sensory-sensitivity-phone-haptics.jpg"
 app: "clickwork"
 appNote: "About thirty tactile toys for iPhone, including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
-related: []
+related: ["is-asmr-real"]
 faq:
   - q: "Is ASMR real?"
     a: "The tingles are self-reported, but they come with measurable changes. In a 2018 lab study, people who experience ASMR had their heart rate drop by about 3 beats per minute while watching ASMR videos. People who don't experience it showed no such drop."

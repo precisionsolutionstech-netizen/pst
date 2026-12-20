@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="t d">
+<title id="t">Have you ever felt ASMR?</title>
+<desc id="d">YouGov poll of 1,000 U.S. adults, October 2022, after a one-line description of ASMR. All adults: yes 19%, no 50%, not sure 27%, prefer not to say 3%. Ages 18 to 29: yes 34%, no 33%. Ages 30 to 44: yes 27%. Ages 45 to 64: yes 12%. 65 and over: yes 9%, no 65%. Share who had heard a lot or a little about ASMR: 37% overall, 71% of 18 to 29 year olds, 56% of 30 to 44, 20% of 45 to 64, 8% of 65 and over.</desc>
+<rect width="1200" height="660" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800">Have you ever felt ASMR?</text>
+<text x="60" y="112" font-size="22" fill="#5d5870">YouGov poll of 1,000 U.S. adults. Heard of it = heard a lot or a little about ASMR.</text>
+<rect x="60" y="157" width="22" height="22" rx="4" fill="#6a56c9"/><text x="92" y="175" font-size="21">Yes</text>
+<rect x="165" y="157" width="22" height="22" rx="4" fill="#e0793a"/><text x="197" y="175" font-size="21">No</text>
+<rect x="259" y="157" width="22" height="22" rx="4" fill="#aaa3bd"/><text x="291" y="175" font-size="21">Not sure</text>
+<rect x="419" y="157" width="22" height="22" rx="4" fill="#cfc8e6"/><text x="451" y="175" font-size="21">Prefer not to say</text>
+<text x="1140" y="175" font-size="19" font-weight="700" fill="#5d5870" text-anchor="end">HEARD OF IT</text>
+<text x="60" y="248" font-size="24" font-weight="800">All adults</text>
+<rect x="270.0" y="223" width="134.3" height="38" fill="#6a56c9"/>
+<text x="337.2" y="250" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">19%</text>
+<rect x="404.3" y="223" width="353.5" height="38" fill="#e0793a"/>
+<text x="581.1" y="250" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">50%</text>
+<rect x="757.9" y="223" width="190.9" height="38" fill="#aaa3bd"/>
+<text x="853.3" y="250" font-size="20" font-weight="700" fill="#24212e" text-anchor="middle">27%</text>
+<rect x="948.8" y="223" width="21.2" height="38" fill="#cfc8e6"/>
+<text x="1140" y="250" font-size="24" font-weight="700" text-anchor="end">37%</text>
+<text x="60" y="320" font-size="24" font-weight="400">Ages 18–29</text>
+<rect x="270.0" y="295" width="238.0" height="38" fill="#6a56c9"/>
+<text x="389.0" y="322" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">34%</text>
+<rect x="508.0" y="295" width="231.0" height="38" fill="#e0793a"/>
+<text x="623.5" y="322" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">33%</text>
+<rect x="739.0" y="295" width="154.0" height="38" fill="#aaa3bd"/>
+<text x="816.0" y="322" font-size="20" font-weight="700" fill="#24212e" text-anchor="middle">22%</text>
+<rect x="893.0" y="295" width="77.0" height="38" fill="#cfc8e6"/>
+<text x="931.5" y="322" font-size="20" font-weight="700" fill="#24212e" text-anchor="middle">11%</text>
+<text x="1140" y="322" font-size="24" font-weight="700" text-anchor="end">71%</text>
+<text x="60" y="392" font-size="24" font-weight="400">30–44</text>
+<rect x="270.0" y="367" width="189.0" height="38" fill="#6a56c9"/>
+<text x="364.5" y="394" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">27%</text>
+<rect x="459.0" y="367" width="266.0" height="38" fill="#e0793a"/>
+<text x="592.0" y="394" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">38%</text>
+<rect x="725.0" y="367" width="224.0" height="38" fill="#aaa3bd"/>
+<text x="837.0" y="394" font-size="20" font-weight="700" fill="#24212e" text-anchor="middle">32%</text>
+<rect x="949.0" y="367" width="21.0" height="38" fill="#cfc8e6"/>
+<text x="1140" y="394" font-size="24" font-weight="700" text-anchor="end">56%</text>
+<text x="60" y="464" font-size="24" font-weight="400">45–64</text>
+<rect x="270.0" y="439" width="84.0" height="38" fill="#6a56c9"/>
+<text x="312.0" y="466" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">12%</text>
+<rect x="354.0" y="439" width="420.0" height="38" fill="#e0793a"/>
+<text x="564.0" y="466" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">60%</text>
+<rect x="774.0" y="439" width="189.0" height="38" fill="#aaa3bd"/>
+<text x="868.5" y="466" font-size="20" font-weight="700" fill="#24212e" text-anchor="middle">27%</text>
+<rect x="963.0" y="439" width="7.0" height="38" fill="#cfc8e6"/>
+<text x="1140" y="466" font-size="24" font-weight="700" text-anchor="end">20%</text>
+<text x="60" y="536" font-size="24" font-weight="400">65 and over</text>
+<rect x="270.0" y="511" width="63.0" height="38" fill="#6a56c9"/>
+<text x="301.5" y="538" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">9%</text>
+<rect x="333.0" y="511" width="455.0" height="38" fill="#e0793a"/>
+<text x="560.5" y="538" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">65%</text>
+<rect x="788.0" y="511" width="182.0" height="38" fill="#aaa3bd"/>
+<text x="879.0" y="538" font-size="20" font-weight="700" fill="#24212e" text-anchor="middle">26%</text>
+<text x="1140" y="538" font-size="24" font-weight="700" text-anchor="end">8%</text>
+<text x="60" y="620" font-size="19" fill="#5d5870">Source: YouGov, ASMR and Noises, October 5–7, 2022. Margin of error ±3.4 points; age groups have wider margins.</text>
+</g>
+</svg>
