@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d">
+<title id="t">Most Americans don’t find ASMR sounds relaxing</title>
+<desc id="d">YouGov poll of 1,000 U.S. adults rating how relaxing sounds are. Relaxing versus not relaxing: a rain storm 80% to 15%, water droplets 50% to 42%, a clock ticking 36% to 57%, pages turning 29% to 59%, writing with a pencil 28% to 57%, whispering 27% to 62%, typing on a keyboard 25% to 66%, crinkling paper 15% to 76%, repetitive tapping 15% to 78%, scratching on a microphone 12% to 81%.</desc>
+<rect width="1200" height="800" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800">Most Americans don’t find ASMR sounds relaxing</text>
+<text x="60" y="112" font-size="22" fill="#5d5870">Very or somewhat relaxing, against not very or not at all. “Not sure” left out.</text>
+<text x="748" y="170" font-size="21" font-weight="700" fill="#e0793a" text-anchor="end">NOT RELAXING ←</text>
+<text x="772" y="170" font-size="21" font-weight="700" fill="#6a56c9">→ RELAXING</text>
+<line x1="760" y1="185" x2="760" y2="690" stroke="#24212e" stroke-width="2"/>
+<text x="60" y="222" font-size="23" font-weight="700">A rain storm</text>
+<rect x="706.0" y="201" width="54.0" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="201" width="288.0" height="30" rx="3" fill="#6a56c9"/>
+<text x="696.0" y="224" font-size="20" font-weight="700" text-anchor="end">15%</text>
+<text x="1058.0" y="224" font-size="20" font-weight="700">80%</text>
+<text x="60" y="272" font-size="23" font-weight="400">Water droplets</text>
+<rect x="608.8" y="251" width="151.2" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="251" width="180.0" height="30" rx="3" fill="#6a56c9"/>
+<text x="598.8" y="274" font-size="20" font-weight="700" text-anchor="end">42%</text>
+<text x="950.0" y="274" font-size="20" font-weight="700">50%</text>
+<text x="60" y="322" font-size="23" font-weight="400">A clock ticking</text>
+<rect x="554.8" y="301" width="205.2" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="301" width="129.6" height="30" rx="3" fill="#6a56c9"/>
+<text x="544.8" y="324" font-size="20" font-weight="700" text-anchor="end">57%</text>
+<text x="899.6" y="324" font-size="20" font-weight="700">36%</text>
+<text x="60" y="372" font-size="23" font-weight="400">Pages turning</text>
+<rect x="547.6" y="351" width="212.4" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="351" width="104.4" height="30" rx="3" fill="#6a56c9"/>
+<text x="537.6" y="374" font-size="20" font-weight="700" text-anchor="end">59%</text>
+<text x="874.4" y="374" font-size="20" font-weight="700">29%</text>
+<text x="60" y="422" font-size="23" font-weight="400">Writing with a pencil</text>
+<rect x="554.8" y="401" width="205.2" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="401" width="100.8" height="30" rx="3" fill="#6a56c9"/>
+<text x="544.8" y="424" font-size="20" font-weight="700" text-anchor="end">57%</text>
+<text x="870.8" y="424" font-size="20" font-weight="700">28%</text>
+<text x="60" y="472" font-size="23" font-weight="400">Whispering</text>
+<rect x="536.8" y="451" width="223.2" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="451" width="97.2" height="30" rx="3" fill="#6a56c9"/>
+<text x="526.8" y="474" font-size="20" font-weight="700" text-anchor="end">62%</text>
+<text x="867.2" y="474" font-size="20" font-weight="700">27%</text>
+<text x="60" y="522" font-size="23" font-weight="400">Typing on a keyboard</text>
+<rect x="522.4" y="501" width="237.6" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="501" width="90.0" height="30" rx="3" fill="#6a56c9"/>
+<text x="512.4" y="524" font-size="20" font-weight="700" text-anchor="end">66%</text>
+<text x="860.0" y="524" font-size="20" font-weight="700">25%</text>
+<text x="60" y="572" font-size="23" font-weight="400">Crinkling paper</text>
+<rect x="486.4" y="551" width="273.6" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="551" width="54.0" height="30" rx="3" fill="#6a56c9"/>
+<text x="476.4" y="574" font-size="20" font-weight="700" text-anchor="end">76%</text>
+<text x="824.0" y="574" font-size="20" font-weight="700">15%</text>
+<text x="60" y="622" font-size="23" font-weight="400">Repetitive tapping</text>
+<rect x="479.2" y="601" width="280.8" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="601" width="54.0" height="30" rx="3" fill="#6a56c9"/>
+<text x="469.2" y="624" font-size="20" font-weight="700" text-anchor="end">78%</text>
+<text x="824.0" y="624" font-size="20" font-weight="700">15%</text>
+<text x="60" y="672" font-size="23" font-weight="400">Scratching on a microphone</text>
+<rect x="468.4" y="651" width="291.6" height="30" rx="3" fill="#e0793a"/>
+<rect x="760" y="651" width="43.2" height="30" rx="3" fill="#6a56c9"/>
+<text x="458.4" y="674" font-size="20" font-weight="700" text-anchor="end">81%</text>
+<text x="813.2" y="674" font-size="20" font-weight="700">12%</text>
+<text x="60" y="760" font-size="19" fill="#5d5870">Source: YouGov, ASMR and Noises, October 5–7, 2022, 1,000 U.S. adult citizens.</text>
+</g>
+</svg>

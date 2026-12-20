@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="1200" height="810" role="img" aria-labelledby="t d">
+<title id="t">How many people each piece of evidence rests on</title>
+<desc id="d">Number of participants. Deezer survey 12,136. Poerio online video study 2018: 1,002. YouGov poll 2022: 1,000. Poerio, Ueda and Kondo 2022: 648. Barratt and Davis 2015: 475. Cash expectancy test 2018: 209. Poerio heart-rate lab test 2018: 112. Eid anxiety test 2022: 64. Smith brain scans 2019: 34. Lochte brain scans 2018: 10.</desc>
+<rect width="1200" height="810" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800">How many people each piece of evidence rests on</text>
+<text x="60" y="112" font-size="22" fill="#5d5870">Number of people in each study. Log scale: each grid line is ten times the last.</text>
+<rect x="60" y="154" width="22" height="22" rx="4" fill="#aaa3bd"/><text x="92" y="172" font-size="21">Poll</text>
+<rect x="176" y="154" width="22" height="22" rx="4" fill="#6a56c9"/><text x="208" y="172" font-size="21">Online survey</text>
+<rect x="391" y="154" width="22" height="22" rx="4" fill="#e0793a"/><text x="423" y="172" font-size="21">Lab test</text>
+<rect x="551" y="154" width="22" height="22" rx="4" fill="#c0392b"/><text x="583" y="172" font-size="21">Brain scan</text>
+<line x1="500.0" y1="195" x2="500.0" y2="705" stroke="#ddd6ea" stroke-width="2"/>
+<text x="500.0" y="728" font-size="19" fill="#5d5870" text-anchor="middle">10</text>
+<line x1="675.7" y1="195" x2="675.7" y2="705" stroke="#ddd6ea" stroke-width="2"/>
+<text x="675.7" y="728" font-size="19" fill="#5d5870" text-anchor="middle">100</text>
+<line x1="851.4" y1="195" x2="851.4" y2="705" stroke="#ddd6ea" stroke-width="2"/>
+<text x="851.4" y="728" font-size="19" fill="#5d5870" text-anchor="middle">1,000</text>
+<line x1="1027.1" y1="195" x2="1027.1" y2="705" stroke="#ddd6ea" stroke-width="2"/>
+<text x="1027.1" y="728" font-size="19" fill="#5d5870" text-anchor="middle">10,000</text>
+<text x="60" y="233" font-size="22">Deezer survey, 6 countries</text>
+<line x1="500" y1="225" x2="1041.9" y2="225" stroke="#aaa3bd" stroke-width="6" stroke-linecap="round"/>
+<circle cx="1041.9" cy="225" r="12" fill="#aaa3bd"/>
+<text x="1063.9" y="233" font-size="22" font-weight="700">12,136</text>
+<text x="60" y="283" font-size="22">Poerio online video study, 2018</text>
+<line x1="500" y1="275" x2="851.6" y2="275" stroke="#6a56c9" stroke-width="6" stroke-linecap="round"/>
+<circle cx="851.6" cy="275" r="12" fill="#6a56c9"/>
+<text x="873.6" y="283" font-size="22" font-weight="700">1,002</text>
+<text x="60" y="333" font-size="22">YouGov U.S. poll, 2022</text>
+<line x1="500" y1="325" x2="851.4" y2="325" stroke="#aaa3bd" stroke-width="6" stroke-linecap="round"/>
+<circle cx="851.4" cy="325" r="12" fill="#aaa3bd"/>
+<text x="873.4" y="333" font-size="22" font-weight="700">1,000</text>
+<text x="60" y="383" font-size="22">Poerio, Ueda &amp; Kondo, 2022</text>
+<line x1="500" y1="375" x2="818.3" y2="375" stroke="#6a56c9" stroke-width="6" stroke-linecap="round"/>
+<circle cx="818.3" cy="375" r="12" fill="#6a56c9"/>
+<text x="840.3" y="383" font-size="22" font-weight="700">648</text>
+<text x="60" y="433" font-size="22">Barratt &amp; Davis, 2015</text>
+<line x1="500" y1="425" x2="794.6" y2="425" stroke="#6a56c9" stroke-width="6" stroke-linecap="round"/>
+<circle cx="794.6" cy="425" r="12" fill="#6a56c9"/>
+<text x="816.6" y="433" font-size="22" font-weight="700">475</text>
+<text x="60" y="483" font-size="22">Cash expectancy test, 2018</text>
+<line x1="500" y1="475" x2="732.0" y2="475" stroke="#e0793a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="732.0" cy="475" r="12" fill="#e0793a"/>
+<text x="754.0" y="483" font-size="22" font-weight="700">209</text>
+<text x="60" y="533" font-size="22">Poerio heart-rate lab test, 2018</text>
+<line x1="500" y1="525" x2="684.4" y2="525" stroke="#e0793a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="684.4" cy="525" r="12" fill="#e0793a"/>
+<text x="706.4" y="533" font-size="22" font-weight="700">112</text>
+<text x="60" y="583" font-size="22">Eid anxiety test, 2022</text>
+<line x1="500" y1="575" x2="641.6" y2="575" stroke="#e0793a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="641.6" cy="575" r="12" fill="#e0793a"/>
+<text x="663.6" y="583" font-size="22" font-weight="700">64</text>
+<text x="60" y="633" font-size="22">Smith brain scans, 2019</text>
+<line x1="500" y1="625" x2="593.4" y2="625" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="593.4" cy="625" r="12" fill="#c0392b"/>
+<text x="615.4" y="633" font-size="22" font-weight="700">34</text>
+<text x="60" y="683" font-size="22">Lochte brain scans, 2018</text>
+<line x1="500" y1="675" x2="500.0" y2="675" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="500.0" cy="675" r="12" fill="#c0392b"/>
+<text x="522.0" y="683" font-size="22" font-weight="700">10</text>
+<text x="60" y="770" font-size="19" fill="#5d5870">The big numbers are opinion polls. The brain scans that make headlines involved a few dozen people.</text>
+</g>
+</svg>

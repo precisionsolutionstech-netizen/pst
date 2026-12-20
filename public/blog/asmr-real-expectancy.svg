@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t d">
+<title id="t">Tell newcomers it works, and they feel more of it</title>
+<desc id="d">Cash, Heisick and Papesh, 2018. Average tingle rating from 1 to 7 for real ASMR clips. Newcomers, 107 students: 3.45 when told the clips cause ASMR, 2.52 when told they do not. Regular ASMR fans from Reddit, 102 people: 3.50 versus 3.38, almost no change.</desc>
+<rect width="1200" height="780" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800">Tell newcomers it works, and they feel more of it</text>
+<text x="60" y="112" font-size="22" fill="#5d5870">Average tingle rating for the same real ASMR clips, after different instructions.</text>
+<rect x="60" y="154" width="22" height="22" rx="4" fill="#6a56c9"/><text x="92" y="172" font-size="21">Told “these clips cause ASMR”</text>
+<rect x="451" y="154" width="22" height="22" rx="4" fill="#e0793a"/><text x="483" y="172" font-size="21">Told “these clips don’t”</text>
+<line x1="150" y1="640.0" x2="1140" y2="640.0" stroke="#ddd6ea" stroke-width="2"/>
+<text x="130" y="647.0" font-size="19" fill="#5d5870" text-anchor="end">1</text>
+<line x1="150" y1="570.0" x2="1140" y2="570.0" stroke="#ddd6ea" stroke-width="2"/>
+<text x="130" y="577.0" font-size="19" fill="#5d5870" text-anchor="end">2</text>
+<line x1="150" y1="500.0" x2="1140" y2="500.0" stroke="#ddd6ea" stroke-width="2"/>
+<text x="130" y="507.0" font-size="19" fill="#5d5870" text-anchor="end">3</text>
+<line x1="150" y1="430.0" x2="1140" y2="430.0" stroke="#ddd6ea" stroke-width="2"/>
+<text x="130" y="437.0" font-size="19" fill="#5d5870" text-anchor="end">4</text>
+<line x1="150" y1="360.0" x2="1140" y2="360.0" stroke="#ddd6ea" stroke-width="2"/>
+<text x="130" y="367.0" font-size="19" fill="#5d5870" text-anchor="end">5</text>
+<line x1="150" y1="290.0" x2="1140" y2="290.0" stroke="#ddd6ea" stroke-width="2"/>
+<text x="130" y="297.0" font-size="19" fill="#5d5870" text-anchor="end">6</text>
+<line x1="150" y1="220.0" x2="1140" y2="220.0" stroke="#ddd6ea" stroke-width="2"/>
+<text x="130" y="227.0" font-size="19" fill="#5d5870" text-anchor="end">7</text>
+<rect x="250" y="468.5" width="150" height="171.5" rx="4" fill="#6a56c9"/>
+<text x="325" y="456.5" font-size="26" font-weight="800" text-anchor="middle">3.45</text>
+<rect x="420" y="533.6" width="150" height="106.4" rx="4" fill="#e0793a"/>
+<text x="495" y="521.6" font-size="26" font-weight="800" text-anchor="middle">2.52</text>
+<text x="410" y="678" font-size="24" font-weight="700" text-anchor="middle">Newcomers to ASMR</text>
+<text x="410" y="706" font-size="20" fill="#5d5870" text-anchor="middle">107 people</text>
+<rect x="730" y="465.0" width="150" height="175.0" rx="4" fill="#6a56c9"/>
+<text x="805" y="453.0" font-size="26" font-weight="800" text-anchor="middle">3.50</text>
+<rect x="900" y="473.4" width="150" height="166.6" rx="4" fill="#e0793a"/>
+<text x="975" y="461.4" font-size="26" font-weight="800" text-anchor="middle">3.38</text>
+<text x="890" y="678" font-size="24" font-weight="700" text-anchor="middle">Regulars from r/asmr</text>
+<text x="890" y="706" font-size="20" fill="#5d5870" text-anchor="middle">102 people</text>
+<text x="60" y="205" font-size="19" fill="#5d5870">Tingle rating, 1 to 7</text>
+<text x="60" y="740" font-size="19" fill="#5d5870">Source: Cash, Heisick &amp; Papesh, PeerJ (2018). Same clips for everyone; only the instructions changed.</text>
+</g>
+</svg>
