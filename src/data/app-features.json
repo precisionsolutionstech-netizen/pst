@@ -697,7 +697,7 @@
         },
         {
           "q": "Can a Mac screenshot go straight to the clipboard?",
-          "a": "Yes. In PrecisDesk 1.1.2 new screenshots are copied as you take them, ready to paste, and you can turn that off in Settings. 1.1.2 is on the Mac App Store now; in the direct download, press Copy in the overlay until its next update. macOS can do it too: add Control to the usual shortcut, so Shift-Control-Command-4 copies an area instead of saving it."
+          "a": "Yes. Since PrecisDesk 1.1.2, new screenshots are copied as you take them, ready to paste, and you can turn that off in Settings. macOS can do it too: add Control to the usual shortcut, so Shift-Control-Command-4 copies an area instead of saving it."
         }
       ],
       "related": [
@@ -1213,7 +1213,7 @@
         "src": "/apps/precisdesk/features/11-qr-logo.png",
         "alt": "PrecisDesk QR Code screen on a Mac with a logo in the center of the code and colors picked from the logo"
       },
-      "whatFor": "<p>Most QR code websites work fine. Some of them also make a “dynamic” code, which points at their server first and at your page second. If they close, or the free period ends, every poster you printed ends too.</p><p>PrecisDesk makes plain codes: the link or the Wi-Fi password is inside the code itself, so there is no account, no expiry date and nobody in the middle. The trade-off is that you can’t change where a printed code points, and you can’t count scans.</p><p><strong>Availability:</strong> QR codes are in PrecisDesk 1.1.2, on the Mac App Store now. The direct download gets them in its next update.</p>",
+      "whatFor": "<p>Most QR code websites work fine. Some of them also make a “dynamic” code, which points at their server first and at your page second. If they close, or the free period ends, every poster you printed ends too.</p><p>PrecisDesk makes plain codes: the link or the Wi-Fi password is inside the code itself, so there is no account, no expiry date and nobody in the middle. The trade-off is that you can’t change where a printed code points, and you can’t count scans.</p><p><strong>Availability:</strong> QR codes are in PrecisDesk 1.1.2 and later, on the Mac App Store and in the direct download.</p>",
       "steps": [
         {
           "title": "Open QR Code",

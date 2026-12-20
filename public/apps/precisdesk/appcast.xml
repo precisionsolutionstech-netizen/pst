@@ -6,6 +6,19 @@
         <description>Direct-download builds for PrecisDesk (site + Gumroad).</description>
         <language>en</language>
         <item>
+            <title>1.2.0</title>
+            <pubDate>Sun, 20 Dec 2026 00:11:10 -0500</pubDate>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://precisionsolutionstech.com/apps/precisdesk/releases/PrecisDesk-1.2.0.html</sparkle:releaseNotesLink>
+            <enclosure url="https://precisionsolutionstech.com/apps/precisdesk/releases/PrecisDesk-1.2.0.zip" length="6485207" type="application/octet-stream" sparkle:edSignature="1zwv6jW3ECtjXeV8VgLEnr2i1SoZcPs1Vjb21v/6nJJ9uG7uggDSs6ir4oe3Z4D9i/vItzDI9SY9SJ85TefSAA=="/>
+            <sparkle:deltas>
+                <enclosure url="https://precisionsolutionstech.com/apps/precisdesk/releases/PrecisDesk10-4.delta" sparkle:deltaFrom="4" length="1295454" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="QzNOSf8i+wM8d2bDJJiKPccDeRqNNs/hBnJGuVJsLs33rCTLEmIFNLDiz/q0E0QUx9K4cDUl991ISyBwLZVKBw=="/>
+                <enclosure url="https://precisionsolutionstech.com/apps/precisdesk/releases/PrecisDesk10-2.delta" sparkle:deltaFrom="2" length="3183790" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="5y+QNZkwNSTOLYBpgfXxRBBnk22Tkv0c4vN4vz0nTYNCSm42tRw+bGXj7okH81FaCAA1q+l9+n9WB23uSEP4DA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.1.0</title>
             <pubDate>Tue, 06 Oct 2026 23:06:40 -0400</pubDate>
             <sparkle:version>4</sparkle:version>
