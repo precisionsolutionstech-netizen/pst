@@ -13,7 +13,7 @@ image:
   height: 900
 ogImage: "/og/is-asmr-real.jpg"
 app: "clickwork"
-appNote: "About thirty tactile toys for iPhone, including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
+appNote: "About thirty tactile toys for iPhone (Android coming soon), including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
 related: ["asmr-sensory-sensitivity-phone-haptics"]
 faq:
   - q: "Is ASMR real or just placebo?"
@@ -139,7 +139,7 @@ ASMR is probably best thought of the way we think of music chills or being tickl
 
 This section isn't data. It's what I've seen with my own eyes, and you should weigh it that way.
 
-We make [Clickwork](/apps/clickwork/), an iPhone app of about thirty tactile toys: bubble wrap, push pops, slicing sand, a zen garden, ice that cracks under your thumb. It wasn't designed as an ASMR app. But it's built from the same raw materials as ASMR videos (crisp, small, repetitive sounds, with a matching tap from the phone's vibration motor), with one difference: you make the sounds yourself.
+We make [Clickwork](/apps/clickwork/), an app for iPhone (and soon Android) with about thirty tactile toys: bubble wrap, push pops, slicing sand, a zen garden, ice that cracks under your thumb. It wasn't designed as an ASMR app. But it's built from the same raw materials as ASMR videos (crisp, small, repetitive sounds, with a matching tap from the phone's vibration motor), with one difference: you make the sounds yourself.
 
 I've watched a lot of people pick it up by now, kids and adults. Almost everyone gets absorbed in something. What's interesting is *where* they end up, because you can tell a lot from which screen they stay on.
 
@@ -170,7 +170,7 @@ Put those two bars together and the pull is easy to understand. Six in ten users
 There's no recognised "ASMR addiction," and no study has measured one. But the pattern is the same as any habit that feels good and ends quickly. And as the Game Room shows, you don't need ASMR to get absorbed. Whether your kid ends up on the pops and sand or on the bowling lane, the advice from our [sensory sensitivity article](/blog/asmr-sensory-sensitivity-phone-haptics/) still holds:
 
 - **Give it a shape.** Ten minutes after school or in a noisy waiting room, not every empty minute.
-- **Let the phone set the limit.** On iPhone, Settings > Screen Time > App Limits. A limit from the phone is easier to accept than one from a parent.
+- **Let the phone set the limit.** On iPhone, Settings > Screen Time > App Limits; on Android, Settings > Digital Wellbeing & parental controls, then set an app timer. A limit from the phone is easier to accept than one from a parent.
 - **Notice what it replaces.** Replacing a meltdown is a win. Replacing sleep or going outside isn't.
 - **It's a toy, not a treatment.** If sensory issues are getting in the way of daily life, an occupational therapist can help in ways no app can.
 
