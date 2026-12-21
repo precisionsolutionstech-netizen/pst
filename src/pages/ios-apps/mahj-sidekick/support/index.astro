@@ -1,0 +1,137 @@
+---
+import Base from '../../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Mahj Sidekick Support | Precision Solutions Tech';
+const description =
+  'Support for Mahj Sidekick, the American mah jongg table companion for iPhone: entering your rack, closest hands, jokers, the Charleston helper, scanning your own card, lessons, Game Night scoring, and the unlock.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 2, name: 'Mahj Sidekick Support', item: `${SITE}/ios-apps/mahj-sidekick/support/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/ios-apps/mahj-sidekick/support/" jsonLd={jsonLd} active="support">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>Mahj Sidekick Support</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>Mahj Sidekick Support</h1>
+      <p class="lead">
+        A suggestion that looks wrong, or a card the scanner can’t read? Email
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+        and tell us your iPhone model, iOS version, the tiles on your rack and what you expected. We
+        read every message.
+      </p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>iPhone with iOS 18 or later</li>
+        <li>A real American mah jongg set. Mahj Sidekick is a helper for games played with real
+          tiles; it isn’t a mahjong game.</li>
+      </ul>
+
+      <h2 id="card">Your card</h2>
+      <h3>Does the app come with this year’s official card?</h3>
+      <p>
+        No. Mahj Sidekick includes no official card. You photograph or type in the card you bought,
+        and the app reads it for your own use. Until then, the helpers use our invented
+        <strong>Practice Card</strong>, which is made up for learning and isn’t an official card.
+      </p>
+      <h3>How do I scan my card?</h3>
+      <p>
+        Open the <strong>Card</strong> tab, choose <strong>My Card</strong> and tap the camera. Lay
+        the card flat in good light and fill the frame. The photo is read on your iPhone and is never
+        uploaded or kept. Then check each hand on the review screen and fix anything the scanner
+        misread before saving. Hands with the wrong number of tiles are flagged.
+      </p>
+      <h3>Can I type a hand instead?</h3>
+      <p>
+        Yes. Tap <strong>Type a hand</strong>. Write groups separated by spaces (for example
+        <code>FFF 2222 444 6666</code>), use 0 for the white dragon (soap), N E W S for winds, F for
+        flowers and D for a dragon, then tap the color chips to say which groups share a suit.
+      </p>
+
+      <h2 id="rack">Rack reader</h2>
+      <h3>How do I enter my tiles?</h3>
+      <p>
+        In the <strong>Rack</strong> tab, tap each tile on the pad. The count on a tile shows how many
+        you’ve entered; the app won’t let you enter more copies than a set has. Tap a tile in your
+        rack to remove it. If you’ve put a group face up on the table, add it as an exposure.
+      </p>
+      <h3>What does “tiles away” mean?</h3>
+      <p>
+        How many tiles you’d still need to swap to finish that hand. The app shows the three hands
+        you’re closest to, which tiles you have, where a joker fits, and what’s still missing.
+      </p>
+      <h3>How are jokers counted?</h3>
+      <p>
+        Jokers can stand in for any tile in a group of three or more identical tiles, never in a pair
+        or a single. The app places your jokers only where they’re allowed.
+      </p>
+
+      <h2 id="charleston">Charleston helper</h2>
+      <h3>How does it pick three tiles to pass?</h3>
+      <p>
+        It looks at the hands you’re closest to and suggests the three tiles that hurt them least. It
+        never suggests a joker, since jokers can’t be passed. You can pick your own tiles instead, then
+        tap in the tiles you received.
+      </p>
+
+      <h2 id="game-night">Game Night</h2>
+      <h3>How are payouts worked out?</h3>
+      <p>
+        Enter the winner, the hand’s value and how it was won. The player who threw the winning tile
+        pays double and the others pay the value; on a self-drawn win everyone pays double. A hand won
+        without jokers doubles, except Singles and Pairs and hands with five of a kind. Your table’s house rules may differ, so the
+        app shows the working for every hand. Set a value per point to see money totals, then tap
+        <strong>Settle up</strong> for who pays whom.
+      </p>
+
+      <h2 id="unlock">Free use and the unlock</h2>
+      <h3>What’s free?</h3>
+      <p>
+        Mahj Sidekick is a free download. Scanning your card, the Practice Card (with the rack reader
+        and Charleston helper), all lessons, Game Night and the rules reference are always free. The
+        rack reader and Charleston helper on <strong>your own card</strong> are free for 5 game days.
+        A game day is any day you use either helper with your card, and a day that has started never
+        locks mid-game. After that, a one-time purchase keeps them unlocked for good. No ads, no
+        subscription.
+      </p>
+      <h3>I bought it on another iPhone, or reinstalled.</h3>
+      <p>
+        In the <strong>Learn</strong> tab, tap the <strong>ⓘ</strong> button and tap <strong>Restore purchase</strong>,
+        signed in with the same Apple Account.
+      </p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>
+        Mahj Sidekick has no account and no ads, and collects nothing. Your card, racks and game
+        nights stay on your iPhone. See the <a href="/legal/privacy/mahj-sidekick-ios/">privacy policy</a>.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+      </p>
+      <p>
+        <a href="/legal/privacy/mahj-sidekick-ios/">Privacy Policy</a>
+        ·
+        <a href="/about/">About us</a>
+      </p>
+    </article>
+  </div>
+</Base>

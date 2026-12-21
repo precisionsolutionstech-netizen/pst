@@ -1,0 +1,119 @@
+---
+import Base from '../../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Mahj Sidekick Privacy Policy | Precision Solutions Tech';
+const description =
+  'How Mahj Sidekick for iPhone handles your data. Card photos are read on your iPhone and never uploaded. No account, no analytics, no ads. Your card, racks and game nights stay on your device.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${SITE}/legal/privacy/` },
+      { '@type': 'ListItem', position: 3, name: 'Mahj Sidekick', item: `${SITE}/legal/privacy/mahj-sidekick-ios/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Mahj Sidekick Privacy Policy',
+    url: `${SITE}/legal/privacy/mahj-sidekick-ios/`,
+    description,
+    dateModified: '2026-12-20',
+    isPartOf: { '@type': 'WebSite', name: 'Precision Solutions Tech', url: `${SITE}/` },
+  },
+];
+---
+
+<Base title={title} description={description} path="/legal/privacy/mahj-sidekick-ios/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/legal/privacy/">Privacy Policy</a></li>
+        <li>Mahj Sidekick</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>Mahj Sidekick Privacy Policy</h1>
+      <p class="meta">Last updated: December 20, 2026</p>
+      <p class="lead">
+        This Privacy Policy describes how <strong>Mahj Sidekick</strong> (“we”, “us”) handles
+        information when you use the Mahj Sidekick app for iPhone (the “App”), published by
+        <strong>Precision Solutions Tech</strong>, operated by <strong>SG TECHNOLOGY LLC</strong>.
+      </p>
+
+      <h2 id="summary">Short version</h2>
+      <p>
+        Mahj Sidekick is a table companion for American mah jongg. It has no account system, no
+        analytics, no advertising and no tracking, and it <strong>collects no data</strong>. Everything
+        you enter stays inside the App on your device.
+      </p>
+
+      <h2 id="on-device">What stays on your device</h2>
+      <p>
+        The card hands you scan or type, your current rack, Game Night players (names you type),
+        scores and settings, your lesson progress, and the number of free game days you have used are
+        kept in the App’s own storage on your device, protected by iOS file encryption. They are never
+        sent to us or to anyone else.
+      </p>
+
+      <h2 id="camera">Camera and photos</h2>
+      <p>
+        If you choose to scan your mah jongg card, the App asks for camera access, or lets you pick
+        one photo from your library with the iOS photo picker (which gives the App only the photo you
+        choose). The photo is read on your device by Apple’s built-in text recognition to find the
+        card’s hands. The photo is <strong>not uploaded and not kept</strong>; only the hands you
+        review and save are stored. The App does not ask for access to your microphone, contacts or
+        location.
+      </p>
+
+      <h2 id="purchase">Purchase</h2>
+      <p>
+        Mahj Sidekick is a free download. Some features on your own card are free for a number of game
+        days, after which an optional one-time in-app purchase unlocks them. Apple handles the payment
+        through the App Store; we do not receive your payment details or Apple Account information. The
+        App asks the App Store only whether the unlock has been bought on your Apple Account.
+      </p>
+
+      <h2 id="analytics">Analytics, tracking, and advertising</h2>
+      <p>
+        The App contains <strong>no analytics SDKs, no advertising SDKs, and no third-party
+        trackers</strong>. Apart from Apple’s App Store purchase system, it makes no network
+        connections. We do not profile you, and we do not sell or share personal information. If that
+        ever changes, this policy will be updated before the change ships.
+      </p>
+
+      <h2 id="children">Children</h2>
+      <p>
+        Mahj Sidekick asks no one for personal information and collects none, from children or adults.
+      </p>
+
+      <h2 id="retention">Data retention and deletion</h2>
+      <p>
+        We hold no data from the App. You can delete your scanned card in the App at any time, and
+        deleting the App deletes everything it stored. An unlock you bought stays on your Apple Account
+        and can be restored with <strong>Restore purchase</strong> in the App. If you contact support,
+        we keep your message as long as needed to help you.
+      </p>
+
+      <h2 id="changes">Changes</h2>
+      <p>We may update this policy. The “Last updated” date will change when we do.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Privacy questions:
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+      </p>
+      <p>
+        <a href="/ios-apps/mahj-sidekick/support/">Mahj Sidekick support</a>
+        ·
+        <a href="/legal/privacy/">Company privacy policy</a>
+      </p>
+    </article>
+  </div>
+</Base>

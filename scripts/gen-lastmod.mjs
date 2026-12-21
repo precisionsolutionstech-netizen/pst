@@ -87,6 +87,8 @@ set('/ios-apps/clickwork/support/', dateOf(`${PAGES}/ios-apps/clickwork/support/
 set('/legal/privacy/clickwork-ios/', dateOf(`${PAGES}/legal/privacy/clickwork-ios/index.astro`));
 set('/ios-apps/gametock/support/', dateOf(`${PAGES}/ios-apps/gametock/support/index.astro`));
 set('/legal/privacy/gametock-ios/', dateOf(`${PAGES}/legal/privacy/gametock-ios/index.astro`));
+set('/ios-apps/mahj-sidekick/support/', dateOf(`${PAGES}/ios-apps/mahj-sidekick/support/index.astro`));
+set('/legal/privacy/mahj-sidekick-ios/', dateOf(`${PAGES}/legal/privacy/mahj-sidekick-ios/index.astro`));
 set('/apps/flipside/', dateOf(`${PAGES}/apps/flipside/index.astro`));
 set('/apps/badger/', dateOf(`${PAGES}/apps/badger/index.astro`));
 set('/legal/privacy/badger-android/', dateOf(`${PAGES}/legal/privacy/badger-android/index.astro`));
