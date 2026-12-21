@@ -140,7 +140,7 @@
     "slug": "precisdesk",
     "name": "PrecisDesk",
     "tagline": "Capture, record, and arrange",
-    "shortDescription": "Screenshots, screen recording with audio and webcam, and a window manager for the Mac in one app, with QR codes too. $9.99 once, free trial.",
+    "shortDescription": "Screenshots, screen recording with audio and webcam, and a window manager for the Mac in one app, with QR codes too. Free on the Mac App Store.",
     "categories": [
       "Utilities",
       "Productivity",
@@ -179,7 +179,7 @@
       "Runs entirely on your Mac — nothing you capture is uploaded",
       "No account, no subscription, no analytics or advertising SDKs",
       "Native for Apple Silicon and Intel",
-      "$9.99 once"
+      "Free download · $9.99 Unlock"
     ],
     "screenshots": [
       {
@@ -248,7 +248,7 @@
       },
       {
         "q": "What does it cost?",
-        "a": "$9.99, once — on the Mac App Store or directly through Gumroad. No account and no subscription."
+        "a": "On the Mac App Store PrecisDesk is a free download. Screenshots, annotation, screen recording and half/quarter window snapping are free for good; PrecisDesk Unlock ($9.99 once, in the app) adds the webcam overlay, captions, GIF export, the Switcher, saved window layouts and every snap position, and you can try each 3 times first. Directly through Gumroad it is $9.99 once with a 7-day trial. No account and no subscription either way."
       },
       {
         "q": "What does it run on?",
@@ -256,13 +256,14 @@
       },
       {
         "q": "Where can I buy PrecisDesk?",
-        "a": "On the Mac App Store, or directly through Gumroad with a free 7-day trial you can download from this page. Both are the same app; the direct build updates itself."
+        "a": "On the Mac App Store, where it is free with PrecisDesk Unlock in the app, or directly through Gumroad with a free 7-day trial you can download from this page. Both are the same app; the direct build updates itself. If you bought PrecisDesk on the Mac App Store before it went free, everything stays unlocked."
       }
     ],
     "appStoreUrl": "https://apps.apple.com/us/app/precisdesk/id6810492077?mt=12",
     "appStoreHasTrial": false,
     "ctaTitle": "Ready to take the shot?",
-    "ctaBody": "One-time purchase on the Mac App Store or Gumroad. Everything runs on your Mac — nothing you capture is uploaded."
+    "ctaBody": "Free on the Mac App Store with a $9.99 Unlock, or a direct license on Gumroad. Everything runs on your Mac — nothing you capture is uploaded.",
+    "appStorePrice": "Free"
   },
   {
     "slug": "assay",

@@ -93,7 +93,7 @@ export const catalog: CatalogApp[] = [
       'Take the screenshot, record the walkthrough with your webcam in the corner, and put every window back after you unplug the monitor.',
     platforms: ['Mac'],
     requires: `${mac('precisdesk').os}, Apple Silicon or Intel`,
-    price: '$9.99 once · 7-day trial',
+    price: 'Free on the Mac App Store · $9.99 Unlock',
     stores: macStores('precisdesk'),
     shot: macShot('precisdesk', 'PrecisDesk on a Mac editing a screen recording, with a round webcam picture placed in the corner'),
     support: '/apps/precisdesk/support/',
