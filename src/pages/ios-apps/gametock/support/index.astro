@@ -1,0 +1,162 @@
+---
+import Base from '../../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'GameTock Support | Precision Solutions Tech';
+const description =
+  'Support for GameTock, the game clock for iPhone and iPad: passing the turn, adding or removing time, undo, pause, chess increment and delay, Go byo-yomi, Scrabble overtime, sports clocks, sound, and the unlock.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 2, name: 'GameTock Support', item: `${SITE}/ios-apps/gametock/support/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/ios-apps/gametock/support/" jsonLd={jsonLd} active="support">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>GameTock Support</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>GameTock Support</h1>
+      <p class="lead">
+        A clock that didn’t do what you expected, or a time control we’re missing? Email
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+        and tell us your device, iOS version, the game and preset, and what happened. We read every
+        message.
+      </p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>iPhone or iPad with iOS 18 or later</li>
+      </ul>
+
+      <h2 id="playing">Playing</h2>
+      <h3>How do I start a two-player game?</h3>
+      <p>
+        Put the phone between you. Either player taps their own half: that starts the other player’s
+        clock. In chess, Black taps to start White’s clock.
+      </p>
+      <h3>How do I end my turn?</h3>
+      <p>
+        Touch anywhere on your half. It registers the moment your finger lands, with a click and a
+        vibration. Touching the half that isn’t running does nothing, so a stray tap can’t hand the
+        turn back.
+      </p>
+      <h3>How does it work with three or more players?</h3>
+      <p>
+        The screen shows whose turn it is. Tap anywhere for the next player. Swipe right to go back
+        one player if someone tapped by mistake.
+      </p>
+      <h3>How do I add or remove time?</h3>
+      <p>
+        Long-press the clock that isn’t running for −1:00, −0:10, +0:10 and +1:00. To change the
+        running clock, tap <strong>±</strong> in the middle bar: the game pauses and the buttons
+        appear. With three or more players, <strong>±</strong> lists everyone.
+      </p>
+      <h3>Someone tapped by mistake.</h3>
+      <p>
+        Tap <strong>Undo</strong>. The turn goes back as if the tap never happened, including any
+        increment that was added. You can undo many taps in a row.
+      </p>
+      <h3>Does the clock keep time if I lock my phone?</h3>
+      <p>
+        Yes. A running game keeps counting while the app is in the background or the phone is locked,
+        and shows the right time when you come back. The screen stays on during a game, so you
+        normally won’t need to unlock it.
+      </p>
+
+      <h2 id="time-controls">Time controls</h2>
+      <h3>Increment, Bronstein and delay: what’s the difference?</h3>
+      <p>
+        <strong>Increment</strong> (Fischer) adds the same time before every move, so your clock can
+        grow. <strong>Bronstein</strong> gives back the time you used on a move, up to the delay, so
+        your clock never grows. <strong>Delay</strong> (US delay) waits that many seconds before your
+        main time starts to run; the delay counts down under your clock.
+      </p>
+      <h3>What does “40 moves in 2 hours, then 1 hour” do?</h3>
+      <p>
+        Each player has 2 hours for their first 40 moves. After a player’s 40th move, an hour is added
+        to their clock. The move counter under the clock shows how many moves are left to the time
+        control.
+      </p>
+      <h3>How does Go byo-yomi work?</h3>
+      <p>
+        After main time, you get a number of periods (for example 5 × 30 seconds). Move within a
+        period and you keep it. Let a period run out and it’s used up; when the last one runs out,
+        time is up. Canadian overtime asks for a number of stones within a time, then starts a fresh
+        period.
+      </p>
+      <h3>How does the Scrabble clock count overtime?</h3>
+      <p>
+        The tournament preset gives each player 25 minutes. Past zero the clock counts on (−1:05) and
+        shows the penalty: 10 points for each minute or part of a minute. More than 10 minutes over
+        ends the game, as in NASPA tournaments.
+      </p>
+      <h3>Can I make my own setup?</h3>
+      <p>
+        Yes. In any game, tap <strong>New custom setup</strong>, or the slider icon next to a preset to
+        start from it. Give it a name and tap <strong>Save as preset</strong>. Recent games also appear
+        at the top of the home screen.
+      </p>
+
+      <h2 id="sports">Sports clocks</h2>
+      <h3>How do I start and stop the game clock?</h3>
+      <p>
+        Tap the big clock. In basketball the shot clock runs and stops with it; the 24 and 14 buttons
+        (or your league’s numbers) reset the shot clock. Breaks and halftime count down by themselves.
+      </p>
+      <h3>Soccer clock went past 45:00.</h3>
+      <p>
+        That’s added time. The clock keeps running until you tap <strong>End half</strong>, like a
+        referee’s watch.
+      </p>
+
+      <h2 id="sound">Sound and vibration</h2>
+      <h3>Why does it make sound with the silent switch on?</h3>
+      <p>
+        So a time-out or a horn is never missed. Turn <strong>Sounds</strong> off in GameTock’s
+        settings (the gear on the home screen) to keep it quiet; vibration can be turned off there too.
+      </p>
+
+      <h2 id="unlock">Free games and the unlock</h2>
+      <h3>How many games are free?</h3>
+      <p>
+        Your first 10 games are free, in any mode. A game counts when its clock first starts; opening
+        a preset without starting it, or restarting on the same screen, doesn’t count. After that a
+        one-time purchase unlocks GameTock for good. No ads, no subscription.
+      </p>
+      <h3>I bought it on another device, or reinstalled.</h3>
+      <p>
+        Open settings and tap <strong>Restore purchase</strong>, signed in with the same Apple Account.
+      </p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>
+        GameTock has no account and no ads, and collects nothing. See the
+        <a href="/legal/privacy/gametock-ios/">privacy policy</a>.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+      </p>
+      <p>
+        <a href="/legal/privacy/gametock-ios/">Privacy Policy</a>
+        ·
+        <a href="/about/">About us</a>
+      </p>
+    </article>
+  </div>
+</Base>
