@@ -12,7 +12,8 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
-      { '@type': 'ListItem', position: 2, name: 'Mahj Sidekick Support', item: `${SITE}/ios-apps/mahj-sidekick/support/` },
+      { '@type': 'ListItem', position: 2, name: 'Mahj Sidekick', item: `${SITE}/apps/mahj-sidekick/` },
+      { '@type': 'ListItem', position: 3, name: 'Support', item: `${SITE}/ios-apps/mahj-sidekick/support/` },
     ],
   },
 ];
@@ -24,7 +25,8 @@ const jsonLd = [
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/apps/">Apps</a></li>
-        <li>Mahj Sidekick Support</li>
+        <li><a href="/apps/mahj-sidekick/">Mahj Sidekick</a></li>
+        <li>Support</li>
       </ol>
     </nav>
 
@@ -128,6 +130,8 @@ const jsonLd = [
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
       </p>
       <p>
+        <a href="/apps/mahj-sidekick/">Mahj Sidekick</a>
+        ·
         <a href="/legal/privacy/mahj-sidekick-ios/">Privacy Policy</a>
         ·
         <a href="/about/">About us</a>

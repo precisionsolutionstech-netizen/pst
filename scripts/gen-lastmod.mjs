@@ -85,8 +85,10 @@ set('/legal/privacy/passport-photo-coach-ios/', dateOf(`${PAGES}/legal/privacy/p
 set('/apps/clickwork/', dateOf(`${PAGES}/apps/clickwork/index.astro`));
 set('/ios-apps/clickwork/support/', dateOf(`${PAGES}/ios-apps/clickwork/support/index.astro`));
 set('/legal/privacy/clickwork-ios/', dateOf(`${PAGES}/legal/privacy/clickwork-ios/index.astro`));
+set('/apps/gametock/', dateOf(`${PAGES}/apps/gametock/index.astro`));
 set('/ios-apps/gametock/support/', dateOf(`${PAGES}/ios-apps/gametock/support/index.astro`));
 set('/legal/privacy/gametock-ios/', dateOf(`${PAGES}/legal/privacy/gametock-ios/index.astro`));
+set('/apps/mahj-sidekick/', dateOf(`${PAGES}/apps/mahj-sidekick/index.astro`));
 set('/ios-apps/mahj-sidekick/support/', dateOf(`${PAGES}/ios-apps/mahj-sidekick/support/index.astro`));
 set('/legal/privacy/mahj-sidekick-ios/', dateOf(`${PAGES}/legal/privacy/mahj-sidekick-ios/index.astro`));
 set('/apps/flipside/', dateOf(`${PAGES}/apps/flipside/index.astro`));

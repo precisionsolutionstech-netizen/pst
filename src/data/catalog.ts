@@ -265,4 +265,16 @@ export const inTheWorks = [
     icon: '/ios-apps/passport-photo-coach/icon-256.png',
     summary: 'Coached passport, visa and ID photos, sized to the official rules.',
   },
+  {
+    name: 'GameTock for iPhone and iPad',
+    href: '/apps/gametock/',
+    icon: '/apps/gametock/icon-256.png',
+    summary: 'One game clock for chess, Go, Scrabble, board games and sports. With Apple for review; first 10 games free, then $1.99 once.',
+  },
+  {
+    name: 'Mahj Sidekick for iPhone',
+    href: '/apps/mahj-sidekick/',
+    icon: '/apps/mahj-sidekick/icon-256.png',
+    summary: 'Help at a real American mah jongg table: closest hands, the Charleston, lessons and scoring. With Apple for review; free to download, optional $4.99 unlock.',
+  },
 ];

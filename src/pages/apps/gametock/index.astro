@@ -1,0 +1,168 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'GameTock for iPhone and iPad — One Game Clock for Chess, Go, Scrabble, Board Games and Sports';
+const description =
+  'GameTock is a game clock for iPhone and iPad: tap your side to pass the turn. Chess increment and delay, Go byo-yomi, Scrabble overtime, board games for up to 8 players, and basketball, soccer, hockey and boxing clocks. Coming soon to the App Store. First 10 games free, then $1.99 once.';
+
+const modes: { name: string; text: string }[] = [
+  { name: 'Chess', text: 'Bullet, blitz, rapid and classical. Fischer increment, Bronstein and US delay, multi-stage controls like 40 moves in 2 hours then 1 hour, FIDE 90 + 30, and handicap clocks.' },
+  { name: 'Go', text: 'Japanese byo-yomi and Canadian overtime. The clock shows how many periods or stones are left.' },
+  { name: 'Scrabble', text: 'The tournament clock counts on past zero, shows the penalty points as they add up, and ends the game at 10 minutes over.' },
+  { name: 'Board games', text: 'Three to eight players. Tap to pass to the next player, swipe back if someone tapped too soon. Time banks, per-turn limits, or both.' },
+  { name: 'Basketball', text: 'Game clock with a shot clock that runs and stops with it, full and short resets, timeouts and overtime. NBA, FIBA, college, high school and pickup.' },
+  { name: 'Soccer', text: 'Halves that run into added time, a halftime countdown and extra time.' },
+  { name: 'Hockey', text: 'Three periods with intermissions that count down by themselves.' },
+  { name: 'Boxing and MMA', text: 'Rounds, rest and the bell, with a warning before each round ends.' },
+  { name: 'Intervals', text: 'Tabata and HIIT work and rest rounds.' },
+];
+
+const shots = [
+  { src: '/apps/gametock/chess-480.webp', alt: 'GameTock chess clock on iPhone: split screen, Black’s half turned to face the other player, both on 5:04 after three moves' },
+  { src: '/apps/gametock/board-game-480.webp', alt: 'GameTock with four players: Player 2’s turn in round 2, 14:55 left, with every player’s time along the bottom' },
+  { src: '/apps/gametock/basketball-480.webp', alt: 'GameTock basketball clock: first quarter at 11:53 with the shot clock on 17 and 24 and 14 reset buttons' },
+  { src: '/apps/gametock/go-480.webp', alt: 'GameTock Go clock: White in byo-yomi with 3 × 30 seconds left, Black on 4:22 main time' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'GameTock',
+    operatingSystem: 'iOS 18.0 or later',
+    applicationCategory: 'UtilitiesApplication',
+    description,
+    url: `${SITE}/apps/gametock/`,
+    image: `${SITE}/apps/gametock/icon-256.png`,
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'GameTock', item: `${SITE}/apps/gametock/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/apps/gametock/" active="apps" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>GameTock</li>
+      </ol>
+    </nav>
+
+    <header class="hero-ios">
+      <img src="/apps/gametock/icon-256.png" alt="GameTock app icon" width="96" height="96" class="ios-icon" />
+      <div>
+        <h1>GameTock</h1>
+        <p class="lead">One clock for whatever you’re playing. Put your phone on the table, tap your side, and the clock passes to the next player.</p>
+        <p class="status">
+          <span class="pill pill-success">First 10 games free · then $1.99 once</span>
+          <span class="pill">Coming soon to the App Store</span>
+        </p>
+      </div>
+    </header>
+
+    <ul class="shots" aria-label="Screenshots">
+      {shots.map((s) => (
+        <li><img src={s.src} alt={s.alt} width="480" height="1044" loading="lazy" decoding="async" /></li>
+      ))}
+    </ul>
+
+    <article class="prose">
+      <p>
+        Most game timers do one thing: a chess clock, a shot clock, a round timer. GameTock does all
+        of them, with the real rules for each, and keeps the part you touch mid-game as simple as
+        possible. Big numbers, one tap, and a sound you can’t miss when time runs out.
+      </p>
+
+      <h2 id="two-players">Two players: tap your half</h2>
+      <p>
+        The screen splits in two, with the far half turned to face your opponent. Touch anywhere on
+        your half to end your turn. It reacts the instant your finger lands, with a click and a
+        buzz, and touching the half that isn’t running does nothing, so a stray tap can’t hand the
+        turn back.
+      </p>
+
+      <h2 id="more-players">Three to eight players: tap to pass</h2>
+      <p>
+        For board games the whole screen shows whose turn it is, in that player’s colour. Tap
+        anywhere for the next player. Swipe back if someone tapped too soon.
+      </p>
+
+      <h2 id="modes">Real rules for every game</h2>
+      <ul>
+        {modes.map((m) => (
+          <li><strong>{m.name}.</strong> {m.text}</li>
+        ))}
+      </ul>
+
+      <h2 id="mid-game">Made for the middle of a game</h2>
+      <ul>
+        <li>Add or take away 10 seconds or a minute with the ± button, or a long press on a waiting clock</li>
+        <li>Undo any tap, as many times as you need</li>
+        <li>One big pause button between the two halves</li>
+        <li>The screen never sleeps while a game is on</li>
+        <li>Low-time warnings, a countdown in the last seconds, and a loud flag-fall alarm</li>
+        <li>Keeps exact time even if the phone locks or you switch apps</li>
+      </ul>
+
+      <h2 id="presets">Your own setups</h2>
+      <p>
+        Build any time control, name it and save it. Your recent games sit at the top of the home
+        screen, one tap from starting again.
+      </p>
+
+      <h2 id="private">Nothing leaves your device</h2>
+      <p>
+        No account, no ads, no tracking. Your presets and settings stay on your iPhone or iPad. Read
+        the <a href="/legal/privacy/gametock-ios/">privacy policy</a>.
+      </p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>iPhone or iPad with iOS 18 or later</li>
+      </ul>
+
+      <h2 id="pricing">Pricing</h2>
+      <p>
+        Free to download, and your first 10 games are free in every mode. After that, a one-time
+        $1.99 purchase unlocks GameTock for good. No subscription, no ads.
+      </p>
+
+      <p class="fine">
+        GameTock is with Apple for review now. There’s no download link yet; this page will have one
+        the day it goes live.
+      </p>
+
+      <p>
+        <a href="/ios-apps/gametock/support/">Support</a>
+        ·
+        <a href="/legal/privacy/gametock-ios/">Privacy Policy</a>
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .hero-ios { display: flex; gap: 20px; align-items: center; margin: 8px 0 24px; }
+  .hero-ios h1 { margin: 0 0 6px; }
+  .hero-ios .lead { margin: 0 0 10px; }
+  .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+  .ios-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18); flex-shrink: 0; }
+  .shots { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block; }
+  .fine { font-size: 0.9em; opacity: 0.8; }
+  @media (max-width: 720px) {
+    .hero-ios { flex-direction: column; align-items: flex-start; }
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

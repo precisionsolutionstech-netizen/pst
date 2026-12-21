@@ -12,7 +12,8 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
-      { '@type': 'ListItem', position: 2, name: 'GameTock Support', item: `${SITE}/ios-apps/gametock/support/` },
+      { '@type': 'ListItem', position: 2, name: 'GameTock', item: `${SITE}/apps/gametock/` },
+      { '@type': 'ListItem', position: 3, name: 'Support', item: `${SITE}/ios-apps/gametock/support/` },
     ],
   },
 ];
@@ -24,7 +25,8 @@ const jsonLd = [
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/apps/">Apps</a></li>
-        <li>GameTock Support</li>
+        <li><a href="/apps/gametock/">GameTock</a></li>
+        <li>Support</li>
       </ol>
     </nav>
 
@@ -153,6 +155,8 @@ const jsonLd = [
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
       </p>
       <p>
+        <a href="/apps/gametock/">GameTock</a>
+        ·
         <a href="/legal/privacy/gametock-ios/">Privacy Policy</a>
         ·
         <a href="/about/">About us</a>
