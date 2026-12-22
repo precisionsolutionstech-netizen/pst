@@ -10,9 +10,20 @@
 /ios-apps/twinkeep/ /apps/twinkeep-iphone/ 301
 /ios-apps/passport-photo-coach /apps/passport-photo-coach/ 301
 /ios-apps/passport-photo-coach/ /apps/passport-photo-coach/ 301
-/ios-apps/clickwork /apps/clickwork/ 301
-/ios-apps/clickwork/ /apps/clickwork/ 301
 /ios-apps/gametock /apps/gametock/ 301
 /ios-apps/gametock/ /apps/gametock/ 301
 /ios-apps/mahj-sidekick /apps/mahj-sidekick/ 301
 /ios-apps/mahj-sidekick/ /apps/mahj-sidekick/ 301
+# Clickwork was renamed Tinglet (2026-12). Old pages and images, and the privacy link inside Android 1.0, keep working.
+/ios-apps/clickwork /apps/tinglet/ 301
+/ios-apps/clickwork/ /apps/tinglet/ 301
+/ios-apps/clickwork/support /ios-apps/tinglet/support/ 301
+/ios-apps/clickwork/support/ /ios-apps/tinglet/support/ 301
+/ios-apps/tinglet /apps/tinglet/ 301
+/ios-apps/tinglet/ /apps/tinglet/ 301
+/legal/privacy/clickwork-ios /legal/privacy/tinglet-ios/ 301
+/legal/privacy/clickwork-ios/ /legal/privacy/tinglet-ios/ 301
+/legal/privacy/clickwork-android /legal/privacy/tinglet-android/ 301
+/legal/privacy/clickwork-android/ /legal/privacy/tinglet-android/ 301
+/apps/clickwork /apps/tinglet/ 301
+/apps/clickwork/* /apps/tinglet/:splat 301

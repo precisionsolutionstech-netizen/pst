@@ -82,9 +82,9 @@ set('/legal/privacy/trailsift-android/', dateOf(`${PAGES}/legal/privacy/trailsif
 set('/apps/passport-photo-coach/', dateOf(`${PAGES}/apps/passport-photo-coach/index.astro`));
 set('/ios-apps/passport-photo-coach/support/', dateOf(`${PAGES}/ios-apps/passport-photo-coach/support/index.astro`));
 set('/legal/privacy/passport-photo-coach-ios/', dateOf(`${PAGES}/legal/privacy/passport-photo-coach-ios/index.astro`));
-set('/apps/clickwork/', dateOf(`${PAGES}/apps/clickwork/index.astro`));
-set('/ios-apps/clickwork/support/', dateOf(`${PAGES}/ios-apps/clickwork/support/index.astro`));
-set('/legal/privacy/clickwork-ios/', dateOf(`${PAGES}/legal/privacy/clickwork-ios/index.astro`));
+set('/apps/tinglet/', dateOf(`${PAGES}/apps/tinglet/index.astro`));
+set('/ios-apps/tinglet/support/', dateOf(`${PAGES}/ios-apps/tinglet/support/index.astro`));
+set('/legal/privacy/tinglet-ios/', dateOf(`${PAGES}/legal/privacy/tinglet-ios/index.astro`));
 set('/apps/gametock/', dateOf(`${PAGES}/apps/gametock/index.astro`));
 set('/ios-apps/gametock/support/', dateOf(`${PAGES}/ios-apps/gametock/support/index.astro`));
 set('/legal/privacy/gametock-ios/', dateOf(`${PAGES}/legal/privacy/gametock-ios/index.astro`));

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d">
 <title id="t">Clear taps versus a long buzz</title>
-<desc id="d">Strength over time for three vibrations. A Clickwork bubble pop: a soft press for 25 milliseconds, a full-strength sharp tap at 30 milliseconds, and a light echo at 60. A Clickwork sand crumble: eight soft taps 40 milliseconds apart, each weaker than the last. A long constant buzz that lasts the whole 400 milliseconds.</desc>
+<desc id="d">Strength over time for three vibrations. A Tinglet bubble pop: a soft press for 25 milliseconds, a full-strength sharp tap at 30 milliseconds, and a light echo at 60. A Tinglet sand crumble: eight soft taps 40 milliseconds apart, each weaker than the last. A long constant buzz that lasts the whole 400 milliseconds.</desc>
 <defs>
 <pattern id="buzz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="16" height="16" fill="#c9c4d6"/><rect width="7" height="16" fill="#aaa3bd"/>
@@ -44,6 +44,6 @@
 <text x="330" y="690">0</text><text x="532.5" y="690">0.1 s</text><text x="735" y="690">0.2 s</text>
 <text x="937.5" y="690">0.3 s</text><text x="1140" y="690">0.4 s</text>
 </g>
-<text x="60" y="730" font-size="19" fill="#5d5870">Top two: the patterns Clickwork plays on iPhone. Bottom: a generic constant vibration, for comparison.</text>
+<text x="60" y="730" font-size="19" fill="#5d5870">Top two: the patterns Tinglet plays on iPhone. Bottom: a generic constant vibration, for comparison.</text>
 </g>
 </svg>

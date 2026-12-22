@@ -12,8 +12,8 @@ image:
   width: 1600
   height: 900
 ogImage: "/og/is-asmr-real.jpg"
-app: "clickwork"
-appNote: "About thirty tactile toys for iPhone (Android coming soon), including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
+app: "tinglet"
+appNote: "35 tactile toys for iPhone (Android coming soon), including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
 related: ["asmr-sensory-sensitivity-phone-haptics"]
 faq:
   - q: "Is ASMR real or just placebo?"
@@ -135,11 +135,11 @@ Here's the fairest summary of the evidence:
 
 ASMR is probably best thought of the way we think of music chills or being ticklish: a real response that varies a lot from person to person, that some people never have, and that nobody can talk you into or out of entirely.
 
-## What I've seen with Clickwork
+## What I've seen with Tinglet
 
 This section isn't data. It's what I've seen with my own eyes, and you should weigh it that way.
 
-We make [Clickwork](/apps/clickwork/), an app for iPhone (and soon Android) with about thirty tactile toys: bubble wrap, push pops, slicing sand, a zen garden, ice that cracks under your thumb. It wasn't designed as an ASMR app. But it's built from the same raw materials as ASMR videos (crisp, small, repetitive sounds, with a matching tap from the phone's vibration motor), with one difference: you make the sounds yourself.
+We make [Tinglet](/apps/tinglet/), an app for iPhone (and soon Android) with 35 tactile toys: bubble wrap, push pops, slicing sand, a zen garden, ice that cracks under your thumb. It wasn't designed as an ASMR app. But it's built from the same raw materials as ASMR videos (crisp, small, repetitive sounds, with a matching tap from the phone's vibration motor), with one difference: you make the sounds yourself.
 
 I've watched a lot of people pick it up by now, kids and adults. Almost everyone gets absorbed in something. What's interesting is *where* they end up, because you can tell a lot from which screen they stay on.
 

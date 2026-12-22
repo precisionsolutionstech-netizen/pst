@@ -12,8 +12,8 @@ image:
   width: 1600
   height: 900
 ogImage: "/og/asmr-sensory-sensitivity-phone-haptics.jpg"
-app: "clickwork"
-appNote: "About thirty tactile toys for iPhone, including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
+app: "tinglet"
+appNote: "35 tactile toys for iPhone, including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
 related: ["is-asmr-real"]
 faq:
   - q: "Is ASMR real?"
@@ -88,7 +88,7 @@ Both Apple and Google have written down what separates good haptics from bad, an
 - **Sight, sound and touch should agree.** Apple's guidelines say feedback feels most coherent when the visual, sound and vibration happen together, and that a haptic's strength and sharpness should match the animation.
 - **Frequent things should be subtle.** Android's guidelines say effects on very frequent events should be very gentle, with strong ones saved for what matters.
 
-Here's what that looks like in practice. These are two of the patterns Clickwork plays, drawn out over time:
+Here's what that looks like in practice. These are two of the patterns Tinglet plays, drawn out over time:
 
 <figure>
 <img src="/blog/sensory-haptics-clear-vs-buzzy.svg" width="1200" height="760" loading="lazy" alt="Strength over time for three vibrations. A bubble pop is a soft press, one sharp full-strength tap at 0.03 seconds and a light echo, over in 0.06 seconds. A sand crumble is eight soft taps 0.04 seconds apart, each weaker than the last. A long buzz is one flat block of vibration for the whole 0.4 seconds">
@@ -111,21 +111,21 @@ People have been building tools for this long before phones could do it well. So
 
 **Fidget and ASMR apps.** There are thousands. Many are a screen of buttons with one stock vibration and an ad every few minutes. A few are excellent.
 
-## Where Clickwork fits
+## Where Tinglet fits
 
-We make Clickwork, so take this section with that in mind. It wasn't built as a therapy app. It was built as a drawer of things that feel satisfying to fiddle with: bubble wrap, a stapler, a zipper, a frozen lake that cracks under your thumb. But the rules we set for it line up closely with everything above, and some of its toys are exactly the kind of thing sensory seekers go looking for.
+We make Tinglet, so take this section with that in mind. It wasn't built as a therapy app. It was built as a drawer of things that feel satisfying to fiddle with: bubble wrap, a stapler, a zipper, a frozen lake that cracks under your thumb. But the rules we set for it line up closely with everything above, and some of its toys are exactly the kind of thing sensory seekers go looking for.
 
 <figure class="phones">
-<img src="/apps/clickwork/push-pop-480.webp" width="480" height="1043" loading="lazy" alt="Clickwork's Push Pop on iPhone: a rainbow push-pop with seven bubbles pushed in, and buttons to flip it or get the next one">
-<img src="/apps/clickwork/bubbles-480.webp" width="480" height="1043" loading="lazy" alt="Clickwork's Bubble Sheet on iPhone: a sheet of bubble wrap with three bubbles popped, and sizes from tiny to air pillows">
+<img src="/apps/tinglet/push-pop-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet's Push Pop on iPhone: a rainbow push-pop with seven bubbles pushed in, and buttons to flip it or get the next one">
+<img src="/apps/tinglet/bubbles-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet's Bubble Sheet on iPhone: a sheet of bubble wrap with three bubbles popped, and sizes from tiny to air pillows">
 <figcaption>Left, a push-pop you can flip and start again. Right, bubble wrap in four sizes, from tiny to air pillows.</figcaption>
 </figure>
 
 **Popping.** The push-pop clicks in with a soft thump, and when you flip it the bubbles click back the other way with a slightly higher note. The bubble wrap has three slightly different pops that it picks between, because real bubble wrap never sounds the same twice and identical clicks start to feel mechanical.
 
 <figure class="phones">
-<img src="/apps/clickwork/slicing-sand-480.webp" width="480" height="1043" loading="lazy" alt="Clickwork's Slicing Sand on iPhone: a block of rainbow-layered sand with two slices cut off and crumbled into a pile of coloured grains">
-<img src="/apps/clickwork/zen-garden-480.webp" width="480" height="1043" loading="lazy" alt="Clickwork's Zen Garden on iPhone: raked lines in pale sand around three stones, with rake, comb and smooth tools">
+<img src="/apps/tinglet/slicing-sand-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet's Slicing Sand on iPhone: a block of rainbow-layered sand with two slices cut off and crumbled into a pile of coloured grains">
+<img src="/apps/tinglet/zen-garden-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet's Zen Garden on iPhone: raked lines in pale sand around three stones, with rake, comb and smooth tools">
 <figcaption>Left, slicing sand: drag down through the end and it crumbles. Right, raking a zen garden.</figcaption>
 </figure>
 
@@ -134,8 +134,8 @@ We make Clickwork, so take this section with that in mind. It wasn't built as a 
 **Control.** This is the part that matters most for sensitive people.
 
 <figure class="phones">
-<img src="/apps/clickwork/settings-480.webp" width="480" height="1004" loading="lazy" alt="Clickwork settings: vibration on or off with a strength slider and a Feel a click button, sound on or off, gentle machines, sound for each machine, and a relaxed mode with no clocks">
-<img src="/apps/clickwork/home-480.webp" width="480" height="1043" loading="lazy" alt="Clickwork's home screen: rooms for Toy Box, Desk, Yard Work, Gadgets, Sand, Ice, Pull and Peel, Kitchen and Game Room">
+<img src="/apps/tinglet/settings-480.webp" width="480" height="1004" loading="lazy" alt="Tinglet settings: vibration on or off with a strength slider and a Feel a click button, sound on or off, gentle machines, sound for each machine, and a relaxed mode with no clocks">
+<img src="/apps/tinglet/home-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet's home screen: Surprise Me, Favorites, Recent and Photo Box, with cards for Toy Box, Soft Sounds, Desk, Yard Work, Gadgets and Ice">
 <figcaption>Left, vibration strength, sound per machine and a no-clocks mode. Right, the rooms.</figcaption>
 </figure>
 
@@ -147,9 +147,9 @@ We make Clickwork, so take this section with that in mind. It wasn't built as a 
 
 ## Fair warning: it's hard to put down
 
-This should be said plainly, because it's true. If you're the kind of person this article describes, Clickwork is hard to stop playing.
+This should be said plainly, because it's true. If you're the kind of person this article describes, Tinglet is hard to stop playing.
 
-I make Clickwork, and my daughter has sensory sensitivity. She loves the sand and the popping, and she's hooked. That's the best review the app could get, and also the reason for this section.
+I make Tinglet, and my daughter has sensory sensitivity. She loves the sand and the popping, and she's hooked. That's the best review the app could get, and also the reason for this section.
 
 There's a reason for that. Each pop is a tiny, guaranteed reward: you press, it answers, exactly as expected, every time. For a nervous system that's been dealing with a world of unpredictable input, that predictability is the appeal, and it's also what makes it habit-forming. A few things help:
 

@@ -2,16 +2,16 @@
 import Base from '../../../layouts/Base.astro';
 import StoreButtons from '../../../components/StoreButtons.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
-import { appById, CLICKWORK_APP_STORE } from '../../../data/catalog';
+import { appById, TINGLET_APP_STORE } from '../../../data/catalog';
 import { appArticles } from '../../../lib/articles';
 
-const app = appById('clickwork');
-const articles = (await appArticles()).filter((a) => a.app === 'clickwork');
+const app = appById('tinglet');
+const articles = (await appArticles()).filter((a) => a.app === 'tinglet');
 
 const SITE = 'https://precisionsolutionstech.com';
-const title = 'Clickwork for iPhone — Tactile Toys You Can Feel, Hear and See';
+const title = 'Tinglet for iPhone — Fidget and ASMR Toys You Can Feel';
 const description =
-  'Clickwork is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. On the App Store, $1.99 once, no ads.';
+  'Tinglet is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. On the App Store, $1.99 once, no ads.';
 
 const rooms: { name: string; intro: string; toys: { name: string; text: string }[] }[] = [
   {
@@ -27,11 +27,22 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     ],
   },
   {
+    name: 'Soft Sounds',
+    intro: 'Tapping, scratching and sand, for ASMR people.',
+    toys: [
+      { name: 'Tapping & Scratching', text: 'Wood, glass, plastic, a ceramic mug, foam and cloth. Tap and scratch with several fingers at once.' },
+      { name: 'Zen Garden', text: 'Drag the rake around the rocks. The feel follows how fast you rake.' },
+      { name: 'Slicing Sand', text: 'A silent cut through packed sand, then the crumble.' },
+    ],
+  },
+  {
     name: 'Desk',
     intro: 'Office supplies, for the pleasure of using them.',
     toys: [
       { name: 'Stapler', text: 'The push, the give, the crunch through the paper.' },
       { name: 'Shredder', text: 'Feed a page in and feel the blades pull it through.' },
+      { name: 'Rubber Band', text: 'Stretch it, feel it fight back, let go. Pull too far and it breaks.' },
+      { name: 'Rubber Stamp', text: 'Ink it and thunk it all over the paperwork.' },
       { name: 'Label Maker', text: 'Turn the letter wheel click by click, squeeze to emboss, cut the strip and stick it on a jar.' },
       { name: 'Paper Toss', text: 'Crumple a page and flick it into the bin. Start bouncing it off two walls in a corner, then one wall, then the open room.' },
       { name: 'Friday Afternoon', text: 'A bit of everything on the desk, mixed together.' },
@@ -56,14 +67,6 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
       { name: 'Safe', text: 'A gym locker, a home safe, an office safe and a bank vault. Turn the dial and feel for the catch. Hints are there if you want them.' },
       { name: 'Switchboard', text: 'Toggles, rockers, push-buttons and one big lever.' },
       { name: 'Key Switches', text: 'Clicky, tactile and linear keyboard keys, side by side, so you can feel the difference.' },
-    ],
-  },
-  {
-    name: 'Sand',
-    intro: 'Slow and quiet.',
-    toys: [
-      { name: 'Zen Garden', text: 'Drag the rake around the rocks. The feel follows how fast you rake.' },
-      { name: 'Slicing Sand', text: 'A silent cut through packed sand, then the crumble.' },
     ],
   },
   {
@@ -92,21 +95,29 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
       { name: 'Fruit Toss', text: 'Fruit flies up, you swipe through it, and the smoothie meter fills until the blender pours you a glass.' },
     ],
   },
+  {
+    name: 'Game Room',
+    intro: 'Heavy balls and good crashes.',
+    toys: [
+      { name: 'Bowling', text: 'Feel the ball roll the whole way down the lane, add some spin, and watch the pins scatter.' },
+      { name: 'Pool', text: 'Break a rack and hear them drop, or play 8-ball or 9-ball against the computer.' },
+    ],
+  },
 ];
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Clickwork',
+    name: 'Tinglet',
     operatingSystem: 'iOS 18.0 or later',
     applicationCategory: 'GameApplication',
     description,
-    url: `${SITE}/apps/clickwork/`,
-    image: `${SITE}/apps/clickwork/icon-256.png`,
+    url: `${SITE}/apps/tinglet/`,
+    image: `${SITE}/apps/tinglet/icon-256.png`,
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
-    offers: { '@type': 'Offer', price: '1.99', priceCurrency: 'USD', url: CLICKWORK_APP_STORE },
-    downloadUrl: CLICKWORK_APP_STORE,
+    offers: { '@type': 'Offer', price: '1.99', priceCurrency: 'USD', url: TINGLET_APP_STORE },
+    downloadUrl: TINGLET_APP_STORE,
   },
   {
     '@context': 'https://schema.org',
@@ -114,39 +125,40 @@ const jsonLd = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
       { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
-      { '@type': 'ListItem', position: 3, name: 'Clickwork', item: `${SITE}/apps/clickwork/` },
+      { '@type': 'ListItem', position: 3, name: 'Tinglet', item: `${SITE}/apps/tinglet/` },
     ],
   },
 ];
 ---
 
-<Base title={title} description={description} path="/apps/clickwork/" active="apps" jsonLd={jsonLd}>
+<Base title={title} description={description} path="/apps/tinglet/" active="apps" jsonLd={jsonLd}>
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/apps/">Apps</a></li>
-        <li>Clickwork</li>
+        <li>Tinglet</li>
       </ol>
     </nav>
 
     <header class="hero-ios">
-      <img src="/apps/clickwork/icon-256.png" alt="Clickwork app icon" width="96" height="96" class="ios-icon" />
+      <img src="/apps/tinglet/icon-256.png" alt="Tinglet app icon" width="96" height="96" class="ios-icon" />
       <div>
-        <h1>Clickwork</h1>
+        <h1>Tinglet</h1>
         <p class="lead">Little machines and toys for your iPhone that you can feel, hear and see. Pop, click, scrape, zip and crack your way through them.</p>
+        <p class="was">Tinglet used to be called Clickwork. Same app, new name.</p>
         <p class="status">
           <span class="pill pill-success">$1.99 once · no ads · no account</span>
         </p>
-        <StoreButtons stores={app.stores} name="Clickwork" />
+        <StoreButtons stores={app.stores} name="Tinglet" />
       </div>
     </header>
 
     <article class="prose">
       <p>
         You know the feeling of a stapler going through a thick stack, or the first bubble on a fresh
-        sheet of bubble wrap, or a zipper running all the way up. Clickwork is a box of those moments.
-        Thirty toys and small machines, each one built to feel right under your thumb.
+        sheet of bubble wrap, or a zipper running all the way up. Tinglet is a box of those moments.
+        Thirty-five toys and small machines, each one built to feel right under your thumb.
       </p>
       <p>
         There’s no story to follow and nothing to win if you don’t want to. Open it on the bus, in a
@@ -166,8 +178,17 @@ const jsonLd = [
         bubble pop and a stapler crunch feel as different as they sound.
       </p>
 
-      <h2 id="rooms">Eight rooms, full of things to touch</h2>
-      <p>The toys live in rooms. Wander between them, or keep going back to the one you like.</p>
+      <h2 id="rooms">Nine rooms, full of things to touch</h2>
+      <p>
+        The toys live in rooms. Wander between them, heart the ones you love so they’re easy to find
+        again, or tap Surprise Me and take what you get.
+      </p>
+
+      <div class="shots">
+        <img src="/apps/tinglet/home-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet’s home screen on iPhone: Surprise Me, Favorites, Recent and Photo Box, with colorful cards for the rooms below" />
+        <img src="/apps/tinglet/tapping-480.webp" width="480" height="1043" loading="lazy" alt="Tapping and Scratching in Tinglet: a wood block, glass jar, plastic case, mug, foam and cloth" />
+        <img src="/apps/tinglet/stamp-480.webp" width="480" height="1043" loading="lazy" alt="Rubber Stamp in Tinglet: a request form covered in stamps, with four ink pads below" />
+      </div>
 
       {rooms.map((room) => (
         <section class="room">
@@ -183,7 +204,7 @@ const jsonLd = [
 
       <h2 id="comfort">Gentle when you need it</h2>
       <p>
-        Clickwork is made for winding down, so you can make it as quiet or as calm as you like.
+        Tinglet is made for winding down, so you can make it as quiet or as calm as you like.
       </p>
       <ul>
         <li>Turn sound off altogether, or just for the toys you’d rather not hear</li>
@@ -195,10 +216,10 @@ const jsonLd = [
 
       <h2 id="private">Everything stays on your phone</h2>
       <p>
-        Clickwork never connects to the internet. No account, no ads, no tracking. Photos from the
+        Tinglet never connects to the internet. No account, no ads, no tracking. Photos from the
         Film Camera and tapes from the Tape Recorder are kept inside the app, and the Photo Box can be
         locked with Face ID. A photo only reaches your Photos library when you tap Save to Photos or
-        share it. Read the <a href="/legal/privacy/clickwork-ios/">privacy policy</a>.
+        share it. Read the <a href="/legal/privacy/tinglet-ios/">privacy policy</a>.
       </p>
 
       <h2 id="requirements">Requirements</h2>
@@ -212,12 +233,12 @@ const jsonLd = [
         subscription, no in-app purchases to unlock things, no ads.
       </p>
 
-      <p class="get"><StoreButtons stores={app.stores} name="Clickwork" /></p>
+      <p class="get"><StoreButtons stores={app.stores} name="Tinglet" /></p>
 
       <p>
-        <a href="/ios-apps/clickwork/support/">Support</a>
+        <a href="/ios-apps/tinglet/support/">Support</a>
         ·
-        <a href="/legal/privacy/clickwork-ios/">Privacy Policy</a>
+        <a href="/legal/privacy/tinglet-ios/">Privacy Policy</a>
       </p>
 
       {articles.length > 0 && (
@@ -235,8 +256,11 @@ const jsonLd = [
   .hero-ios h1 { margin: 0 0 6px; }
   .hero-ios .lead { margin: 0 0 10px; }
   .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .hero-ios .was { margin: 0 0 10px; opacity: 0.75; font-size: 0.95em; }
   .ios-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18); flex-shrink: 0; }
   .get { margin: 28px 0 !important; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 28px; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; margin: 0; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14); }
   .room h3 { margin-bottom: 2px; }
   .room-intro { margin-top: 0; opacity: 0.8; }
   .cw-articles { margin-top: 56px; }
