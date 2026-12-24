@@ -13,7 +13,7 @@ image:
   height: 900
 ogImage: "/og/asmr-sensory-sensitivity-phone-haptics.jpg"
 app: "tinglet"
-appNote: "35 tactile toys for iPhone, including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. $1.99 once."
+appNote: "35 tactile toys for iPhone, including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. Free on iPhone, with one unlock for every toy."
 related: ["is-asmr-real"]
 faq:
   - q: "Is ASMR real?"

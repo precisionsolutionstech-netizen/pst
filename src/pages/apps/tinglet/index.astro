@@ -11,7 +11,7 @@ const articles = (await appArticles()).filter((a) => a.app === 'tinglet');
 const SITE = 'https://precisionsolutionstech.com';
 const title = 'Tinglet for iPhone — Fidget and ASMR Toys You Can Feel';
 const description =
-  'Tinglet is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. On the App Store, $1.99 once, no ads.';
+  'Tinglet is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. Free on the App Store, no ads.';
 
 const rooms: { name: string; intro: string; toys: { name: string; text: string }[] }[] = [
   {
@@ -116,7 +116,7 @@ const jsonLd = [
     url: `${SITE}/apps/tinglet/`,
     image: `${SITE}/apps/tinglet/icon-256.png`,
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
-    offers: { '@type': 'Offer', price: '1.99', priceCurrency: 'USD', url: TINGLET_APP_STORE },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: TINGLET_APP_STORE },
     downloadUrl: TINGLET_APP_STORE,
   },
   {
@@ -148,7 +148,7 @@ const jsonLd = [
         <p class="lead">Little machines and toys for your iPhone that you can feel, hear and see. Pop, click, scrape, zip and crack your way through them.</p>
         <p class="was">Tinglet used to be called Clickwork. Same app, new name.</p>
         <p class="status">
-          <span class="pill pill-success">$1.99 once · no ads · no account</span>
+          <span class="pill pill-success">Free · 10 toys free for good · no ads · no account</span>
         </p>
         <StoreButtons stores={app.stores} name="Tinglet" />
       </div>
@@ -216,7 +216,8 @@ const jsonLd = [
 
       <h2 id="private">Everything stays on your phone</h2>
       <p>
-        Tinglet never connects to the internet. No account, no ads, no tracking. Photos from the
+        No account, no ads, no tracking. Tinglet works offline, and only talks to the App Store, to check or
+        make a purchase. Photos from the
         Film Camera and tapes from the Tape Recorder are kept inside the app, and the Photo Box can be
         locked with Face ID. A photo only reaches your Photos library when you tap Save to Photos or
         share it. Read the <a href="/legal/privacy/tinglet-ios/">privacy policy</a>.
@@ -229,8 +230,17 @@ const jsonLd = [
 
       <h2 id="pricing">Pricing</h2>
       <p>
-        $1.99, paid once on the App Store. Every room and every toy is included. No
-        subscription, no in-app purchases to unlock things, no ads.
+        Tinglet is free to download, and ten toys are free for good: Bubble Sheet, Push Pop, Zen
+        Garden, Tapping &amp; Scratching, Key Switches, Xylophone, Stapler, Zipper, Frosty Windshield
+        and Coin Flip.
+      </p>
+      <p>
+        You can try every other toy for a minute a day. If you want them all, one payment unlocks
+        every toy, including the ones we add later. The app shows the price before you buy. No
+        subscription, no ads.
+      </p>
+      <p>
+        Bought Tinglet or Clickwork for iPhone before it was free? Every toy is already yours.
       </p>
 
       <p class="get"><StoreButtons stores={app.stores} name="Tinglet" /></p>

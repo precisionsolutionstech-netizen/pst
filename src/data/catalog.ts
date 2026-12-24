@@ -5,7 +5,7 @@
  * Mac facts (price, links, requirements) come from apps.json so they are only written once.
  * Phone facts were checked against the App Store and Google Play on 2026-12-02 (prices against
  * App Store Connect: TrailSift unlock $12.99, Twinkeep for iPhone unlock $9.99).
- * Tinglet checked against the App Store on 2026-12-22: $1.99, iOS 18+.
+ * Tinglet checked against the App Store on 2026-12-23: free to download with one unlock, iOS 18+.
  */
 import macApps from './apps.json';
 
@@ -206,7 +206,7 @@ export const catalog: CatalogApp[] = [
       'Bubble wrap, a stapler, a shredder, a frosty windshield and a safe to crack by feel. Thirty-five little toys that click, sound and move under your thumb.',
     platforms: ['iPhone'],
     requires: 'iPhone with iOS 18+',
-    price: '$1.99 once · no ads',
+    price: 'Free · one unlock for every toy',
     stores: [{ kind: 'app-store', url: TINGLET_APP_STORE }],
     shot: {
       src: '/apps/tinglet/bubbles-480.webp',
