@@ -203,7 +203,7 @@ export const catalog: CatalogApp[] = [
     icon: '/apps/tinglet/icon-256.png',
     does: 'Satisfying tactile toys for iPhone',
     summary:
-      'Bubble wrap, a stapler, a shredder, a frosty windshield and a safe to crack by feel. Thirty-five little toys that click, sound and move under your thumb.',
+      'Bubble wrap, a stapler, a shredder, a frosty windshield and a safe to crack by feel. More than thirty little toys that click, sound and move under your thumb.',
     platforms: ['iPhone'],
     requires: 'iPhone with iOS 18+',
     price: 'Free · one unlock for every toy',

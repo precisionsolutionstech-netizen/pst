@@ -22,7 +22,7 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
       { name: 'Push Pop', text: 'Press the domes through, flip the sheet, press them back. The sheets never run out.' },
       { name: "Newton's Cradle", text: 'Lift a ball, let go, and feel each knock travel down the line.' },
       { name: 'Wind Chimes', text: 'Brush the tubes and let them ring into each other.' },
-      { name: 'Xylophone', text: 'Wooden bars and a mallet. Play a tune or just hit the low one again.' },
+      { name: 'Xylophone', text: 'Wooden bars and a mallet. Learn a song one glowing bar at a time, or just hit the low one again.' },
       { name: 'Coin Flip', text: 'Flick a coin into the air and watch it spin down. Heads or tails.' },
     ],
   },
@@ -33,6 +33,7 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
       { name: 'Tapping & Scratching', text: 'Wood, glass, plastic, a ceramic mug, foam and cloth. Tap and scratch with several fingers at once.' },
       { name: 'Zen Garden', text: 'Drag the rake around the rocks. The feel follows how fast you rake.' },
       { name: 'Slicing Sand', text: 'A silent cut through packed sand, then the crumble.' },
+      { name: 'Scratch Cards', text: 'Scratch away the foil and find the picture underneath. No prizes, just the scratching.' },
     ],
   },
   {
@@ -40,12 +41,19 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     intro: 'Office supplies, for the pleasure of using them.',
     toys: [
       { name: 'Stapler', text: 'The push, the give, the crunch through the paper.' },
-      { name: 'Shredder', text: 'Feed a page in and feel the blades pull it through.' },
-      { name: 'Rubber Band', text: 'Stretch it, feel it fight back, let go. Pull too far and it breaks.' },
+      { name: 'Shredder', text: 'An endless pile of mail to feed in, cut to strips, confetti or dust.' },
+      { name: 'Rubber Band', text: 'Stretch it, feel it fight back, let go. Pull too far and it breaks. Or strum the Band Guitar: six bands over a shoebox, with pegs to tune them.' },
       { name: 'Rubber Stamp', text: 'Ink it and thunk it all over the paperwork.' },
-      { name: 'Label Maker', text: 'Turn the letter wheel click by click, squeeze to emboss, cut the strip and stick it on a jar.' },
       { name: 'Paper Toss', text: 'Crumple a page and flick it into the bin. Start bouncing it off two walls in a corner, then one wall, then the open room.' },
-      { name: 'Friday Afternoon', text: 'A bit of everything on the desk, mixed together.' },
+    ],
+  },
+  {
+    name: 'Garage',
+    intro: 'Tools and an engine, without the oil stains.',
+    toys: [
+      { name: 'Tape Measure', text: 'Pull it out, lock it, then let it zip home.' },
+      { name: 'Ratchet', text: 'Tight one way, click-click-click the other.' },
+      { name: 'Engine', text: 'Start it up and rev it. The sound follows the pedal.' },
     ],
   },
   {
@@ -75,6 +83,7 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     toys: [
       { name: 'Frosty Windshield', text: 'Scrape the frost off a car window on a winter morning.' },
       { name: 'Frozen Lakes', text: 'Crack the ice on a puddle, then a pond, a lake and a huge lake, and listen to the long cracks run off into the distance.' },
+      { name: 'Downhill', text: 'Ski down through the trees on a gentle or steep slope, and see how far you get.' },
     ],
   },
   {
@@ -101,6 +110,7 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     toys: [
       { name: 'Bowling', text: 'Feel the ball roll the whole way down the lane, add some spin, and watch the pins scatter.' },
       { name: 'Pool', text: 'Break a rack and hear them drop, or play 8-ball or 9-ball against the computer.' },
+      { name: 'Batting Cage', text: 'Wait for the pitch, then crack it over the fence with a wood or metal bat.' },
     ],
   },
 ];
@@ -158,7 +168,7 @@ const jsonLd = [
       <p>
         You know the feeling of a stapler going through a thick stack, or the first bubble on a fresh
         sheet of bubble wrap, or a zipper running all the way up. Tinglet is a box of those moments.
-        Thirty-five toys and small machines, each one built to feel right under your thumb.
+        More than thirty toys and small machines, each one built to feel right under your thumb.
       </p>
       <p>
         There’s no story to follow and nothing to win if you don’t want to. Open it on the bus, in a
@@ -178,7 +188,7 @@ const jsonLd = [
         bubble pop and a stapler crunch feel as different as they sound.
       </p>
 
-      <h2 id="rooms">Nine rooms, full of things to touch</h2>
+      <h2 id="rooms">Ten rooms, full of things to touch</h2>
       <p>
         The toys live in rooms. Wander between them, heart the ones you love so they’re easy to find
         again, or tap Surprise Me and take what you get.
@@ -188,6 +198,9 @@ const jsonLd = [
         <img src="/apps/tinglet/home-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet’s home screen on iPhone: Surprise Me, Favorites, Recent and Photo Box, with colorful cards for the rooms below" />
         <img src="/apps/tinglet/tapping-480.webp" width="480" height="1043" loading="lazy" alt="Tapping and Scratching in Tinglet: a wood block, glass jar, plastic case, mug, foam and cloth" />
         <img src="/apps/tinglet/stamp-480.webp" width="480" height="1043" loading="lazy" alt="Rubber Stamp in Tinglet: a request form covered in stamps, with four ink pads below" />
+        <img src="/apps/tinglet/batting-480.webp" width="480" height="1043" loading="lazy" alt="Batting Cage in Tinglet: a batter at the plate at dusk as the ball flies off toward the lights" />
+        <img src="/apps/tinglet/downhill-480.webp" width="480" height="1043" loading="lazy" alt="Downhill in Tinglet: a skier in red carving through snow between pine trees" />
+        <img src="/apps/tinglet/engine-480.webp" width="480" height="1043" loading="lazy" alt="Engine in Tinglet’s Garage: a rev counter, a red stop button and a gas pedal" />
       </div>
 
       {rooms.map((room) => (
