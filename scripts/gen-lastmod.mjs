@@ -85,6 +85,7 @@ set('/legal/privacy/passport-photo-coach-ios/', dateOf(`${PAGES}/legal/privacy/p
 set('/apps/tinglet/', dateOf(`${PAGES}/apps/tinglet/index.astro`));
 set('/ios-apps/tinglet/support/', dateOf(`${PAGES}/ios-apps/tinglet/support/index.astro`));
 set('/legal/privacy/tinglet-ios/', dateOf(`${PAGES}/legal/privacy/tinglet-ios/index.astro`));
+set('/legal/privacy/tinglet-android/', dateOf(`${PAGES}/legal/privacy/tinglet-android/index.astro`));
 set('/apps/gametock/', dateOf(`${PAGES}/apps/gametock/index.astro`));
 set('/ios-apps/gametock/support/', dateOf(`${PAGES}/ios-apps/gametock/support/index.astro`));
 set('/legal/privacy/gametock-ios/', dateOf(`${PAGES}/legal/privacy/gametock-ios/index.astro`));

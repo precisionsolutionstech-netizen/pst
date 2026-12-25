@@ -61,6 +61,7 @@ const macShot = (slug: string, alt: string) => ({
 export const FLIPSIDE_APP_STORE = 'https://apps.apple.com/us/app/flipside-back-camera-selfies/id6824331658';
 export const FLIPSIDE_PLAY = 'https://play.google.com/store/apps/details?id=app.flipside.android';
 export const TRAILSIFT_PLAY = 'https://play.google.com/store/apps/details?id=app.trailsift.android';
+export const TINGLET_PLAY = 'https://play.google.com/store/apps/details?id=app.clickwork.android';
 export const BADGER_PLAY = 'https://play.google.com/store/apps/details?id=app.badger.android';
 export const TRAILSIFT_APP_STORE = 'https://apps.apple.com/us/app/trailsift/id6822570363';
 export const TWINKEEP_IOS_APP_STORE = 'https://apps.apple.com/us/app/twinkeep-duplicate-cleaner/id6821700924';
@@ -201,13 +202,16 @@ export const catalog: CatalogApp[] = [
     name: 'Tinglet',
     href: '/apps/tinglet/',
     icon: '/apps/tinglet/icon-256.png',
-    does: 'Satisfying tactile toys for iPhone',
+    does: 'Satisfying tactile toys for iPhone and Android',
     summary:
-      'Bubble wrap, a stapler, a shredder, a frosty windshield and a safe to crack by feel. More than thirty little toys that click, sound and move under your thumb.',
-    platforms: ['iPhone'],
-    requires: 'iPhone with iOS 18+',
-    price: 'Free · one unlock for every toy',
-    stores: [{ kind: 'app-store', url: TINGLET_APP_STORE }],
+      'Bubble wrap, a stapler, a shredder, a frosty windshield and a safe to crack by feel. A box of little toys that click, sound and move under your thumb.',
+    platforms: ['iPhone', 'Android'],
+    requires: 'iPhone with iOS 18+, or Android 12+',
+    price: 'iPhone: free, one unlock for every toy · Android: $1.99 once',
+    stores: [
+      { kind: 'app-store', url: TINGLET_APP_STORE },
+      { kind: 'google-play', url: TINGLET_PLAY },
+    ],
     shot: {
       src: '/apps/tinglet/bubbles-480.webp',
       srcset: '/apps/tinglet/bubbles-480.webp 480w, /apps/tinglet/bubbles-960.webp 960w',

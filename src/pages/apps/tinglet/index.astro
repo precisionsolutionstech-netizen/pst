@@ -2,18 +2,18 @@
 import Base from '../../../layouts/Base.astro';
 import StoreButtons from '../../../components/StoreButtons.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
-import { appById, TINGLET_APP_STORE } from '../../../data/catalog';
+import { appById, TINGLET_APP_STORE, TINGLET_PLAY } from '../../../data/catalog';
 import { appArticles } from '../../../lib/articles';
 
 const app = appById('tinglet');
 const articles = (await appArticles()).filter((a) => a.app === 'tinglet');
 
 const SITE = 'https://precisionsolutionstech.com';
-const title = 'Tinglet for iPhone — Fidget and ASMR Toys You Can Feel';
+const title = 'Tinglet for iPhone & Android: Fidget and ASMR Toys You Can Feel';
 const description =
-  'Tinglet is a box of little machines for your iPhone: pop bubble wrap, staple paper, shred it, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves at once. Free on the App Store, no ads.';
+  'Tinglet is a box of little machines for iPhone and Android: pop bubble wrap, shred paper, scrape a frosty windshield, crack a safe by feel. Every touch clicks, sounds and moves. No ads.';
 
-const rooms: { name: string; intro: string; toys: { name: string; text: string }[] }[] = [
+const rooms: { name: string; intro: string; toys: { name: string; text: string; iphoneOnly?: boolean }[] }[] = [
   {
     name: 'Toy Box',
     intro: 'The things you pick up without thinking.',
@@ -22,7 +22,7 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
       { name: 'Push Pop', text: 'Press the domes through, flip the sheet, press them back. The sheets never run out.' },
       { name: "Newton's Cradle", text: 'Lift a ball, let go, and feel each knock travel down the line.' },
       { name: 'Wind Chimes', text: 'Brush the tubes and let them ring into each other.' },
-      { name: 'Xylophone', text: 'Wooden bars and a mallet. Learn a song one glowing bar at a time, or just hit the low one again.' },
+      { name: 'Xylophone', text: 'Wooden bars and a mallet. Hit the low one again and again or, on iPhone, learn a song one glowing bar at a time.' },
       { name: 'Coin Flip', text: 'Flick a coin into the air and watch it spin down. Heads or tails.' },
     ],
   },
@@ -30,10 +30,10 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     name: 'Soft Sounds',
     intro: 'Tapping, scratching and sand, for ASMR people.',
     toys: [
-      { name: 'Tapping & Scratching', text: 'Wood, glass, plastic, a ceramic mug, foam and cloth. Tap and scratch with several fingers at once.' },
+      { name: 'Tapping & Scratching', text: 'Wood, glass, plastic, a ceramic mug, foam and cloth. Tap and scratch with several fingers at once.', iphoneOnly: true },
       { name: 'Zen Garden', text: 'Drag the rake around the rocks. The feel follows how fast you rake.' },
       { name: 'Slicing Sand', text: 'A silent cut through packed sand, then the crumble.' },
-      { name: 'Scratch Cards', text: 'Scratch away the foil and find the picture underneath. No prizes, just the scratching.' },
+      { name: 'Scratch Cards', text: 'Scratch away the foil and find the picture underneath. No prizes, just the scratching.', iphoneOnly: true },
     ],
   },
   {
@@ -41,9 +41,9 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     intro: 'Office supplies, for the pleasure of using them.',
     toys: [
       { name: 'Stapler', text: 'The push, the give, the crunch through the paper.' },
-      { name: 'Shredder', text: 'An endless pile of mail to feed in, cut to strips, confetti or dust.' },
-      { name: 'Rubber Band', text: 'Stretch it, feel it fight back, let go. Pull too far and it breaks. Or strum the Band Guitar: six bands over a shoebox, with pegs to tune them.' },
-      { name: 'Rubber Stamp', text: 'Ink it and thunk it all over the paperwork.' },
+      { name: 'Shredder', text: 'Feed in a page and watch it go. On iPhone there’s an endless pile of mail, cut to strips, confetti or dust.' },
+      { name: 'Rubber Band', text: 'Stretch it, feel it fight back, let go. Pull too far and it breaks. Or strum the Band Guitar: six bands over a shoebox, with pegs to tune them.', iphoneOnly: true },
+      { name: 'Rubber Stamp', text: 'Ink it and thunk it all over the paperwork.', iphoneOnly: true },
       { name: 'Paper Toss', text: 'Crumple a page and flick it into the bin. Start bouncing it off two walls in a corner, then one wall, then the open room.' },
     ],
   },
@@ -51,9 +51,9 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     name: 'Garage',
     intro: 'Tools and an engine, without the oil stains.',
     toys: [
-      { name: 'Tape Measure', text: 'Pull it out, lock it, then let it zip home.' },
-      { name: 'Ratchet', text: 'Tight one way, click-click-click the other.' },
-      { name: 'Engine', text: 'Start it up and rev it. The sound follows the pedal.' },
+      { name: 'Tape Measure', text: 'Pull it out, lock it, then let it zip home.', iphoneOnly: true },
+      { name: 'Ratchet', text: 'Tight one way, click-click-click the other.', iphoneOnly: true },
+      { name: 'Engine', text: 'Start it up and rev it. The sound follows the pedal.', iphoneOnly: true },
     ],
   },
   {
@@ -71,7 +71,7 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     intro: 'Machines with buttons, dials and moving parts.',
     toys: [
       { name: 'Tape Recorder', text: 'Record your own voice onto a cassette and play it back. Keep a shelf of tapes, snap the tabs out so a tape can’t be recorded over, wind a pulled tape back in with a pencil, and copy from one deck to the other.' },
-      { name: 'Film Camera', text: 'Takes real photos through your iPhone’s camera. Wind the lever, take the shot, shake an instant print to develop it.' },
+      { name: 'Film Camera', text: 'Takes real photos through your phone’s camera. Wind the lever, take the shot, shake an instant print to develop it.' },
       { name: 'Safe', text: 'A gym locker, a home safe, an office safe and a bank vault. Turn the dial and feel for the catch. Hints are there if you want them.' },
       { name: 'Switchboard', text: 'Toggles, rockers, push-buttons and one big lever.' },
       { name: 'Key Switches', text: 'Clicky, tactile and linear keyboard keys, side by side, so you can feel the difference.' },
@@ -83,7 +83,7 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     toys: [
       { name: 'Frosty Windshield', text: 'Scrape the frost off a car window on a winter morning.' },
       { name: 'Frozen Lakes', text: 'Crack the ice on a puddle, then a pond, a lake and a huge lake, and listen to the long cracks run off into the distance.' },
-      { name: 'Downhill', text: 'Ski down through the trees on a gentle or steep slope, and see how far you get.' },
+      { name: 'Downhill', text: 'Ski down through the trees on a gentle or steep slope, and see how far you get.', iphoneOnly: true },
     ],
   },
   {
@@ -108,9 +108,9 @@ const rooms: { name: string; intro: string; toys: { name: string; text: string }
     name: 'Game Room',
     intro: 'Heavy balls and good crashes.',
     toys: [
-      { name: 'Bowling', text: 'Feel the ball roll the whole way down the lane, add some spin, and watch the pins scatter.' },
-      { name: 'Pool', text: 'Break a rack and hear them drop, or play 8-ball or 9-ball against the computer.' },
-      { name: 'Batting Cage', text: 'Wait for the pitch, then crack it over the fence with a wood or metal bat.' },
+      { name: 'Bowling', text: 'Feel the ball roll the whole way down the lane, add some spin, and watch the pins scatter.', iphoneOnly: true },
+      { name: 'Pool', text: 'Break a rack and hear them drop, or play 8-ball or 9-ball against the computer.', iphoneOnly: true },
+      { name: 'Batting Cage', text: 'Wait for the pitch, then crack it over the fence with a wood or metal bat.', iphoneOnly: true },
     ],
   },
 ];
@@ -120,14 +120,17 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'Tinglet',
-    operatingSystem: 'iOS 18.0 or later',
+    operatingSystem: 'iOS 18.0 or later, Android 12 or later',
     applicationCategory: 'GameApplication',
     description,
     url: `${SITE}/apps/tinglet/`,
     image: `${SITE}/apps/tinglet/icon-256.png`,
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: TINGLET_APP_STORE },
-    downloadUrl: TINGLET_APP_STORE,
+    offers: [
+      { '@type': 'Offer', name: 'iPhone (App Store)', price: '0', priceCurrency: 'USD', url: TINGLET_APP_STORE },
+      { '@type': 'Offer', name: 'Android (Google Play)', price: '1.99', priceCurrency: 'USD', url: TINGLET_PLAY },
+    ],
+    downloadUrl: [TINGLET_APP_STORE, TINGLET_PLAY],
   },
   {
     '@context': 'https://schema.org',
@@ -155,12 +158,13 @@ const jsonLd = [
       <img src="/apps/tinglet/icon-256.png" alt="Tinglet app icon" width="96" height="96" class="ios-icon" />
       <div>
         <h1>Tinglet</h1>
-        <p class="lead">Little machines and toys for your iPhone that you can feel, hear and see. Pop, click, scrape, zip and crack your way through them.</p>
+        <p class="lead">Little machines and toys for your iPhone or Android phone that you can feel, hear and see. Pop, click, scrape, zip and crack your way through them.</p>
         <p class="was">Tinglet used to be called Clickwork. Same app, new name.</p>
         <p class="status">
-          <span class="pill pill-success">Free · 10 toys free for good · no ads · no account</span>
+          <span class="pill pill-success">No ads · no account · works offline</span>
         </p>
         <StoreButtons stores={app.stores} name="Tinglet" />
+        <p class="req">iPhone: free, with 10 toys free for good. Android: $1.99 once, every toy included.</p>
       </div>
     </header>
 
@@ -168,7 +172,7 @@ const jsonLd = [
       <p>
         You know the feeling of a stapler going through a thick stack, or the first bubble on a fresh
         sheet of bubble wrap, or a zipper running all the way up. Tinglet is a box of those moments.
-        More than thirty toys and small machines, each one built to feel right under your thumb.
+        Dozens of toys and small machines, each one built to feel right under your thumb.
       </p>
       <p>
         There’s no story to follow and nothing to win if you don’t want to. Open it on the bus, in a
@@ -179,19 +183,21 @@ const jsonLd = [
       <h2 id="feel">Every touch clicks, sounds and moves at once</h2>
       <p>
         Each toy fills the screen at about the size it would be in your hand. When you press a button
-        it goes down the moment you touch it, with a clack and a sharp tap from the iPhone’s haptic
-        engine, and comes back up with a softer click when you let go. A safe dial has detents you can
+        it goes down the moment you touch it, with a clack and a sharp tap from the phone’s vibration
+        motor, and comes back up with a softer click when you let go. A safe dial has detents you can
         count with your thumb. A zipper ticks on every tooth. Nothing is silent and nothing is fake-slow.
       </p>
       <p>
         The sounds are real recordings, and the vibrations are tuned by hand for each toy, so a
-        bubble pop and a stapler crunch feel as different as they sound.
+        bubble pop and a stapler crunch feel as different as they sound. On Android, how crisp it feels
+        depends on the phone: some motors can do sharp little clicks, others give a short buzz.
       </p>
 
-      <h2 id="rooms">Ten rooms, full of things to touch</h2>
+      <h2 id="rooms">Rooms full of things to touch</h2>
       <p>
-        The toys live in rooms. Wander between them, heart the ones you love so they’re easy to find
-        again, or tap Surprise Me and take what you get.
+        The toys live in rooms. Wander between them, or keep going back to the one you like. On iPhone you
+        can heart your favorites so they’re easy to find again. The iPhone version is ahead for now, so the
+        toys that aren’t on Android yet are marked. The pictures are from an iPhone.
       </p>
 
       <div class="shots">
@@ -209,7 +215,7 @@ const jsonLd = [
           <p class="room-intro">{room.intro}</p>
           <ul>
             {room.toys.map((t) => (
-              <li><strong>{t.name}.</strong> {t.text}</li>
+              <li><strong>{t.name}.</strong> {t.text}{t.iphoneOnly && <span class="only">iPhone only for now</span>}</li>
             ))}
           </ul>
         </section>
@@ -224,24 +230,28 @@ const jsonLd = [
         <li>Turn vibration down with a strength slider, or off</li>
         <li>Relaxed mode takes the clocks away</li>
         <li>Step buttons turn dials one click at a time, for one-handed play or Switch Control</li>
-        <li>Turn on Reduce Motion in iOS and the springy dials and swinging doors settle down</li>
+        <li>On iPhone, turn on Reduce Motion and the springy dials and swinging doors settle down</li>
       </ul>
 
       <h2 id="private">Everything stays on your phone</h2>
       <p>
-        No account, no ads, no tracking. Tinglet works offline, and only talks to the App Store, to check or
-        make a purchase. Photos from the
+        No account, no ads, no tracking. Tinglet works offline. The iPhone version only talks to the App
+        Store, to check or make a purchase, and the Android version has no internet permission at all. Photos from the
         Film Camera and tapes from the Tape Recorder are kept inside the app, and the Photo Box can be
-        locked with Face ID. A photo only reaches your Photos library when you tap Save to Photos or
-        share it. Read the <a href="/legal/privacy/tinglet-ios/">privacy policy</a>.
+        locked with Face ID, or your fingerprint, face or screen lock on Android. A photo only leaves it when
+        you save or share it. Read the privacy policy for
+        <a href="/legal/privacy/tinglet-ios/">iPhone</a> or
+        <a href="/legal/privacy/tinglet-android/">Android</a>.
       </p>
 
       <h2 id="requirements">Requirements</h2>
       <ul>
         <li>iPhone with iOS 18 or later</li>
+        <li>Or a phone with Android 12 or later</li>
       </ul>
 
       <h2 id="pricing">Pricing</h2>
+      <h3>On iPhone</h3>
       <p>
         Tinglet is free to download, and ten toys are free for good: Bubble Sheet, Push Pop, Zen
         Garden, Tapping &amp; Scratching, Key Switches, Xylophone, Stapler, Zipper, Frosty Windshield
@@ -255,13 +265,21 @@ const jsonLd = [
       <p>
         Bought Tinglet or Clickwork for iPhone before it was free? Every toy is already yours.
       </p>
+      <h3>On Android</h3>
+      <p>
+        Tinglet costs $1.99 once on Google Play, or about that in your currency, and every toy in it is
+        included. Nothing is locked and there’s nothing else to buy.
+      </p>
+      <p>The two are separate purchases, because each store keeps its own.</p>
 
       <p class="get"><StoreButtons stores={app.stores} name="Tinglet" /></p>
 
       <p>
         <a href="/ios-apps/tinglet/support/">Support</a>
         ·
-        <a href="/legal/privacy/tinglet-ios/">Privacy Policy</a>
+        <a href="/legal/privacy/tinglet-ios/">Privacy (iPhone)</a>
+        ·
+        <a href="/legal/privacy/tinglet-android/">Privacy (Android)</a>
       </p>
 
       {articles.length > 0 && (
@@ -280,6 +298,8 @@ const jsonLd = [
   .hero-ios .lead { margin: 0 0 10px; }
   .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
   .hero-ios .was { margin: 0 0 10px; opacity: 0.75; font-size: 0.95em; }
+  .hero-ios .req { margin: 10px 0 0; font-size: 0.93em; opacity: 0.8; }
+  .only { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #e8eefc; color: #1e3a8a; font-size: 0.78em; font-weight: 600; white-space: nowrap; }
   .ios-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18); flex-shrink: 0; }
   .get { margin: 28px 0 !important; }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 28px; }

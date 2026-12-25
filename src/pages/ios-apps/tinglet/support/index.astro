@@ -4,7 +4,7 @@ import Base from '../../../../layouts/Base.astro';
 const SITE = 'https://precisionsolutionstech.com';
 const title = 'Tinglet Support | Precision Solutions Tech';
 const description =
-  'Support for Tinglet on iPhone: turning sound and vibration up or down, the silent switch, Reduce Motion, where your photos and tapes are kept and how to delete them, the Face ID lock, restoring your purchase, and how to reach us.';
+  'Support for Tinglet on iPhone and Android: sound and vibration, silent mode, where your photos and tapes are kept and how to delete them, the Photo Box lock, your purchase, and how to reach us.';
 
 const jsonLd = [
   {
@@ -32,20 +32,21 @@ const jsonLd = [
 
     <article class="prose">
       <h1>Tinglet Support</h1>
-      <p>Tinglet used to be called Clickwork. If you bought it when it was a paid app, under either name, every toy is already yours.</p>
+      <p>Tinglet used to be called Clickwork. If you bought the iPhone app when it was a paid app, under either name, every toy is already yours. On Android it’s a paid app and every toy is included.</p>
       <p class="lead">
         Something not working, or a toy that doesn’t feel right? Email
         <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
-        and tell us your iPhone model, iOS version, which toy it was, and what happened. We read every
+        and tell us your phone model, its iOS or Android version, which toy it was, and what happened. We read every
         message.
       </p>
 
       <h2 id="requirements">Requirements</h2>
       <ul>
         <li>iPhone with iOS 18 or later</li>
+        <li>Or a phone with Android 12 or later</li>
       </ul>
 
-      <h2 id="unlock">Free toys and the unlock</h2>
+      <h2 id="unlock">Free toys and the unlock (iPhone)</h2>
       <h3>What’s free?</h3>
       <p>
         Ten toys are free for good, with no limits. The toys with a small lock can be tried for a
@@ -59,6 +60,32 @@ const jsonLd = [
         Clickwork bought when it was a paid app. If you still see locks, email us and we’ll sort it out.
       </p>
 
+      <h2 id="android">On Android</h2>
+      <h3>Why doesn’t my Android version have every toy on the website?</h3>
+      <p>
+        The iPhone version is ahead for now. Toys that aren’t on Android yet are marked on the
+        <a href="/apps/tinglet/#rooms">Tinglet page</a>. Updates on Google Play are free.
+      </p>
+      <h3>Does buying it on one phone cover the other?</h3>
+      <p>
+        No. Google Play and the App Store keep separate purchases, and neither can see the other’s.
+      </p>
+      <h3>The vibration feels weak or buzzy.</h3>
+      <p>
+        Vibration motors vary a lot between Android phones. Tinglet uses the best feel your phone can
+        make, and its settings say what your motor can do. Try the <strong>Strength</strong> slider, and
+        check that touch vibration is on in your phone’s own settings.
+      </p>
+      <h3>I can’t hear anything.</h3>
+      <p>
+        Tinglet plays through the media volume, so turn that up, not the ringer.
+      </p>
+      <h3>Can I lock the Photo Box?</h3>
+      <p>
+        Yes, with your fingerprint, face or screen lock. It’s under <strong>Privacy</strong> in Tinglet’s
+        settings.
+      </p>
+
       <h2 id="settings">Where the settings are</h2>
       <p>
         Tap the gear at the top of the home screen. Everything below is in there unless it says
@@ -66,7 +93,7 @@ const jsonLd = [
       </p>
 
       <h2 id="sound">Sound</h2>
-      <h3>Why does it make sound when my silent switch is on?</h3>
+      <h3>Why does it make sound when my iPhone’s silent switch is on?</h3>
       <p>
         The sounds are half of each toy, so Tinglet plays them even when the silent switch (or the
         Action button’s Silent mode) is on. To keep it quiet, turn off <strong>Sound</strong> in
@@ -164,8 +191,10 @@ const jsonLd = [
 
       <h2 id="privacy">Privacy</h2>
       <p>
-        Tinglet has no account and no ads, and collects nothing. It works offline, and only talks to the
-        App Store, to check or make a purchase. See the <a href="/legal/privacy/tinglet-ios/">privacy policy</a>.
+        Tinglet has no account and no ads, and collects nothing. It works offline. The iPhone version only
+        talks to the App Store, to check or make a purchase, and the Android version has no internet
+        permission. See the privacy policy for <a href="/legal/privacy/tinglet-ios/">iPhone</a> or
+        <a href="/legal/privacy/tinglet-android/">Android</a>.
       </p>
 
       <h2 id="contact">Contact</h2>
@@ -175,7 +204,9 @@ const jsonLd = [
       <p>
         <a href="/apps/tinglet/">Tinglet</a>
         ·
-        <a href="/legal/privacy/tinglet-ios/">Privacy Policy</a>
+        <a href="/legal/privacy/tinglet-ios/">Privacy (iPhone)</a>
+        ·
+        <a href="/legal/privacy/tinglet-android/">Privacy (Android)</a>
         ·
         <a href="/about/">About us</a>
       </p>
