@@ -61,8 +61,8 @@ const macShot = (slug: string, alt: string) => ({
 export const FLIPSIDE_APP_STORE = 'https://apps.apple.com/us/app/flipside-back-camera-selfies/id6824331658';
 export const FLIPSIDE_PLAY = 'https://play.google.com/store/apps/details?id=app.flipside.android';
 export const TRAILSIFT_PLAY = 'https://play.google.com/store/apps/details?id=app.trailsift.android';
-/** Tinglet 1.5 on Google Play (submitted 2026-12-27). Flip to true once Play serves it: the "Android soon" marks and notes go away everywhere. */
-export const TINGLET_ANDROID_HAS_1_5: boolean = false;
+/** Tinglet 1.5 is on Google Play (live 2026-12-27, checked on the public listing). When false, the "Android soon" marks and notes show. */
+export const TINGLET_ANDROID_HAS_1_5: boolean = true;
 export const TINGLET_PLAY = 'https://play.google.com/store/apps/details?id=app.clickwork.android';
 export const BADGER_PLAY = 'https://play.google.com/store/apps/details?id=app.badger.android';
 export const TRAILSIFT_APP_STORE = 'https://apps.apple.com/us/app/trailsift/id6822570363';
