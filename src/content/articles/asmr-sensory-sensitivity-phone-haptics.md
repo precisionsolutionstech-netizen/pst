@@ -135,7 +135,7 @@ We make Tinglet, so take this section with that in mind. It wasn't built as a th
 
 <figure class="phones">
 <img src="/apps/tinglet/settings-480.webp" width="480" height="1004" loading="lazy" alt="Tinglet settings: vibration on or off with a strength slider and a Feel a click button, sound on or off, gentle machines, sound for each machine, and a relaxed mode with no clocks">
-<img src="/apps/tinglet/home-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet's home screen: Surprise Me, Favorites, Recent and Photo Box, with cards for Toy Box, Soft Sounds, Desk, Yard Work, Gadgets and Ice">
+<img src="/apps/tinglet/home-480.webp" width="480" height="1043" loading="lazy" alt="Tinglet's home screen: Surprise Me, Favorites, Recent and Photo Box, with cards for Toy Box, Soft Sounds, Desk, Garage, Yard Work and Retro Room">
 <figcaption>Left, vibration strength, sound per machine and a no-clocks mode. Right, the rooms.</figcaption>
 </figure>
 

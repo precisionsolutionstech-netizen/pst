@@ -5,7 +5,7 @@
  * Mac facts (price, links, requirements) come from apps.json so they are only written once.
  * Phone facts were checked against the App Store and Google Play on 2026-12-02 (prices against
  * App Store Connect: TrailSift unlock $12.99, Twinkeep for iPhone unlock $9.99).
- * Tinglet checked against the App Store on 2026-12-23: free to download with one unlock, iOS 18+.
+ * Tinglet checked against the App Store on 2026-12-27 (1.5): free to download with one unlock, iOS 18+.
  */
 import macApps from './apps.json';
 
@@ -61,6 +61,8 @@ const macShot = (slug: string, alt: string) => ({
 export const FLIPSIDE_APP_STORE = 'https://apps.apple.com/us/app/flipside-back-camera-selfies/id6824331658';
 export const FLIPSIDE_PLAY = 'https://play.google.com/store/apps/details?id=app.flipside.android';
 export const TRAILSIFT_PLAY = 'https://play.google.com/store/apps/details?id=app.trailsift.android';
+/** Tinglet 1.5 on Google Play (submitted 2026-12-27). Flip to true once Play serves it: the "Android soon" marks and notes go away everywhere. */
+export const TINGLET_ANDROID_HAS_1_5: boolean = false;
 export const TINGLET_PLAY = 'https://play.google.com/store/apps/details?id=app.clickwork.android';
 export const BADGER_PLAY = 'https://play.google.com/store/apps/details?id=app.badger.android';
 export const TRAILSIFT_APP_STORE = 'https://apps.apple.com/us/app/trailsift/id6822570363';
@@ -204,7 +206,9 @@ export const catalog: CatalogApp[] = [
     icon: '/apps/tinglet/icon-256.png',
     does: 'Satisfying tactile toys for iPhone and Android',
     summary:
-      'Bubble wrap, a stapler, a shredder, a frosty windshield and a safe to crack by feel. A box of little toys that click, sound and move under your thumb.',
+      TINGLET_ANDROID_HAS_1_5
+        ? 'Bubble wrap, a drag race, a rotary phone, a music box and a safe to crack by feel. More than 40 little toys that click, sound and move under your thumb.'
+        : 'Bubble wrap, a stapler, a frosty windshield and a safe to crack by feel. More than 40 little toys on iPhone, with a drag race and a rotary phone; the same update is coming to Android.',
     platforms: ['iPhone', 'Android'],
     requires: 'iPhone with iOS 18+, or Android 12+',
     price: 'iPhone: free, one unlock for every toy · Android: $1.99 once',
