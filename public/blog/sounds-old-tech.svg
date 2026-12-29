@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 736" width="1200" height="736" role="img" aria-labelledby="t d">
+<title id="t">We miss some old things. The phone isn’t one</title>
+<desc id="d">YouGov poll of former users. Miss it and want it again: vinyl record player 42%, film camera 28%, cassette player 23%, landline 19%, dial-up internet 4%. Glad they no longer use it: landline 47%, rotary phone 57%, dial-up internet 81%.</desc>
+<rect width="1200" height="736" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800" fill="#24212e" text-anchor="start">We miss some old things. The phone isn’t one</text>
+<text x="60" y="112" font-size="22" font-weight="400" fill="#5d5870" text-anchor="start">Americans who used to use each thing, YouGov, July and August 2026</text>
+<text x="60" y="184" font-size="21" font-weight="700" fill="#1f857b" text-anchor="start">I MISS IT AND WANT TO USE IT AGAIN</text><text x="380" y="233" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Vinyl record player</text><rect x="400" y="208" width="336" height="34" rx="4" fill="#1f857b"/><text x="748" y="234" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">42%</text>
+<text x="380" y="285" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Film camera</text><rect x="400" y="260" width="224" height="34" rx="4" fill="#1f857b"/><text x="636" y="286" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">28%</text>
+<text x="380" y="337" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Cassette player</text><rect x="400" y="312" width="184" height="34" rx="4" fill="#1f857b"/><text x="596" y="338" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">23%</text>
+<text x="380" y="389" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Landline phone</text><rect x="400" y="364" width="152" height="34" rx="4" fill="#1f857b"/><text x="564" y="390" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">19%</text>
+<text x="380" y="441" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Dial-up internet</text><rect x="400" y="416" width="32" height="34" rx="4" fill="#1f857b"/><text x="444" y="442" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">4%</text>
+<text x="60" y="492" font-size="21" font-weight="700" fill="#e0793a" text-anchor="start">I’M GLAD I DON’T USE IT ANYMORE</text><text x="380" y="541" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Landline phone</text><rect x="400" y="516" width="376" height="34" rx="4" fill="#e0793a"/><text x="788" y="542" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">47%</text>
+<text x="380" y="593" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Rotary phone</text><rect x="400" y="568" width="456" height="34" rx="4" fill="#e0793a"/><text x="868" y="594" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">57%</text>
+<text x="380" y="645" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Dial-up internet</text><rect x="400" y="620" width="648" height="34" rx="4" fill="#e0793a"/><text x="1060" y="646" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">81%</text>
+<text x="60" y="706" font-size="19" font-weight="400" fill="#5d5870" text-anchor="start">2,144 U.S. adults, each asked about a random 20 of 41 technologies.</text>
+
+</g>
+</svg>
