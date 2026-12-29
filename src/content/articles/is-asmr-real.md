@@ -14,7 +14,7 @@ image:
 ogImage: "/og/is-asmr-real.jpg"
 app: "tinglet"
 appNote: "Tactile toys for iPhone and Android, including bubble wrap, push pops, slicing sand and a zen garden. Every touch moves, sounds and taps at the same moment. You can turn the vibration down or off and mute the sound of each toy. No ads, no account, works offline. Free on iPhone, with one unlock for every toy; $1.99 once on Android."
-related: ["asmr-sensory-sensitivity-phone-haptics", "asmr-vs-satisfying-vs-nostalgic-sounds"]
+related: ["asmr-sensory-sensitivity-phone-haptics", "asmr-vs-familiar-vs-nostalgic-sounds"]
 faq:
   - q: "Is ASMR real or just placebo?"
     a: "Both effects show up in the research. In a 2018 lab study, people who report ASMR had their heart rate fall by about 3 beats per minute during ASMR videos while non-responders' didn't. A separate 2018 study found that newcomers felt more tingles when told a clip would work, but experienced fans rated the clips the same whatever they were told."

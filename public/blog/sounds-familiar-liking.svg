@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 528" width="1200" height="528" role="img" aria-labelledby="t d">
+<title id="t">Knowing a song makes you like it a bit more</title>
+<desc id="d">Average liking out of 10. Liked songs: already known 9.01, new 7.7. Disliked songs: already known 2.57, new 2.26.</desc>
+<rect width="1200" height="528" rx="20" fill="#f3effa"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#24212e">
+<text x="60" y="72" font-size="36" font-weight="800" fill="#24212e" text-anchor="start">Knowing a song makes you like it a bit more</text>
+<text x="60" y="112" font-size="22" font-weight="400" fill="#5d5870" text-anchor="start">Average score out of 10 for songs people already knew, and songs they didn’t</text>
+<text x="60" y="184" font-size="21" font-weight="700" fill="#e0793a" text-anchor="start">SONGS THEY LIKED</text><text x="320" y="233" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Already knew it</text><rect x="340" y="208" width="649" height="34" rx="4" fill="#e0793a"/><text x="1001" y="234" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">9.01</text>
+<text x="320" y="285" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">New to them</text><rect x="340" y="260" width="554" height="34" rx="4" fill="#edb48f"/><text x="906" y="286" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">7.7</text>
+<text x="60" y="336" font-size="21" font-weight="700" fill="#5d5870" text-anchor="start">SONGS THEY DISLIKED</text><text x="320" y="385" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">Already knew it</text><rect x="340" y="360" width="185" height="34" rx="4" fill="#5d5870"/><text x="537" y="386" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">2.57</text>
+<text x="320" y="437" font-size="22" font-weight="400" fill="#24212e" text-anchor="end">New to them</text><rect x="340" y="412" width="163" height="34" rx="4" fill="#aaa5ba"/><text x="515" y="438" font-size="22" font-weight="700" fill="#24212e" text-anchor="start">2.26</text>
+<text x="60" y="498" font-size="19" font-weight="400" fill="#5d5870" text-anchor="start">14 people. Pereira and colleagues, PLoS ONE, 2011.</text>
+
+</g>
+</svg>
