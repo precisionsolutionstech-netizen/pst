@@ -1,6 +1,6 @@
 {
-  "/": "2026-12-29",
-  "/about/": "2026-12-13",
+  "/": "2026-12-30",
+  "/about/": "2026-12-30",
   "/apis/": "2026-11-25",
   "/apis/adaptive-rate-limit-calculator/": "2026-06-28",
   "/apis/api-error-status-normalization/": "2026-06-28",
@@ -108,6 +108,7 @@
   "/legal/privacy/trailsift-android/": "2026-10-25",
   "/legal/privacy/trailsift-ios/": "2026-11-25",
   "/legal/privacy/twinkeep-ios/": "2026-11-25",
+  "/penny-sense/": "2026-12-30",
   "/support/": "2026-12-27",
   "/workflows/": "2026-11-25",
   "/workflows/ai-personal-admin-inbox-assistant/": "2026-11-25",
