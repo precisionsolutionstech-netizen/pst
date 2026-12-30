@@ -80,7 +80,7 @@ export const catalog: CatalogApp[] = [
       'Finds the same photo, video or file saved five times, keeps one, and moves the rest to Quarantine, where you can get them back.',
     platforms: ['Mac'],
     requires: `${mac('twinkeep').os}, Apple Silicon or Intel`,
-    price: '$9.99 once · 7-day trial',
+    price: 'Free on the Mac App Store · $9.99 Unlock',
     stores: macStores('twinkeep'),
     shot: macShot('twinkeep', 'Twinkeep on a Mac comparing two copies of the same photo side by side, with their sizes and dates listed underneath'),
     support: '/support/#twinkeep',

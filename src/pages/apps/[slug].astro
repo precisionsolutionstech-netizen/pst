@@ -55,14 +55,14 @@ const publisher = { '@type': 'Organization', name: 'Precision Solutions Tech', u
 const priceValue = a.price
   ? a.price === 'Free' ? '0' : a.price.replace('$', '')
   : undefined;
-// The Mac App Store price can differ from the direct (Gumroad) one: PrecisDesk is
-// a free download there with an in-app Unlock, $9.99 direct.
+// The Mac App Store price can differ from the direct (Gumroad) one: Twinkeep and
+// PrecisDesk are free downloads there with an in-app Unlock, $9.99 direct.
 const appStorePrice = (a as { appStorePrice?: string }).appStorePrice ?? a.price;
 const appStorePriceValue = appStorePrice
   ? appStorePrice === 'Free' ? '0' : appStorePrice.replace('$', '')
   : undefined;
 
-// Twinkeep is sold through two channels at the same price; both must be
+// Twinkeep is sold through two channels; both must be
 // represented or the App Store link is the only purchase path search engines
 // and assistants ever see.
 const offers = [
