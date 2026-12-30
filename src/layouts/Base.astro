@@ -54,6 +54,7 @@ const globalLd = [
       url: `${SITE}/support/`,
       availableLanguage: 'English',
     },
+    subOrganization: { '@type': 'Organization', '@id': 'https://pennysense.app/#company', name: 'Penny Sense', url: 'https://pennysense.app/' },
     sameAs: [
       'https://apps.apple.com/us/developer/id1210466022',
       'https://play.google.com/store/apps/developer?id=Precision+Solutions+Tech',
@@ -168,6 +169,7 @@ const allLd = [...globalLd, ...jsonLd];
             <h3>More</h3>
             <ul>
               <li><a href="/blog/">Articles</a></li>
+              <li><a href="/penny-sense/">Penny Sense</a> <span class="footer-for">our startup</span></li>
               <li><a href="/support/">Support</a></li>
               <li><a href="/about/">About</a></li>
               <li><a href="/legal/privacy/">Privacy</a></li>

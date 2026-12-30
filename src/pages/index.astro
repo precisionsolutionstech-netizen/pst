@@ -116,6 +116,18 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="section penny" id="penny-sense">
+    <div class="wrap penny-in">
+      <div>
+        <p class="app-line"><img src="/penny-sense/icon.svg" alt="" width="52" height="52" loading="lazy" decoding="async" /> Our new startup</p>
+        <h2>Penny Sense: books that match your bank</h2>
+        <p>We needed a bookkeeping app for our own business, so the whole team set out to write a perfect one. It turns bank statements into finished books, on your Mac. It isn’t out yet, but its <a href="https://pennysense.app/tools/">free bookkeeping tools</a> are.</p>
+        <p class="penny-go"><a class="btn btn-primary" href="/penny-sense/">Why we started it</a> <a href="https://pennysense.app/">Visit pennysense.app</a></p>
+      </div>
+      <img class="penny-shot" src="/penny-sense/home.webp" srcset="/penny-sense/home-720.webp 720w, /penny-sense/home.webp 1095w" sizes="(max-width: 900px) 92vw, 560px" alt="The Penny Sense home screen: your books match the bank through November 30, with the money in the bank and the profit" width="1095" height="655" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
   <section class="section" id="articles">
     <div class="wrap">
       <div class="section-head">
@@ -184,6 +196,13 @@ const jsonLd = [
   .phone-shot { align-self: end; display: block; height: 340px; overflow: hidden; border-radius: 20px 20px 0 0; border: 5px solid #111827; border-bottom: 0; }
   .phone-shot img { width: 100%; height: auto; display: block; }
 
+  .penny { background: #e9f2ee; }
+  .penny-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 44px; align-items: center; }
+  .penny .app-line { font-weight: 650; }
+  .penny h2 { margin: 0 0 12px; letter-spacing: -0.025em; }
+  .penny-shot { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
+  .penny-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+
   .acards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 
   .promise { border-top: 1px solid var(--border); }
@@ -194,7 +213,7 @@ const jsonLd = [
 
   @media (max-width: 900px) {
     .hero { padding: 34px 0 34px; }
-    .hero-in, .mac-app, .phone-list { grid-template-columns: 1fr; gap: 26px; }
+    .hero-in, .mac-app, .phone-list, .penny-in { grid-template-columns: 1fr; gap: 26px; }
     .mac-app:nth-child(even) .mac-shot { order: 0; }
     .hero-art { min-height: 0; aspect-ratio: 16 / 12.5; }
     .hero-mac { width: 100%; }

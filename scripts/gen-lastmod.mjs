@@ -62,6 +62,7 @@ const set = (url, date) => {
 /* ----------------------------- static pages ----------------------------- */
 
 set('/', dateOf(`${PAGES}/index.astro`, `${DATA}/apps.json`, `${DATA}/catalog.ts`, 'src/content/articles'));
+set('/penny-sense/', dateOf(`${PAGES}/penny-sense/index.astro`));
 set('/support/', dateOf(`${PAGES}/support/index.astro`, `${DATA}/catalog.ts`));
 set('/about/', dateOf(`${PAGES}/about/index.astro`));
 set('/legal/privacy/', dateOf(`${PAGES}/legal/privacy/index.astro`));

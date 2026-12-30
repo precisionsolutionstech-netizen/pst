@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const PENNY = 'https://pennysense.app';
+const title = 'Why we started Penny Sense, bookkeeping for the Mac';
+const description =
+  'We needed a bookkeeping app for our own business, so we set out to write a perfect one. The story of Penny Sense, our new startup, and how we are building it.';
+const published = '2026-12-30';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Penny Sense', item: `${SITE}/penny-sense/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    image: [`${SITE}/og/penny-sense.jpg`],
+    datePublished: published,
+    dateModified: published,
+    mainEntityOfPage: `${SITE}/penny-sense/`,
+    author: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
+    about: { '@type': 'Organization', name: 'Penny Sense', url: `${PENNY}/` },
+  },
+];
+
+const rules = [
+  ['Every total has to match the bank', 'Penny Sense adds up each statement and compares it with the balance the bank printed. If they differ by a cent, it says so and points to the row that looks wrong.'],
+  ['Every number opens', 'Click a total and you see the payments behind it. Click a payment and you see its line on the bank’s own page.'],
+  ['It asks instead of guessing', 'When it doesn’t know what a payment was for, it asks once, in plain words, and remembers the answer.'],
+  ['No accounting words on the way in', 'Money in, money out, who owes you. The accountant’s words are there too, in the reports made for accountants.'],
+  ['Your books stay on your Mac', 'There is no account to make, and Penny Sense has no permission to use the internet.'],
+];
+const shot = (n: string) => ({ src: `/penny-sense/${n}.webp`, small: `/penny-sense/${n}-720.webp` });
+---
+
+<Base title={title} description={description} path="/penny-sense/" ogType="article" ogImage="/og/penny-sense.jpg" publishedTime={published} modifiedTime={published} jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li>Penny Sense</li>
+      </ol>
+    </nav>
+
+    <article class="story">
+      <header>
+        <p class="who"><img src="/penny-sense/icon.svg" alt="" width="40" height="40" /> Our new startup</p>
+        <h1>We needed a bookkeeping app, so we started Penny Sense</h1>
+        <p class="lead">
+          We have a business of our own, and it needs its books kept. We decided to write the app we
+          wanted, and to write a perfect one. It grew into a company of its own:
+          <a href={`${PENNY}/`}>Penny Sense</a>.
+        </p>
+      </header>
+
+      <figure>
+        <img src={shot('proof').src} srcset={`${shot('proof').small} 720w, ${shot('proof').src} 1475w`} sizes="(max-width: 1000px) 92vw, 920px" width="1475" height="950" alt="Penny Sense showing a bank statement page beside the nine payments read from it, under a green bar that says Matches the bank" fetchpriority="high" decoding="async" />
+        <figcaption>The bank’s page on the left, the books on the right. The businesses and people in these pictures are made up.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h2>Why we made it</h2>
+        <p>
+          Books are only useful if they are right. A profit that is nearly right is a guess, and a
+          guess is not much help when you are deciding what you can spend, or sending a year of
+          payments to an accountant.
+        </p>
+        <p>
+          We wanted to look at any number and know where it came from. We wanted to hand over our bank
+          statements and get finished books back. And we wanted all of it to stay on our own Macs,
+          because a year of bank statements says a great deal about a business.
+        </p>
+
+        <h2>What “perfect” means to us</h2>
+        <p>
+          It’s a big word, so we turned it into rules. Each part of Penny Sense has to follow them.
+        </p>
+      </div>
+
+      <dl class="rules">
+        {rules.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
+
+      <div class="pair">
+        <figure>
+          <img src={shot('ask').src} srcset={`${shot('ask').small} 720w, ${shot('ask').src} 1095w`} sizes="(max-width: 700px) 92vw, 450px" width="1095" height="316" alt="Penny Sense asking what a payment named Owner Draw was for, with buttons to answer" loading="lazy" decoding="async" />
+          <figcaption>One question at a time.</figcaption>
+        </figure>
+        <figure>
+          <img src={shot('reports').src} srcset={`${shot('reports').small} 720w, ${shot('reports').src} 1010w`} sizes="(max-width: 700px) 92vw, 450px" width="1010" height="590" alt="A profit and loss report in Penny Sense, with one line opened to show the payments behind it" loading="lazy" decoding="async" />
+          <figcaption>Open a number to see what is behind it.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <h2>The whole team is on it</h2>
+        <p>
+          We are a group of senior software engineers, and the whole team has put its time into Penny
+          Sense. It began with one job: read a bank statement, add it up, and prove the answer against
+          the bank. Everything else was built on top of that.
+        </p>
+        <p>
+          Then came the rest of what a small business does with its money: invoices with a QR code to
+          pay, bills, receipts, sales tax collected, reports, and one file for the accountant at the
+          end of the year. It can also bring in old books from QuickBooks, and it shows every old total
+          beside the new one before it says they match.
+        </p>
+        <p>
+          We filmed each job from start to finish. You can
+          <a href={`${PENNY}/help/`}>watch the short films</a> and judge the work for yourself.
+        </p>
+
+        <h2>What we left out</h2>
+        <p>
+          Penny Sense doesn’t run payroll, count stock, file taxes or move money. It never makes or
+          changes a bank statement. We would rather do the books properly than do everything.
+        </p>
+
+        <h2>When you can get it</h2>
+        <p>
+          Not yet. We want it finished first. Until then, the
+          <a href={`${PENNY}/tools/`}>free bookkeeping tools</a> work today, with no sign-up: a bank
+          statement checker, an invoice maker, a QR code maker, and a page that shows your money by
+          month. There are <a href={`${PENNY}/tutorials/`}>plain guides to keeping books</a> too, useful
+          with Penny Sense or without it.
+        </p>
+        <p class="go"><a class="btn btn-accent" href={`${PENNY}/`}>Visit pennysense.app</a></p>
+      </div>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .story { max-width: 920px; margin: 0 auto; padding-bottom: 72px; }
+  .story header { max-width: 720px; margin: 12px 0 32px; }
+  .who { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-weight: 650; color: var(--ink-soft); }
+  .who img { width: 40px; height: 40px; }
+  h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 18px; text-wrap: balance; }
+  .lead { font-size: 1.18rem; color: var(--ink-soft); margin: 0; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 16px 44px rgba(15, 23, 42, .1); }
+  figcaption { margin-top: 12px; color: var(--muted); font-size: .92rem; }
+  .story .prose { max-width: 720px; margin: 44px 0 0; }
+  .rules { margin: 28px 0 44px; border-top: 1px solid var(--border); }
+  .rules div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 32px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .rules dt { font-weight: 700; }
+  .rules dd { margin: 0; color: var(--ink-soft); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .go { margin-top: 28px; }
+  @media (max-width: 700px) { .rules div, .pair { grid-template-columns: 1fr; } }
+</style>
