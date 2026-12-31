@@ -1,0 +1,163 @@
+---
+import Base from '../../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Pileup Support | Precision Solutions Tech';
+const description =
+  'Support for Pileup: Wake the Mountain, the climbing game for iPhone: how to play, treasure rooms, waking friends, coins and purchases, saved progress, sound and music.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 2, name: 'Pileup Support', item: `${SITE}/ios-apps/pileup/support/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/ios-apps/pileup/support/" jsonLd={jsonLd} active="support">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>Pileup Support</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>Pileup Support</h1>
+      <p class="lead">
+        Help with <strong>Pileup: Wake the Mountain</strong>. Something not working, or stuck on a level? Email
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+        and tell us your iPhone model, iOS version, the level and what happened.
+      </p>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>iPhone with iOS 17 or later</li>
+      </ul>
+
+      <h2 id="playing">Playing</h2>
+      <h3>How do I jump?</h3>
+      <p>
+        Flick left or right anywhere on the screen to jump that way. You can also tap: think of the screen as two halves, and tap the left half to jump left or the right half to jump right. Tapping higher or lower makes no difference, and there’s no jumping straight up. Your character runs by itself and turns around at the walls.
+      </p>
+      <h3>Can the game show me how to play?</h3>
+      <p>
+        Yes. Tap the <strong>?</strong> button on the home screen or in any level to see six short clips.
+      </p>
+      <h3>I can’t reach the next floor.</h3>
+      <p>
+        Tap the round button with the rock on it. Your character turns to stone right where it is, and your next climber can use it as a step. Three touching stones of the same color become a spring that launches you up. If you keep hitting the button by mistake, pause and tap <strong>Move stone button</strong>, then drag it wherever you like.
+      </p>
+      <h3>Why did my character turn to stone on its own?</h3>
+      <p>
+        Each character has a timer, the small white bar above its head. When it runs out, that character turns to stone where it stands. Spikes, cannonballs, long falls and other dangers do the same, and a red label tells you which one it was.
+      </p>
+      <h3>I keep losing the same level.</h3>
+      <p>
+        After three losses in a row, the game gives you one extra character. You can also use a power-up, or spend 15 coins on three more characters when you run out.
+      </p>
+      <h3>I left in the middle of a level.</h3>
+      <p>
+        Your place is saved. Open the game and tap <strong>Continue</strong>, or find the level in its tower.
+      </p>
+
+      <h2 id="towers">Towers and treasure rooms</h2>
+      <h3>How do I wake a friend?</h3>
+      <p>
+        Beat the last numbered level in a tower. That lights the beacon, brings the color back and wakes the friend sleeping there.
+      </p>
+      <h3>What is a treasure room?</h3>
+      <p>
+        A puzzle at the end of each tower: one room, a few characters and extra time to think. Beating it the first time pays bonus coins. It’s optional, so you can move on without it. Power-ups can’t be used inside.
+      </p>
+      <h3>How do I play an earlier level again?</h3>
+      <p>
+        On the home screen, drag to scroll down the mountain, then tap a tower and pick a level.
+      </p>
+      <h3>What is Today’s tower?</h3>
+      <p>
+        A new tower each day, the same for everyone. The first win of the day pays bonus coins.
+      </p>
+
+      <h3>How do I decorate a tower?</h3>
+      <p>
+        Beat its last numbered level first. Then tap <strong>Decorate</strong> on the home screen, pick something and drag it where you want it.
+      </p>
+
+      <h2 id="coins">Coins, power-ups and crew</h2>
+      <h3>How do I get coins?</h3>
+      <p>
+        Pick them up in towers, earn stars, open daily gifts and star chests, and beat treasure rooms. You can also buy coin packs in the shop.
+      </p>
+      <h3>How do I change my character?</h3>
+      <p>
+        Tap <strong>Crew</strong> on the home screen. Friends you’ve woken are free to use, and a few others can be bought with coins. They look different but all climb the same.
+      </p>
+      <h3>Why does my character change color?</h3>
+      <p>
+        The color shows which stone it will become, so you can plan your matches. Its hat or costume stays the same.
+      </p>
+
+      <h2 id="purchases">Purchases</h2>
+      <h3>I bought coins and they didn’t arrive.</h3>
+      <p>
+        Close the game and open it again while you’re online. If the purchase needs a parent’s approval, the coins arrive once it’s approved. Still missing? Email us with the date and the pack you bought.
+      </p>
+      <h3>Can I get a refund?</h3>
+      <p>
+        Apple handles all payments and refunds. Go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> and sign in with the Apple Account you used.
+      </p>
+      <h3>How do I stop purchases on a child’s phone?</h3>
+      <p>
+        In the iPhone’s Settings, open <strong>Screen Time</strong>, then <strong>Content &amp; Privacy Restrictions</strong>, and turn off in-app purchases.
+      </p>
+
+      <h2 id="progress">Your progress</h2>
+      <h3>Will I lose my progress if I delete the game?</h3>
+      <p>
+        Not if you’re signed in to iCloud. Your stars, coins, power-ups, characters and decorations are saved to your own iCloud and come back when you install the game again, which can take a minute. Half-played levels and sound settings aren’t included.
+      </p>
+
+      <h3>Can I play on two iPhones?</h3>
+      <p>
+        Yes, if both use the same Apple Account with iCloud on. Stars, coins and characters are shared between them. Changes can take a few minutes to arrive.
+      </p>
+      <h3>My progress didn’t come back.</h3>
+      <p>
+        In the iPhone’s Settings, tap your name, then <strong>iCloud</strong>, and make sure Pileup is allowed to use it. Then open the game while you’re online and give it a minute. iCloud can’t bring back progress made while you were signed out.
+      </p>
+
+      <h2 id="sound">Sound and vibration</h2>
+      <h3>How do I turn off the music?</h3>
+      <p>
+        Tap the gear on the home screen, or pause a level. Sound, music and vibration each have their own switch.
+      </p>
+      <h3>I can’t hear anything.</h3>
+      <p>
+        Check that silent mode is off and the volume is up. If you’re already playing music or a podcast, the game leaves its own music off.
+      </p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>
+        Pileup has no account and no ads, and collects nothing. See the
+        <a href="/legal/privacy/pileup-ios/">privacy policy</a>.
+      </p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+      </p>
+      <p>
+        <a href="/legal/privacy/pileup-ios/">Privacy Policy</a>
+        ·
+        <a href="/about/">About us</a>
+      </p>
+    </article>
+  </div>
+</Base>

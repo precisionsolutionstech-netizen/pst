@@ -1,0 +1,120 @@
+---
+import Base from '../../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Pileup Privacy Policy | Precision Solutions Tech';
+const description =
+  'How Pileup for iPhone handles your data. The game collects nothing: no account, no analytics, no ads. Your progress stays on your device and in your own iCloud.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${SITE}/legal/privacy/` },
+      { '@type': 'ListItem', position: 3, name: 'Pileup', item: `${SITE}/legal/privacy/pileup-ios/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Pileup Privacy Policy',
+    url: `${SITE}/legal/privacy/pileup-ios/`,
+    description,
+    dateModified: '2026-12-30',
+    isPartOf: { '@type': 'WebSite', name: 'Precision Solutions Tech', url: `${SITE}/` },
+  },
+];
+---
+
+<Base title={title} description={description} path="/legal/privacy/pileup-ios/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/legal/privacy/">Privacy Policy</a></li>
+        <li>Pileup</li>
+      </ol>
+    </nav>
+
+    <article class="prose">
+      <h1>Pileup Privacy Policy</h1>
+      <p class="meta">Last updated: December 30, 2026</p>
+      <p class="lead">
+        This Privacy Policy describes how <strong>Pileup: Wake the Mountain</strong> (“Pileup”, “we”, “us”) handles information
+        when you use the Pileup app for iPhone (the “App”), published by
+        <strong>Precision Solutions Tech</strong>, operated by <strong>SG TECHNOLOGY LLC</strong>.
+      </p>
+
+      <h2 id="summary">Short version</h2>
+      <p>
+        Pileup is a single-player game. It has no account system, no analytics, no advertising and no
+        tracking, and it <strong>collects no data</strong>. Your progress, coins and settings are stored
+        on your device and, if you use iCloud, in your own iCloud, where we can’t see them.
+      </p>
+
+      <h2 id="on-device">What stays on your device</h2>
+      <p>
+        Your stars, coins, power-ups, characters, half-played levels and settings are kept in the App’s own
+        storage on your device, along with the transaction numbers of coin packs you bought, so each one
+        pays out only once. We never receive any of it.
+      </p>
+
+      <h2 id="icloud">iCloud</h2>
+      <p>
+        If you’re signed in to iCloud, the App saves your stars, coins, power-ups, characters, decorations and coin
+        pack transaction numbers to your own iCloud, so they survive a lost or new iPhone. Apple stores
+        this for you under Apple’s privacy policy. We have no access to it. You can turn it off for
+        Pileup in your iPhone’s iCloud settings.
+      </p>
+
+      <h2 id="permissions">Permissions</h2>
+      <p>
+        The App does not ask for access to your camera, microphone, photos, contacts or location.
+      </p>
+
+      <h2 id="purchase">Purchases</h2>
+      <p>
+        Pileup is free to play. Optional in-app purchases add coins to spend in the game. Apple handles the
+        payment through the App Store; we do not receive your payment details or Apple Account
+        information. The App asks the App Store only for the price of each pack and whether a purchase
+        went through.
+      </p>
+
+      <h2 id="analytics">Analytics, tracking, and advertising</h2>
+      <p>
+        The App contains <strong>no analytics SDKs, no advertising SDKs, and no third-party
+        trackers</strong>. Apart from Apple’s App Store purchase system and iCloud, it makes no network
+        connections. We do not profile you, and we do not sell or share personal information. If that
+        ever changes, this policy will be updated before the change ships.
+      </p>
+
+      <h2 id="children">Children</h2>
+      <p>
+        Pileup asks no one for personal information and collects none, from children or adults.
+      </p>
+
+      <h2 id="retention">Data retention and deletion</h2>
+      <p>
+        We hold no data from the App. Deleting the App deletes what is on your device. A copy of your
+        progress stays in your iCloud, so it can come back if you install the App again. If you contact support, we keep your message as long as
+        needed to help you.
+      </p>
+
+      <h2 id="changes">Changes</h2>
+      <p>We may update this policy. The “Last updated” date will change when we do.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>
+        Privacy questions:
+        <a href="mailto:support@precisionsolutionstech.com">support@precisionsolutionstech.com</a>
+      </p>
+      <p>
+        <a href="/ios-apps/pileup/support/">Support</a>
+        ·
+        <a href="/legal/privacy/">Company privacy policy</a>
+      </p>
+    </article>
+  </div>
+</Base>
