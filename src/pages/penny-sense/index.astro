@@ -7,6 +7,7 @@ const title = 'Why we started Penny Sense, bookkeeping for the Mac';
 const description =
   'We needed a bookkeeping app for our own business, so we set out to write a perfect one. The story of Penny Sense, our new startup, and how we are building it.';
 const published = '2026-12-30';
+const updated = '2027-01-01';
 
 const jsonLd = [
   {
@@ -24,7 +25,7 @@ const jsonLd = [
     description,
     image: [`${SITE}/og/penny-sense.jpg`],
     datePublished: published,
-    dateModified: published,
+    dateModified: updated,
     mainEntityOfPage: `${SITE}/penny-sense/`,
     author: { '@type': 'Organization', name: 'Precision Solutions Tech', url: `${SITE}/` },
     publisher: { '@type': 'Organization', name: 'Precision Solutions Tech', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
@@ -42,7 +43,7 @@ const rules = [
 const shot = (n: string) => ({ src: `/penny-sense/${n}.webp`, small: `/penny-sense/${n}-720.webp` });
 ---
 
-<Base title={title} description={description} path="/penny-sense/" ogType="article" ogImage="/og/penny-sense.jpg" publishedTime={published} modifiedTime={published} jsonLd={jsonLd}>
+<Base title={title} description={description} path="/penny-sense/" ogType="article" ogImage="/og/penny-sense.jpg" publishedTime={published} modifiedTime={updated} jsonLd={jsonLd}>
   <div class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
@@ -127,7 +128,8 @@ const shot = (n: string) => ({ src: `/penny-sense/${n}.webp`, small: `/penny-sen
 
         <h2>When you can get it</h2>
         <p>
-          Not yet. We want it finished first. Until then, the
+          It is coming soon to the Mac App Store. Adding bank statements and checking them is free. The
+          rest is <a href={`${PENNY}/pricing/`}>$15 a month, or $149 once</a>. Until then, the
           <a href={`${PENNY}/tools/`}>free bookkeeping tools</a> work today, with no sign-up: a bank
           statement checker, an invoice maker, a QR code maker, and a page that shows your money by
           month. There are <a href={`${PENNY}/tutorials/`}>plain guides to keeping books</a> too, useful
