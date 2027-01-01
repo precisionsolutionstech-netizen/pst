@@ -268,6 +268,12 @@ export const androidCatalog = catalog.filter((a) => a.platforms.includes('Androi
 /** Built, not in a store yet. Listed on the apps hub only, never on the home page or menu. */
 export const inTheWorks = [
   {
+    name: 'Pileup: Wake the Mountain for iPhone',
+    href: '/apps/pileup/',
+    icon: '/apps/pileup/icon-256.png',
+    summary: 'A climbing game: turn to stone, then climb on yourself. Coming soon, with clips to watch now; free to play.',
+  },
+  {
     name: 'Passport Photo Coach for iPhone',
     href: '/apps/passport-photo-coach/',
     icon: '/ios-apps/passport-photo-coach/icon-256.png',

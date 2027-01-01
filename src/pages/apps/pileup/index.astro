@@ -1,0 +1,196 @@
+---
+import Base from '../../../layouts/Base.astro';
+
+const SITE = 'https://precisionsolutionstech.com';
+const title = 'Pileup: Wake the Mountain — A Climbing Game for iPhone, Coming Soon';
+const description =
+  'Pileup is a climbing game for iPhone. Stuck? Turn to stone, then climb on yourself. 11 worlds, 64 levels and a new tower every day. Free to play, no ads, works offline. Coming soon to the App Store.';
+
+const clips = [
+  { id: 'one-more-try', name: 'One more try', text: 'It’s 9:02 PM. Just one quick game.', label: 'Clip: a player keeps saying “last one” from 9:02 PM until after midnight, losing to a spiked ball, a boulder and a long fall before reaching the top' },
+  { id: 'lava-race', name: 'Outrun the lava', text: 'It doesn’t stop. Neither can you.', label: 'Clip: a climber jumps from ledge to ledge up a tower while lava rises below' },
+  { id: 'one-step-short', name: 'One step short', text: 'Can’t reach? Be the step.', label: 'Clip: one climber turns to stone and the next one uses it as a step to reach the top of the tower' },
+];
+
+const shots = [
+  { id: 'climb-on-yourself', alt: 'Climb on yourself: a green climber next to a sleeping red stone in a brick tower' },
+  { id: 'wake-the-mountain', alt: 'Wake the Mountain: the home screen, with towers in color below and gray ones still asleep above' },
+  { id: 'outrun-the-lava', alt: 'Outrun the lava: a climber in a dark tower with lava rising from below' },
+  { id: 'match-three', alt: 'Match three: a climber launched upward by a spring' },
+  { id: 'light-the-beacon', alt: 'Light the beacon: Puff the chef is awake and the tower has its color back' },
+  { id: 'dodge-the-cannons', alt: 'Dodge the cannons: a climber in a castle with cannonballs crossing the room' },
+  { id: 'magic-doorways', alt: 'Magic doorways: a purple tower with glowing doors that lead to each other' },
+  { id: 'pick-your-climber', alt: 'Pick your climber: the crew screen with friends to wake and looks to buy with coins' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Pileup: Wake the Mountain',
+    operatingSystem: 'iOS 17.0 or later',
+    applicationCategory: 'GameApplication',
+    description,
+    url: `${SITE}/apps/pileup/`,
+    image: `${SITE}/apps/pileup/icon-256.png`,
+    publisher: { '@type': 'Organization', name: 'Precision Solutions Tech' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Apps', item: `${SITE}/apps/` },
+      { '@type': 'ListItem', position: 3, name: 'Pileup', item: `${SITE}/apps/pileup/` },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path="/apps/pileup/" active="apps" jsonLd={jsonLd} ogImage="/og/pileup.jpg">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li>Pileup</li>
+      </ol>
+    </nav>
+
+    <header class="hero-ios">
+      <img src="/apps/pileup/icon-256.png" alt="Pileup app icon" width="96" height="96" class="ios-icon" />
+      <div>
+        <h1>Pileup: Wake the Mountain</h1>
+        <p class="lead">Stuck? Turn to stone, then climb on yourself. Just one quick game. Okay, one more.</p>
+        <p class="status">
+          <span class="pill pill-success">Coming soon to the App Store</span>
+          <span class="pill">Free to play · iPhone</span>
+        </p>
+      </div>
+    </header>
+
+    <ul class="clips" aria-label="Game clips">
+      {clips.map((c) => (
+        <li>
+          <video src={`/apps/pileup/${c.id}.mp4`} poster={`/apps/pileup/${c.id}.webp`} width="540" height="960" controls muted loop playsinline preload="none" aria-label={c.label}></video>
+          <p><strong>{c.name}</strong><br />{c.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="clip-note">The clips start silent. Turn the sound on in the player to hear the game.</p>
+
+    <article class="prose">
+      <h2 id="how">You are the staircase</h2>
+      <p>
+        A gray spell has turned everyone on the mountain to stone. Your crew can turn to stone too,
+        but you can climb on it. Flick left or right to jump. Can’t reach the next floor? Turn to
+        stone right where you are, send in your next climber and use yourself as a step. Match three
+        stones of the same color and they become a spring that launches you up.
+      </p>
+
+      <h2 id="new">Every world brings a new problem</h2>
+      <p>
+        Crumbling bridges, swinging ropes, slippery ice, rising lava, cannons, boulders and magic
+        doorways. There are 11 worlds and 64 levels, plus a treasure room to solve in each world.
+      </p>
+      <p>
+        And there’s a new tower every day. It’s the same one for everyone, and it’s gone tomorrow.
+      </p>
+    </article>
+
+    <ul class="shots" aria-label="Screenshots">
+      {shots.map((s) => (
+        <li><img src={`/apps/pileup/${s.id}-480.webp`} srcset={`/apps/pileup/${s.id}-480.webp 480w, /apps/pileup/${s.id}-960.webp 960w`} sizes="(max-width: 720px) 46vw, 270px" alt={s.alt} width="480" height="1043" loading="lazy" decoding="async" /></li>
+      ))}
+    </ul>
+
+    <article class="prose">
+      <h2 id="wake">Wake your friends</h2>
+      <p>
+        Every tower starts out gray. Beat its levels to light the beacon, bring the color back and
+        wake the friend sleeping there. Then take them climbing with you, and decorate the tower
+        however you like.
+      </p>
+
+      <h2 id="good-to-know">Good to know</h2>
+      <ul>
+        <li>Quick levels that are easy to pause, and your place is always saved</li>
+        <li>Short how-to-play clips, one tap away whenever you want them</li>
+        <li>Works offline</li>
+        <li>No ads and no account</li>
+        <li>Stars, coins and crew are saved to your own iCloud</li>
+        <li>iPhone with iOS 17 or later</li>
+      </ul>
+
+      <h2 id="pricing">Pricing</h2>
+      <p>
+        Free to play. You earn coins as you climb, and you can buy more with optional in-app
+        purchases. Nothing you buy is random.
+      </p>
+
+      <p class="fine">
+        Pileup is with Apple for review now. There’s no download link yet; this page will have one
+        the day it goes live.
+      </p>
+
+      <p>
+        <a href="/ios-apps/pileup/support/">Support</a>
+        ·
+        <a href="/legal/privacy/pileup-ios/">Privacy Policy</a>
+      </p>
+    </article>
+  </div>
+</Base>
+
+<script>
+  // Play each clip, muted, while it is on screen. A clip the visitor pauses stays paused.
+  const clips = document.querySelectorAll<HTMLVideoElement>('.clips video');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const visible = new Set<Element>();
+    const stopped = new Set<Element>();
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) {
+          visible.add(v);
+          if (!stopped.has(v)) v.play().catch(() => {});
+        } else {
+          visible.delete(v);
+          v.pause();
+        }
+      }
+    }, { threshold: 0.5 });
+    clips.forEach((v) => {
+      v.addEventListener('pause', () => { if (visible.has(v) && !document.hidden) stopped.add(v); });
+      v.addEventListener('play', () => stopped.delete(v));
+      seen.observe(v);
+    });
+  }
+  // Only one clip has sound at a time.
+  clips.forEach((v) => v.addEventListener('volumechange', () => {
+    if (!v.muted) clips.forEach((o) => { if (o !== v) o.muted = true; });
+  }));
+</script>
+
+<style>
+  .hero-ios { display: flex; gap: 20px; align-items: center; margin: 8px 0 24px; }
+  .hero-ios h1 { margin: 0 0 6px; }
+  .hero-ios .lead { margin: 0 0 10px; }
+  .hero-ios .status { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+  .ios-icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18); flex-shrink: 0; }
+  .clips { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 960px; }
+  .clips video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; background: #1d1830; display: block; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16); }
+  .clips p { margin: 12px 0 0; color: var(--ink-soft); }
+  .clips strong { color: var(--ink); }
+  .clip-note { margin: 14px 0 28px; color: var(--muted); font-size: 0.9rem; }
+  .shots { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .shots img { width: 100%; height: auto; border-radius: 18px; display: block; }
+  .fine { font-size: 0.9em; opacity: 0.8; }
+  @media (max-width: 720px) {
+    .hero-ios { flex-direction: column; align-items: flex-start; }
+    .clips { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px; padding: 0 20px 24px; }
+    .clips li { flex: 0 0 72%; scroll-snap-align: center; }
+    .clip-note { margin-top: 0; }
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

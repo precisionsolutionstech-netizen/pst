@@ -87,6 +87,7 @@ set('/apps/tinglet/', dateOf(`${PAGES}/apps/tinglet/index.astro`));
 set('/ios-apps/tinglet/support/', dateOf(`${PAGES}/ios-apps/tinglet/support/index.astro`));
 set('/legal/privacy/tinglet-ios/', dateOf(`${PAGES}/legal/privacy/tinglet-ios/index.astro`));
 set('/legal/privacy/tinglet-android/', dateOf(`${PAGES}/legal/privacy/tinglet-android/index.astro`));
+set('/apps/pileup/', dateOf(`${PAGES}/apps/pileup/index.astro`));
 set('/ios-apps/pileup/support/', dateOf(`${PAGES}/ios-apps/pileup/support/index.astro`));
 set('/legal/privacy/pileup-ios/', dateOf(`${PAGES}/legal/privacy/pileup-ios/index.astro`));
 set('/apps/gametock/', dateOf(`${PAGES}/apps/gametock/index.astro`));
